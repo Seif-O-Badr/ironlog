@@ -171,7 +171,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.12.0';
+const APP_VERSION = '4.13.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1702,7 +1702,7 @@ function moreView() {
   const item = (a, icon, l, sub, extra = '') => `<div class="li tap" data-a="${a}" ${extra}><span style="font-size:20px;width:28px;text-align:center">${icon}</span><div class="grow"><b>${l}</b>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div><span class="chev">›</span></div>`;
   const h = `<div class="sec">Tracking</div><div class="list">${item('go', '⚖️', 'Body measurements', 'Body weight, body fat, tape measurements', 'data-v="body"')}</div>
     <div class="sec">Tools</div><div class="list">${item('go', '🧮', '1RM calculator', 'Estimate max & training percentages', 'data-v="tool" data-t="1rm"')}${item('go', '🏋️', 'Plate calculator', 'What to load on each side', 'data-v="tool" data-t="plates"')}${item('go', '🔥', 'Warm-up calculator', 'Ramp-up sets to a working weight', 'data-v="tool" data-t="warmup"')}${item('go', '⏱️', 'Rest timer', 'Standalone countdown', 'data-v="tool" data-t="timer"')}</div>
-    <div class="sec">App</div><div class="list">${item('go', '⚙️', 'Settings', 'Units, timer, plates, theme', 'data-v="settings"')}${item('go', '💾', 'Backup & data', 'Export, import, CSV, reset', 'data-v="data"')}${item('go', 'ℹ️', 'About', 'IronLog v' + APP_VERSION, 'data-v="about"')}</div>`;
+    <div class="sec">App</div><div class="list">${isInstalled() ? '' : item('install', '📲', 'Install app', 'Add IronLog to your home screen')}${item('go', '⚙️', 'Settings', 'Units, timer, plates, theme', 'data-v="settings"')}${item('go', '💾', 'Backup & data', 'Export, import, CSV, reset', 'data-v="data"')}${item('go', 'ℹ️', 'About', 'IronLog v' + APP_VERSION, 'data-v="about"')}</div>`;
   return {title: 'More', body: h};
 }
 const BODY_TYPES = {weight: ['Body weight', 'w'], bf: ['Body fat', 'pct'], waist: ['Waist', 'len'], chest: ['Chest', 'len'], shoulders: ['Shoulders', 'len'], arms: ['Arms', 'len'],
@@ -1894,6 +1894,18 @@ const A = {
   closeModal: () => closeModal(),
   go: el => pushView(el.dataset.t ? {v: el.dataset.v, t: el.dataset.t} : {v: el.dataset.v}),
   resume: () => setTab('workout'),
+  install: async () => {
+    if (installEvt) {
+      const e = installEvt;
+      installEvt = null;
+      try { await e.prompt(); const c = await e.userChoice; if (c && c.outcome === 'accepted') toast('Installing IronLog…'); } catch (x) { toast('Install failed: ' + (x.message || x), true); }
+      return;
+    }
+    if (!/^https?:$/.test(location.protocol)) return ask('Install app', 'Installing only works when IronLog is opened from its web link, not from a file. Open the link once while online, then tap Install app again.', [{label: 'OK', value: true, cls: 'pri'}]);
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    ask('Install app', ios ? 'In Safari: tap Share, then "Add to Home Screen".'
+      : 'Your browser has not offered an install yet. Reload the page, wait a few seconds and tap Install app again.\n\nOr open the browser menu (⋮), scroll down and tap "Add to Home screen" or "Install app".', [{label: 'OK', value: true, cls: 'pri'}]);
+  },
   startEmpty: () => beginWorkout({id: uid(), name: '', start: Date.now(), end: null, notes: '', ex: []}),
   startTpl: el => { const t = DB.templates.find(x => x.id === el.dataset.id); if (t) beginWorkout(newWorkoutFrom(t)); },
   newTpl: () => { const t = {id: uid(), name: 'New Routine', notes: '', ex: [], created: Date.now()}; DB.templates.push(t); save(); pushView({v: 'edit', mode: 'template', id: t.id}); },
@@ -2243,6 +2255,12 @@ function applyTheme() {
   if (m) m.content = dark ? '#0e1014' : '#f3f4f7';
 }
 window.addEventListener('error', e => { try { toast('Error: ' + (e.message || 'unknown'), true); } catch (x) {} });
+
+/* install to home screen: keep the browser's install offer for the Install app button */
+let installEvt = null;
+function isInstalled() { return !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('IronLog installed'); });
 
 /* ---------------- boot ---------------- */
 DB = loadDB();
