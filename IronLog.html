@@ -86,7 +86,10 @@ h1,h2,h3,h4{margin:0}
 .excard.ss{border-left:4px solid var(--pur)}
 .exh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .exh .nm{font-weight:700;color:var(--ac);font-size:16px;text-align:left;flex:1;min-width:0}
-.sticky{background:rgba(242,184,75,.12);color:var(--warn);border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px;white-space:pre-wrap}
+.sticky{background:rgba(242,184,75,.12);color:var(--warn);border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere;display:block;width:100%;text-align:left}
+.sticky.tmp{background:rgba(76,157,255,.13);color:var(--blue)}
+html[data-theme=light] .sticky{color:#8a5a00}html[data-theme=light] .sticky.tmp{color:#1a5fb4}
+.sticky.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sets{display:grid;gap:4px}
 .srow{display:grid;align-items:center;gap:6px;padding:3px 2px;border-radius:9px}
 .srow.done{background:rgba(47,191,113,.13)}
@@ -171,7 +174,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.13.0';
+const APP_VERSION = '4.14.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -600,7 +603,7 @@ function normWorkout(w, isTpl) {
   const o = {id: typeof w.id === 'string' ? w.id : uid(), name: String(w.name || (isTpl ? 'Routine' : 'Workout')), notes: String(w.notes || ''),
     ex: Array.isArray(w.ex) ? w.ex.filter(x => x && typeof x === 'object' && x.exId).map(normWE) : []};
   if (isTpl) { o.created = isNum(w.created) ? w.created : Date.now(); }
-  else { o.start = isNum(w.start) ? w.start : Date.now(); o.end = isNum(w.end) ? w.end : null; if (w.tplId) o.tplId = String(w.tplId); }
+  else { o.start = isNum(w.start) ? w.start : Date.now(); o.end = isNum(w.end) ? w.end : null; if (w.tplId) o.tplId = String(w.tplId); if (w.fromId) o.fromId = String(w.fromId); }
   return o;
 }
 function normalizeDB(d) {
@@ -910,13 +913,13 @@ function askInput(title, {label = '', value = '', type = 'text', placeholder = '
   return new Promise(res => {
     let done = false;
     const sheet = openModal(`<h3>${esc(title)}</h3><div class="field">${label ? `<label>${esc(label)}</label>` : ''}
-      <input id="askin" type="${type}" ${inputmode ? `inputmode="${inputmode}"` : ''} value="${esc(value)}" placeholder="${esc(placeholder)}"></div>
+      ${type === 'textarea' ? `<textarea id="askin" rows="4" placeholder="${esc(placeholder)}">${esc(value)}</textarea>` : `<input id="askin" type="${type}" ${inputmode ? `inputmode="${inputmode}"` : ''} value="${esc(value)}" placeholder="${esc(placeholder)}">`}</div>
       <div class="btns"><button class="btn" data-x="c">Cancel</button><button class="btn pri" data-x="ok">Save</button></div>`,
       {cls: 'dialog', onClose: () => { if (!done) { done = true; res(null); } }});
     const inp = $('#askin', sheet);
-    setTimeout(() => { inp.focus(); if (inp.select) try { inp.select(); } catch (e) {} }, 50);
+    setTimeout(() => { inp.focus(); if (type !== 'textarea' && inp.select) try { inp.select(); } catch (e) {} }, 50);
     const finish = v => { done = true; closeModal(); res(v); };
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') finish(inp.value); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && type !== 'textarea') finish(inp.value); });
     sheet.addEventListener('click', e => {
       const b = e.target.closest('[data-x]');
       if (!b) return;
@@ -1054,6 +1057,30 @@ function renderBanner() {
   document.body.style.paddingBottom = h ? `calc(${70 + (t ? 92 : 0) + (DB.active && !onActiveEditor ? 50 : 0)}px + env(safe-area-inset-bottom))` : '';
 }
 
+/* ----- Notes -----
+   Permanent: exercise -> exPrefs[id].note, workout -> its routine's notes. Shown every time.
+   Temporary: written on one session (w.notes / we.notes). Kept in history and shown the next time only. */
+function noteLine(kind, text, {label = '', act = '', cls = ''} = {}) {
+  if (!text || !text.trim()) return '';
+  const tag = act ? 'button' : 'div';
+  return `<${tag} class="sticky ${kind === 'temp' ? 'tmp' : ''} ${cls}" title="${kind === 'temp' ? 'Temporary note' : 'Permanent note (shows every time)'}${act ? ' — tap to edit' : ''}" ${act}>${kind === 'temp' ? '📝' : '📌'} ${label ? `<b>${esc(label)}:</b> ` : ''}${esc(text.trim())}</${tag}>`;
+}
+function noteRows(t) { return Math.min(8, Math.max(1, String(t || '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 42)), 0))); }
+function exNote(exId) { return (DB.exPrefs[exId] || {}).note || ''; }
+function tplOf(w) { return w && w.tplId ? DB.templates.find(t => t.id === w.tplId) || null : null; }
+function lastExNote(exId, w) {
+  const p = exPairs(exId, w ? {before: w.start, exclude: w.id} : {});
+  if (!p.length) return null;
+  const text = p.filter(x => x.w === p[0].w).map(x => x.we.notes.trim()).filter(Boolean).join('\n');
+  return text ? {text, ts: p[0].w.start} : null;
+}
+function lastWorkoutNote(tplId, w) {
+  const pw = tplId ? DB.workouts.find(x => x.tplId === tplId && (!w || (x.id !== w.id && x.start < w.start))) : w && w.fromId ? DB.workouts.find(x => x.id === w.fromId) : null;
+  return pw && pw.notes.trim() ? {text: pw.notes, ts: pw.start} : null;
+}
+const lastLabel = n => `Last time (${relDays(n.ts)})`;
+function workoutById(id) { return DB.active && DB.active.id === id ? DB.active : DB.workouts.find(x => x.id === id); }
+
 /* ----- Workout start ----- */
 function startView() {
   const last = DB.workouts[0];
@@ -1062,16 +1089,19 @@ function startView() {
     <div class="row mt2"><div class="sec grow" style="margin:0">Routines</div><button class="btn sm" data-a="newTpl">＋ New routine</button></div><div class="mt"></div>`;
   if (!DB.templates.length) h += `<div class="empty">No routines yet.<br><span class="small">Create one, or finish a workout and save it as a routine.</span></div>`;
   for (const t of DB.templates) {
+    const last = lastWorkoutNote(t.id);
+    const pn = noteLine('perm', t.notes, {act: `data-a="note" data-k="wp" data-id="${t.id}"`}), ln = last ? noteLine('temp', last.text, {label: lastLabel(last)}) : '';
     const names = t.ex.map(we => `${we.sets.length}× ${exOf(we).name}`);
     h += `<div class="card"><div class="row"><b class="grow" style="font-size:16px">${esc(t.name)}</b>
       <button class="btn sm" data-a="tplMenu" data-id="${t.id}" title="Routine options">⋯</button></div>
       <div class="muted small mt" style="line-height:1.55">${names.length ? names.slice(0, 8).map(esc).join('<br>') + (names.length > 8 ? `<br>+${names.length - 8} more` : '') : 'No exercises'}</div>
+      ${pn || ln ? `<div class="mt">${pn}${ln}</div>` : ''}
       <button class="btn pri block mt" data-a="startTpl" data-id="${t.id}">Start</button></div>`;
   }
   return {title: 'Workout', body: h};
 }
 function newWorkoutFrom(src, name) {
-  return {id: uid(), name: name || src.name, start: Date.now(), end: null, notes: '', tplId: src.created ? src.id : undefined,
+  return {id: uid(), name: name || src.name, start: Date.now(), end: null, notes: '', tplId: src.created ? src.id : src.tplId, fromId: src.created ? undefined : src.id,
     ex: src.ex.map(we => ({id: uid(), exId: we.exId, n: we.n || exOf(we).name, notes: '', ss: we.ss, rest: we.rest,
       sets: we.sets.map(s => ({id: uid(), k: s.k, w: s.w, r: s.r, t: s.t, d: s.d, rpe: null, done: false}))}))};
 }
@@ -1107,7 +1137,12 @@ function editorView() {
     h += `<div class="row mt"><div class="field grow" style="margin:0"><label>Start</label><input type="datetime-local" data-in="wstart" value="${toLocalInput(w.start)}"></div>
       <div class="field grow" style="margin:0"><label>End</label><input type="datetime-local" data-in="wend" value="${w.end ? toLocalInput(w.end) : ''}"></div></div>`;
   }
-  h += `<textarea class="mt" data-in="wnotes" placeholder="${isT ? 'Routine notes' : 'Workout notes'}" rows="1" style="min-height:42px">${esc(w.notes)}</textarea><div class="mt"></div>`;
+  if (!isT) {
+    const tpl = tplOf(w), last = mode === 'active' ? lastWorkoutNote(w.tplId, w) : null;
+    const act = `data-a="note" data-k="wp" data-id="${tpl ? tpl.id : ''}"`;
+    h += `<div class="mt"></div>${tpl && tpl.notes.trim() ? noteLine('perm', tpl.notes, {act}) : `<button class="btn sm" ${act}>📌 Add permanent note</button>`}${last ? `<div class="mt"></div>${noteLine('temp', last.text, {label: lastLabel(last)})}` : ''}`;
+  }
+  h += `<textarea class="mt" data-in="wnotes" placeholder="${isT ? '📌 Permanent note (shows every time)' : '📝 Temporary note for this workout'}" rows="${noteRows(w.notes)}" style="min-height:42px">${esc(w.notes)}</textarea><div class="mt"></div>`;
   const ssLetters = {};
   let ssN = 0;
   for (const we of w.ex) if (we.ss && !ssLetters[we.ss]) ssLetters[we.ss] = String.fromCharCode(65 + (ssN++ % 26));
@@ -1142,8 +1177,13 @@ function exCard(we, i, w, mode, ssLetters) {
     ${we.ss ? `<span class="badge" style="background:rgba(167,123,255,.2);color:var(--pur)" title="Superset group">SS ${ssLetters[we.ss]}</span>` : ''}
     ${we.rest != null || (pref && pref.rest != null) ? `<span class="badge" title="Rest timer for this exercise">⏱ ${fmtDur(we.rest != null ? we.rest : pref.rest)}</span>` : ''}
     <button class="btn sm" data-a="exMenu" data-we="${we.id}" title="Exercise options">⋯</button></div>`;
-  if (pref && pref.note) h += `<div class="sticky" title="Sticky note (shows every time)">📌 ${esc(pref.note)}</div>`;
-  if (we.notes || we._shownotes) h += `<textarea class="exnotes" data-in="exnotes" data-we="${we.id}" placeholder="Notes for this exercise today" rows="1">${esc(we.notes)}</textarea>`;
+  h += noteLine('perm', exNote(we.exId), {act: `data-a="note" data-k="exp" data-id="${esc(we.exId)}"`});
+  if (mode === 'active') {
+    const tpl = tplOf(w), twe = tpl && tpl.ex.find(x => x.exId === we.exId && x.notes.trim()), last = lastExNote(we.exId, w);
+    if (twe) h += noteLine('perm', twe.notes, {label: 'This routine'});
+    if (last) h += noteLine('temp', last.text, {label: lastLabel(last)});
+  }
+  if (we.notes || we._shownotes) h += `<textarea class="exnotes" data-in="exnotes" data-we="${we.id}" placeholder="${mode === 'template' ? '📌 Note for this routine only' : '📝 Temporary note for this exercise'}" rows="${noteRows(we.notes)}">${esc(we.notes)}</textarea>`;
   h += `<div class="sets"><div class="srow hdr" ${grid}><span>Set</span><span>Previous</span>${fields.map(f => `<span title="${esc(fieldHint(type, f))}">${esc(fieldLabel(type, f))}</span>`).join('')}${showRpe ? '<span title="Rate of perceived exertion (1-10)">RPE</span>' : ''}${showChk ? '<span>✓</span>' : ''}</div>`;
   let num = 0;
   we.sets.forEach((s, j) => {
@@ -1302,6 +1342,7 @@ async function finishWorkout() {
     if (!ok) return;
   }
   for (const we of w.ex) { const t = exOf(we).type; we.sets = we.sets.filter(s => s.done && setComplete(t, s)); delete we._shownotes; }
+  if (w.ex.some(we => we.sets.length)) for (const we of w.ex) if (!we.sets.length && we.notes.trim()) w.notes = (w.notes.trim() ? w.notes.trim() + '\n' : '') + exOf(we).name + ': ' + we.notes.trim();
   w.ex = w.ex.filter(we => we.sets.length);
   if (!w.ex.length) { toast('No complete sets — workout discarded', true); discardActive(true); return; }
   w.end = Date.now();
@@ -1409,7 +1450,7 @@ window.addEventListener('pagehide', saveNow);
 function workoutMatches(w, q) {
   if (!q) return true;
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hay = (w.name + ' ' + w.notes + ' ' + w.ex.map(we => exOf(we).name).join(' ')).toLowerCase();
+  const hay = (w.name + ' ' + w.notes + ' ' + w.ex.map(we => exOf(we).name + ' ' + we.notes).join(' ')).toLowerCase();
   return terms.every(t => hay.includes(t));
 }
 function workoutCard(w) {
@@ -1418,11 +1459,11 @@ function workoutCard(w) {
     const ex = exOf(we), done = we.sets.filter(isWorking);
     let best = '';
     if (ex.type === 'wr' && done.length) { const b = done.reduce((a, s) => e1rm(s.w, s.r) > e1rm(a.w, a.r) ? s : a); best = fmtSetShort('wr', b); }
-    return `<div class="row small"><span class="grow muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${we.sets.length} × ${esc(ex.name)}</span><span class="muted">${esc(best)}</span></div>`;
-  }).join('') + (w.ex.length > 5 ? `<div class="muted tiny">+${w.ex.length - 5} more</div>` : '');
+    return `<div class="row small"><span class="grow muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${we.sets.length} × ${esc(ex.name)}</span><span class="muted">${esc(best)}</span></div>${noteLine('temp', we.notes, {cls: 'clamp'})}`;
+  }).join('') + (w.ex.length > 5 ? `<div class="muted tiny">+${w.ex.length - 5} more</div>` : '') + w.ex.slice(5).map(we => noteLine('temp', we.notes, {label: exOf(we).name, cls: 'clamp'})).join('');
   return `<div class="card tap" data-a="openW" data-id="${w.id}"><div class="row"><b class="grow">${esc(w.name)}</b><span class="muted tiny">${relDays(w.start)}</span></div>
     <div class="muted tiny mb">${fmtDate(w.start)} · ${fmtTime(w.start)}</div>
-    <div class="row small mb" style="gap:14px"><span>⏱ ${fmtDurLong(st.dur)}</span><span>🏋 ${fmtBig(wToDisp(st.vol))} ${S().unit}</span><span>✓ ${st.sets} sets</span></div>${lines}</div>`;
+    <div class="row small mb" style="gap:14px"><span>⏱ ${fmtDurLong(st.dur)}</span><span>🏋 ${fmtBig(wToDisp(st.vol))} ${S().unit}</span><span>✓ ${st.sets} sets</span></div>${noteLine('temp', w.notes, {cls: 'clamp'})}${lines}</div>`;
 }
 function historyView() {
   let h = `<div class="seg"><button class="${state.histMode === 'list' ? 'on' : ''}" data-a="histMode" data-m="list">List</button><button class="${state.histMode === 'cal' ? 'on' : ''}" data-a="histMode" data-m="cal">Calendar</button></div>`;
@@ -1476,16 +1517,17 @@ function workoutDetailView(id) {
   const st = workoutStats(w), prs = workoutPRs(w);
   const prMap = new Map();
   for (const p of prs) { if (!prMap.has(p.exId)) prMap.set(p.exId, []); prMap.get(p.exId).push(p); }
-  let h = `<h2>${esc(w.name)}</h2><p class="muted small">${fmtDate(w.start)} · ${fmtTime(w.start)}${w.end ? ' – ' + fmtTime(w.end) : ''}</p>
-    ${w.notes ? `<div class="card small" style="white-space:pre-wrap">${esc(w.notes)}</div>` : ''}
+  const tpl = tplOf(w);
+  let h = `<div class="row"><h2 class="grow">${esc(w.name)}</h2><button class="btn sm" data-a="noteAdd" data-id="${w.id}" title="Add or edit workout notes">📝 Note</button></div><p class="muted small">${fmtDate(w.start)} · ${fmtTime(w.start)}${w.end ? ' – ' + fmtTime(w.end) : ''}</p>
+    ${tpl ? noteLine('perm', tpl.notes, {act: `data-a="note" data-k="wp" data-id="${tpl.id}"`}) : ''}${noteLine('temp', w.notes, {act: `data-a="note" data-k="wt" data-id="${w.id}"`})}
     <div class="stat-grid"><div class="stat"><b>${fmtDurLong(st.dur)}</b><span>Duration</span></div><div class="stat"><b>${fmtBig(wToDisp(st.vol))}</b><span>Volume (${S().unit})</span></div><div class="stat"><b>${prs.length}</b><span>PRs</span></div>
     <div class="stat"><b>${st.sets}</b><span>Working sets</span></div><div class="stat"><b>${st.reps}</b><span>Reps</span></div><div class="stat"><b>${w.ex.length}</b><span>Exercises</span></div></div>`;
   for (const we of w.ex) {
     const ex = exOf(we);
     let num = 0;
-    h += `<div class="card"><button class="nm" data-a="openEx" data-id="${esc(we.exId)}" style="font-weight:700;color:var(--ac);font-size:16px;text-align:left">${esc(ex.name)}</button>
+    h += `<div class="card"><div class="row"><button class="nm grow" data-a="openEx" data-id="${esc(we.exId)}" style="font-weight:700;color:var(--ac);font-size:16px;text-align:left">${esc(ex.name)}</button><button class="btn sm" data-a="noteAdd" data-id="${w.id}" data-we="${we.id}" title="Add or edit notes for ${esc(ex.name)}" aria-label="Notes for ${esc(ex.name)}">📝</button></div>
       ${(prMap.get(we.exId) || []).map(p => `<span class="badge pr" style="margin:4px 4px 0 0">🏅 ${REC[p.key].label}</span>`).join('')}
-      ${we.notes ? `<div class="muted small mt" style="white-space:pre-wrap">${esc(we.notes)}</div>` : ''}<div class="mt">
+      <div class="mt"></div>${noteLine('perm', exNote(we.exId), {act: `data-a="note" data-k="exp" data-id="${esc(we.exId)}"`})}${noteLine('temp', we.notes, {act: `data-a="note" data-k="ext" data-id="${w.id}" data-we="${we.id}"`})}<div>
       ${we.sets.map(s => `<div class="setline"><span class="n" style="${s.k === 'w' ? 'color:var(--warn)' : s.k === 'd' ? 'color:var(--pur)' : s.k === 'f' ? 'color:var(--bad)' : ''}">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(ex.type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span>${ex.type === 'wr' && e1rm(s.w, s.r) ? `<span class="muted small">1RM ${fmtW(e1rm(s.w, s.r))}</span>` : ''}</div>`).join('')}</div></div>`;
   }
   h += `<div class="btns mt"><button class="btn" data-a="repeatW" data-id="${w.id}">↻ Repeat</button><button class="btn" data-a="saveAsTpl" data-id="${w.id}">Save as routine</button></div>
@@ -1569,9 +1611,10 @@ function exDetailView(tv) {
   const type = ex.type;
   const pairs = exPairs(ex.id);
   const tab = tv.tab || 'summary';
-  const pref = DB.exPrefs[ex.id] || {rest: null, note: ''};
+  const pref = DB.exPrefs[ex.id] || {rest: null, note: ''}, lastN = lastExNote(ex.id);
   let h = `<h2>${esc(ex.name)}</h2><p class="muted small">${esc(ex.muscle)} · ${esc(ex.equip)} · ${esc(TYPES[type].label)}${ex.custom ? ' · <span class="badge ac">custom</span>' : ''}</p>
     ${ex.notes ? `<p class="small" style="white-space:pre-wrap">${esc(ex.notes)}</p>` : ''}
+    ${noteLine('perm', pref.note, {act: `data-a="note" data-k="exp" data-id="${esc(ex.id)}"`})}${lastN ? noteLine('temp', lastN.text, {label: lastLabel(lastN)}) : ''}
     <div class="seg">${[['summary','Summary'],['history','History'],['chart','Chart']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="exTab" data-t="${k}">${l}</button>`).join('')}</div>`;
   if (tab === 'summary') {
     const rec = recordsFrom(pairs, type);
@@ -1584,7 +1627,7 @@ function exDetailView(tv) {
       h += `<div class="sec">Rep maxes</div><div class="card"><table class="t"><tr><th>Reps</th><th>Best weight</th><th>Date</th></tr>${[1,2,3,4,5,6,8,10,12,15].filter(r => rm[r]).map(r => `<tr><td>${r}RM</td><td><b>${fmtW(rm[r].w)}</b></td><td class="muted small">${fmtShortDate(rm[r].ts)}</td></tr>`).join('')}</table>
         <p class="muted tiny">Best weight lifted for at least that many reps.</p></div>`;
     }
-    h += `<div class="sec">Sticky note & rest</div><div class="card"><div class="field"><label>Sticky note (shown whenever you log this — seat height, grip…)</label><textarea data-in="exnote" data-id="${esc(ex.id)}" rows="2">${esc(pref.note)}</textarea></div>
+    h += `<div class="sec">Permanent note & rest</div><div class="card"><div class="field"><label>📌 Permanent note (shown every time — seat height, grip…)</label><textarea data-in="exnote" data-id="${esc(ex.id)}" rows="${Math.max(2, noteRows(pref.note))}">${esc(pref.note)}</textarea></div>
       <div class="field" style="margin:0"><label>Rest timer for this exercise (blank = default ${fmtDur(S().rest)})</label><input data-in="exrest" data-id="${esc(ex.id)}" value="${pref.rest != null ? fmtDur(pref.rest) : ''}" placeholder="e.g. 3:00" inputmode="text"></div></div>`;
     if (ex.custom) h += `<div class="btns mt"><button class="btn" data-a="editCustom" data-id="${esc(ex.id)}">Edit exercise</button><button class="btn danger" data-a="delCustom" data-id="${esc(ex.id)}">Delete</button></div>`;
   } else if (tab === 'history') {
@@ -1593,7 +1636,7 @@ function exDetailView(tv) {
       let num = 0;
       h += `<div class="card tap" data-a="openW" data-id="${w.id}"><div class="row"><b class="grow">${fmtDate(w.start)}</b><span class="muted tiny">${esc(w.name)}</span></div><div class="mt">
         ${we.sets.map(s => `<div class="setline"><span class="n">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span>${type === 'wr' && e1rm(s.w, s.r) ? `<span class="muted small">${fmtW(e1rm(s.w, s.r))}</span>` : ''}</div>`).join('')}
-        ${we.notes ? `<div class="muted small" style="white-space:pre-wrap">${esc(we.notes)}</div>` : ''}</div></div>`;
+        ${noteLine('temp', we.notes)}</div></div>`;
     }
   } else {
     const metrics = CHART_METRICS[type];
@@ -1929,8 +1972,9 @@ const A = {
     const w = DB.workouts.find(x => x.id === el.dataset.id); if (!w) return;
     const name = await askInput('Save as routine', {label: 'Routine name', value: w.name});
     if (name == null) return;
-    const t = {id: uid(), name: name.trim() || w.name, notes: w.notes || '', created: Date.now(),
+    const t = {id: uid(), name: name.trim() || w.name, notes: (tplOf(w) || {}).notes || '', created: Date.now(),
       ex: w.ex.map(we => ({id: uid(), exId: we.exId, n: we.n, notes: '', ss: we.ss, rest: we.rest, sets: we.sets.map(s => ({id: uid(), k: s.k, w: s.w, r: s.r, t: s.t, d: s.d, rpe: null, done: false}))}))};
+    if (!tplOf(w)) w.tplId = t.id;
     DB.templates.push(t); save(); toast('Routine saved'); render();
   },
   addEx: async () => {
@@ -1947,8 +1991,8 @@ const A = {
     const {ed, we} = r0, w = ed.w, i = w.ex.indexOf(we), ex = exOf(we);
     const pref = DB.exPrefs[we.exId] || {};
     const r = await optionsSheet(ex.name, [
-      {label: we.notes || we._shownotes ? 'Hide notes' : 'Add note for today', value: 'notes', icon: '📝'},
-      {label: pref.note ? 'Edit sticky note' : 'Add sticky note', value: 'sticky', icon: '📌'},
+      {label: (we.notes || we._shownotes ? 'Delete' : 'Add') + (ed.mode === 'template' ? ' note for this routine' : ' temporary note'), value: 'notes', icon: '📝'},
+      {label: pref.note ? 'Edit permanent note' : 'Add permanent note', value: 'sticky', icon: '📌'},
       {label: `Rest timer (${fmtDur(restFor(we))})`, value: 'rest', icon: '⏱'},
       i < w.ex.length - 1 ? {label: we.ss && w.ex[i + 1].ss === we.ss ? 'Unlink superset with next' : 'Superset with next exercise', value: 'ss', icon: '🔗'} : null,
       we.ss ? {label: 'Remove from superset', value: 'unss', icon: '⛓'} : null,
@@ -1957,7 +2001,7 @@ const A = {
       {label: 'Remove exercise', value: 'remove', icon: '🗑', danger: true}]);
     if (!r) return;
     if (r === 'notes') { if (we.notes || we._shownotes) { we.notes = ''; delete we._shownotes; } else we._shownotes = true; }
-    else if (r === 'sticky') { const v = await askInput('Sticky note', {label: 'Shown every time you log ' + ex.name, value: pref.note || '', placeholder: 'e.g. Seat 4, pin 12'}); if (v == null) return; DB.exPrefs[we.exId] = Object.assign({rest: null, note: ''}, DB.exPrefs[we.exId], {note: v.trim()}); }
+    else if (r === 'sticky') return A.note({dataset: {k: 'exp', id: we.exId}});
     else if (r === 'rest') {
       const v = await askInput('Rest timer', {label: 'Seconds or m:ss — blank for default. Saved for this exercise.', value: we.rest != null ? fmtDur(we.rest) : (pref.rest != null ? fmtDur(pref.rest) : ''), placeholder: fmtDur(S().rest)});
       if (v == null) return;
@@ -1987,6 +2031,32 @@ const A = {
       w.ex = w.ex.filter(x => x !== we); fixSupersets(w);
     }
     save(); render();
+  },
+  note: async el => {
+    const {k, id} = el.dataset;
+    const temp = k === 'wt' || k === 'ext';
+    let get, set, about;
+    if (k === 'exp') { get = () => exNote(id); set = v => { DB.exPrefs[id] = Object.assign({rest: null, note: ''}, DB.exPrefs[id], {note: v}); }; about = 'Shown every time you do ' + exOf({exId: id}).name; }
+    else if (k === 'wp') {
+      const t = DB.templates.find(x => x.id === id);
+      if (!t) return ask('Permanent note', 'A permanent workout note belongs to a routine, and this workout is not from one. Save it as a routine when you finish, then add the note there.\n\nPermanent notes on exercises work in any workout.', [{label: 'OK', value: true, cls: 'pri'}]);
+      get = () => t.notes; set = v => { t.notes = v; }; about = 'Shown every time you do ' + t.name;
+    } else {
+      const w = workoutById(id), o = k === 'wt' ? w : w && w.ex.find(x => x.id === el.dataset.we);
+      if (!o) return;
+      get = () => o.notes; set = v => { o.notes = v; }; about = 'Kept with this workout, and shown once more next time';
+    }
+    const v = await askInput(temp ? '📝 Temporary note' : '📌 Permanent note', {type: 'textarea', label: about, value: get(), placeholder: temp ? 'e.g. Shoulder felt tight, go lighter' : 'e.g. Seat 4, pin 12'});
+    if (v == null) return;
+    set(v.trim()); save(); render();
+  },
+  noteAdd: async el => {
+    const {id, we} = el.dataset, w = workoutById(id); if (!w) return;
+    const e = we && w.ex.find(x => x.id === we), tpl = tplOf(w);
+    const has = [e ? e.notes : w.notes, e ? exNote(e.exId) : tpl ? tpl.notes : ''];
+    const r = await optionsSheet(e ? exOf(e).name : w.name, [{label: (has[0] ? 'Edit' : 'Add') + ' temporary note', value: 't', icon: '📝'}, {label: (has[1] ? 'Edit' : 'Add') + ' permanent note', value: 'p', icon: '📌'}]);
+    if (r === 't') return A.note({dataset: {k: e ? 'ext' : 'wt', id, we}});
+    if (r === 'p') return A.note({dataset: e ? {k: 'exp', id: e.exId} : {k: 'wp', id: tpl ? tpl.id : ''}});
   },
   setMenu: async el => {
     const r0 = findSet(el.dataset.we, el.dataset.s); if (!r0) return;
