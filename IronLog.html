@@ -68,6 +68,7 @@ h1,h2,h3,h4{margin:0}
 .badge{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;background:var(--card2);color:var(--tx2);vertical-align:middle}
 .badge.ac{background:rgba(255,122,26,.18);color:var(--ac)}
 .badge.pr{background:rgba(242,184,75,.2);color:var(--warn)}
+.badge.bad{background:rgba(255,77,94,.16);color:var(--bad)}
 .badge.ok{background:rgba(47,191,113,.18);color:var(--ok)}
 .sec{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);margin:18px 2px 8px}
 .list .li{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
@@ -107,6 +108,18 @@ html[data-theme=light] .sticky{color:#8a5a00}html[data-theme=light] .sticky.tmp{
 .opts .opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
 .opts .opt:last-child{border-bottom:0}
 .opts .opt.danger{color:var(--bad)}
+/* drag to reorder */
+.grip{flex:none;width:30px;height:34px;margin:-4px 0 -4px -6px;display:inline-flex;align-items:center;justify-content:center;color:var(--tx3);touch-action:none;cursor:grab}
+[data-hold],.grip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dragger{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:hidden;touch-action:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.drag-top{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;text-align:center;font-weight:600;font-size:14px;color:var(--tx2);background:var(--bg);border-bottom:1px solid var(--line)}
+.drag-in{position:absolute;top:0;left:12px;right:12px;max-width:736px;margin:0 auto}
+.drag-row{position:absolute;left:0;right:0;height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-weight:600;transition:transform .15s}
+.drag-row .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drag-row .grip{margin:0}
+.drag-row.on{transition:none;z-index:2;background:var(--card2);border-color:var(--ac);color:var(--ac);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@keyframes moved{from{box-shadow:0 0 0 3px var(--ac)}to{box-shadow:0 0 0 3px transparent}}
+.moved{animation:moved 1.2s ease-out}
+.card.cyc{border-color:var(--ac)}
 /* modal */
 .modal-wrap{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fade .15s}
@@ -174,7 +187,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.14.0';
+const APP_VERSION = '4.15.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -286,6 +299,9 @@ Cable Crossover|Chest|Cable|wr
 Low-to-High Cable Fly|Chest|Cable|wr
 High-to-Low Cable Fly|Chest|Cable|wr
 Cable Chest Press|Chest|Cable|wr
+Cable Press-Around|Chest|Cable|wr
+Larsen Press|Chest|Barbell|wr
+Close-Grip Incline Bench Press|Chest|Barbell|wr
 Landmine Press|Chest|Barbell|wr
 Svend Press|Chest|Other|wr
 Push-Up|Chest|Bodyweight|bw
@@ -361,6 +377,7 @@ Plate Front Raise|Shoulders|Other|wr
 Rear Delt Fly|Shoulders|Dumbbell|wr
 Reverse Pec Deck|Shoulders|Machine|wr
 Cable Rear Delt Fly|Shoulders|Cable|wr
+Cable Y-Raise|Shoulders|Cable|wr
 Face Pull|Shoulders|Cable|wr
 Upright Row|Shoulders|Barbell|wr
 Cable Upright Row|Shoulders|Cable|wr
@@ -393,6 +410,7 @@ Zottman Curl|Biceps|Dumbbell|wr
 Cable Curl|Biceps|Cable|wr
 Rope Hammer Curl|Biceps|Cable|wr
 Bayesian Cable Curl|Biceps|Cable|wr
+Overhead Cable Curl|Biceps|Cable|wr
 Band Curl|Biceps|Band|bw
 Triceps Pushdown|Triceps|Cable|wr
 Rope Pushdown|Triceps|Cable|wr
@@ -404,6 +422,7 @@ Dumbbell Skull Crusher|Triceps|Dumbbell|wr
 Overhead Dumbbell Triceps Extension|Triceps|Dumbbell|wr
 Dumbbell Kickback|Triceps|Dumbbell|wr
 Close-Grip Bench Press|Triceps|Barbell|wr
+Cross-Body Cable Triceps Extension|Triceps|Cable|wr
 JM Press|Triceps|Barbell|wr
 Tate Press|Triceps|Dumbbell|wr
 Machine Triceps Extension|Triceps|Machine|wr
@@ -584,11 +603,11 @@ function allExercises(includeArchived) {
 
 /* ---------------- database ---------------- */
 function defaultSettings() {
-  return {unit:'kg', dist:'km', len:'cm', weekStart:1, rest:120, autoRest:true, sound:true, vibrate:true, rpe:true, wake:true, theme:'dark',
+  return {unit:'kg', dist:'km', len:'cm', weekStart:1, rest:120, timer:true, autoRest:true, sound:true, vibrate:true, rpe:true, wake:true, theme:'dark',
     bar:{kg:20, lb:45}, plates:{kg:[25,20,15,10,5,2.5,1.25], lb:[45,35,25,10,5,2.5]}, inc:{kg:2.5, lb:5}};
 }
 function defaultDB() {
-  return {schema: SCHEMA, settings: defaultSettings(), custom: [], workouts: [], templates: [], body: [], exPrefs: {}, active: null, timer: null, created: Date.now()};
+  return {schema: SCHEMA, settings: defaultSettings(), custom: [], workouts: [], templates: [], cycle: [], body: [], exPrefs: {}, active: null, timer: null, created: Date.now()};
 }
 function normSet(s) {
   const o = {id: typeof s.id === 'string' ? s.id : uid(), k: ['n','w','d','f'].includes(s.k) ? s.k : 'n', done: !!s.done};
@@ -629,6 +648,7 @@ function normalizeDB(d) {
   n.workouts = (Array.isArray(d.workouts) ? d.workouts : []).filter(w => w && typeof w === 'object').map(w => normWorkout(w, false));
   n.workouts.sort((a, b) => b.start - a.start);
   n.templates = (Array.isArray(d.templates) ? d.templates : []).filter(w => w && typeof w === 'object').map(w => normWorkout(w, true));
+  n.cycle = (Array.isArray(d.cycle) ? d.cycle : []).filter(x => x && typeof x === 'object').map(x => ({id: String(x.id || uid()), name: x.rest ? 'Rest' : String(x.name || 'Training day').slice(0, 80), rest: !!x.rest, tpls: !x.rest && Array.isArray(x.tpls) ? x.tpls.map(String) : []}));
   n.body = (Array.isArray(d.body) ? d.body : []).filter(b => b && isNum(b.ts) && isNum(b.v) && typeof b.type === 'string').map(b => ({id: String(b.id || uid()), ts: b.ts, type: b.type, v: b.v}));
   n.exPrefs = {};
   if (d.exPrefs && typeof d.exPrefs === 'object') for (const [k, v] of Object.entries(d.exPrefs)) if (v && typeof v === 'object') n.exPrefs[k] = {rest: isNum(v.rest) ? v.rest : null, note: String(v.note || '')};
@@ -1027,6 +1047,9 @@ function viewFor() {
       case 'data': return dataView();
       case 'tool': return toolView(tv.t);
       case 'about': return aboutView();
+      case 'presets': return presetsView(tv);
+      case 'cycle': return cycleView();
+      case 'progress': return progressView();
     }
   }
   switch (state.tab) {
@@ -1081,18 +1104,382 @@ function lastWorkoutNote(tplId, w) {
 const lastLabel = n => `Last time (${relDays(n.ts)})`;
 function workoutById(id) { return DB.active && DB.active.id === id ? DB.active : DB.workouts.find(x => x.id === id); }
 
+/* ----- Preset workouts -----
+   "Exercise setsxreps; …" — the rep target becomes the routine's note for that exercise. */
+const PRESETS = [];
+(function () {
+  const raw = `Push|Push A|Bench focus|Bench Press 4x5-8; Seated Dumbbell Press 3x8-12; Incline Dumbbell Press 3x8-12; Lateral Raise 3x12-20; Triceps Pushdown 3x10-15
+Push|Push B|Shoulder focus|Overhead Press 4x5-8; Incline Bench Press 3x6-10; Cable Crossover 3x10-15; Cable Lateral Raise 4x12-20; Overhead Cable Triceps Extension 3x10-15
+Push|Push C|Machines and cables|Chest Press Machine 3x8-12; Machine Shoulder Press 3x8-12; Pec Deck 3x10-15; Machine Lateral Raise 3x12-20; Rope Pushdown 3x10-15
+Push|Push (chest focused)|Extra chest work|Bench Press 4x5-8; Incline Dumbbell Press 4x8-12; Chest Press Machine 3x8-12; Low-to-High Cable Fly 3x12-15; Lateral Raise 3x12-20; Triceps Pushdown 2x10-15
+Push|Push (Jeff Nippard)|From his June 2023 push day, as published by BarBend|Close-Grip Incline Bench Press 3x8, 5, 15; Machine Shoulder Press 3x10-12; Skull Crusher 3x6-8; High-to-Low Cable Fly 3x10-12; Machine Lateral Raise 3x20; Plate Front Raise 2x15-20; Diamond Push-Up 1xto failure
+Push|Push 2 (Jeff Nippard)|From his push pull legs series, as published by Fitness Volt|Bench Press 1x3-5; Larsen Press 2x10; Arnold Press 3x8-10; Cable Press-Around 2x12-15; Cable Y-Raise 3x12-15; Triceps Pushdown 3x8; Overhead Cable Triceps Extension 3x8; Cross-Body Cable Triceps Extension 2x10-12
+Pull|Pull A|Vertical pull focus|Pull-Up 4x6-10; Seated Cable Row 3x8-12; Chest-Supported Dumbbell Row 3x8-12; Face Pull 3x12-20; EZ Bar Curl 3x8-12; Hammer Curl 2x10-15
+Pull|Pull B|Row focus|Barbell Row 4x6-10; Lat Pulldown 3x8-12; Single-Arm Cable Row 3x10-12; Reverse Pec Deck 3x12-20; Incline Dumbbell Curl 3x8-12; Rope Hammer Curl 2x10-15
+Pull|Pull C|Machines and cables|Machine Lat Pulldown 3x8-12; Machine Row 3x8-12; Straight-Arm Pulldown 3x12-15; Cable Rear Delt Fly 3x12-20; Machine Preacher Curl 3x10-15
+Pull|Pull (back width)|Extra lat work|Weighted Pull-Up 3x5-8; Wide-Grip Lat Pulldown 3x8-12; Single-Arm Lat Pulldown 3x10-12; Seated Cable Row 3x8-12; Straight-Arm Pulldown 2x12-15; Dumbbell Curl 3x8-12
+Pull|Pull (Jeff Nippard)|From his back and biceps day, as published by BarBend|Single-Arm Lat Pulldown 3x12-15; Pull-Up 1xmax; Kroc Row 3x10-12; Cable Shrug 3x10-12; Reverse Pec Deck 3x10-12; Overhead Cable Curl 3x10-12
+Legs|Legs A|Squat focus|Back Squat 4x5-8; Romanian Deadlift 3x8-12; Leg Press 3x10-15; Seated Leg Curl 3x10-15; Standing Calf Raise 4x8-15
+Legs|Legs B|Hinge focus|Romanian Deadlift 4x6-10; Hack Squat 3x8-12; Bulgarian Split Squat 3x8-12; Lying Leg Curl 3x10-15; Leg Extension 3x12-15; Seated Calf Raise 4x10-15
+Legs|Legs C|Machines only|Leg Press 4x8-12; Seated Leg Curl 4x8-12; Leg Extension 3x10-15; Hip Adduction Machine 3x10-15; Leg Press Calf Raise 4x10-15
+Legs|Legs (glute focused)|Extra glute work|Hip Thrust 4x6-10; Bulgarian Split Squat 3x8-12; Romanian Deadlift 3x8-12; Hip Abduction Machine 3x12-20; Cable Kickback 3x12-15
+Legs|Legs (Jeff Nippard)|From his leg day, as published by Fitness Volt|Back Squat 1x2-4; Pause Squat 2x5; Romanian Deadlift 3x8-10; Walking Lunge 2x10 each leg; Seated Leg Curl 3x10-12; Leg Press Calf Raise 4x10-12; Weighted Decline Sit-Up 3x10-12
+Upper|Upper A|Strength focus|Bench Press 4x5-8; Barbell Row 4x6-10; Overhead Press 3x6-10; Lat Pulldown 3x8-12; EZ Bar Curl 3x8-12; Skull Crusher 3x8-12
+Upper|Upper B|Higher reps|Incline Dumbbell Press 4x8-12; Seated Cable Row 4x8-12; Machine Shoulder Press 3x10-12; Pull-Up 3x6-12; Lateral Raise 3x12-20; Hammer Curl 3x10-15; Rope Pushdown 3x10-15
+Lower|Lower A|Squat focus|Back Squat 4x5-8; Romanian Deadlift 3x8-12; Leg Extension 3x10-15; Lying Leg Curl 3x10-15; Standing Calf Raise 4x8-15; Cable Crunch 3x10-15
+Lower|Lower B|Hinge focus|Deadlift 3x3-6; Leg Press 4x8-12; Walking Lunge 3x10-12 each leg; Seated Leg Curl 3x10-15; Seated Calf Raise 4x10-15; Hanging Leg Raise 3x8-15
+Arnold|Arnold: Chest & Back|Shorter version|Bench Press 4x6-10; Pull-Up 4x6-12; Incline Dumbbell Press 3x8-12; Barbell Row 3x8-12; Dumbbell Fly 3x10-15; Seated Cable Row 3x8-12
+Arnold|Arnold: Arms & Shoulders|Shorter version|Overhead Press 4x6-10; Lateral Raise 4x12-20; Barbell Curl 3x8-12; Skull Crusher 3x8-12; Rear Delt Fly 3x12-20; Incline Dumbbell Curl 3x10-12; Triceps Pushdown 3x10-15
+Arnold|Arnold: Legs|Shorter version|Back Squat 4x6-10; Romanian Deadlift 3x8-12; Walking Lunge 3x10-12 each leg; Lying Leg Curl 3x10-15; Standing Calf Raise 4x10-15; Hanging Leg Raise 3x10-20
+Arnold|Arnold classic: Chest & Back|High volume, as published by StrengthLog|Bench Press 5x8-12; Incline Bench Press 5x8-12; Dumbbell Pullover 5x8-12; Pull-Up 4xmax; Barbell Row 5x8-12; Deadlift 3x10, 6, 4; Hanging Leg Raise 5x25
+Arnold|Arnold classic: Arms & Shoulders|High volume, as published by StrengthLog|Overhead Press 5x8-12; Lateral Raise 5x8-12; Push Press 5x8-12; Barbell Curl 5x8-12; Dumbbell Curl 5x8-12; Close-Grip Bench Press 5x8-12; Skull Crusher 5x8-12; Wrist Curl 5x8-12; Reverse Wrist Curl 5x8-12; Crunch 5x25
+Arnold|Arnold classic: Legs|High volume, as published by StrengthLog|Back Squat 5x8-12; Barbell Lunge 5x8-12; Lying Leg Curl 5x8-12; Standing Calf Raise 5x8-12; Stiff-Leg Deadlift 3x10, 6, 4; Good Morning 3x10, 6, 4; Hanging Leg Raise 5x25
+Full body|Full Body A|Squat and bench|Back Squat 3x5-8; Bench Press 3x5-8; Barbell Row 3x6-10; Lateral Raise 2x12-20; EZ Bar Curl 2x8-12; Plank 3x30-60 s
+Full body|Full Body B|Hinge and press|Romanian Deadlift 3x6-10; Overhead Press 3x6-10; Lat Pulldown 3x8-12; Leg Extension 2x10-15; Triceps Pushdown 2x10-15; Standing Calf Raise 3x8-15
+Full body|Full Body C|Machines and dumbbells|Leg Press 3x8-12; Incline Dumbbell Press 3x8-12; Seated Cable Row 3x8-12; Seated Leg Curl 3x10-15; Face Pull 2x12-20; Hammer Curl 2x10-15
+Full body|Full Body (dumbbells only)|Home or hotel gym|Goblet Squat 3x8-15; Dumbbell Bench Press 3x8-12; Dumbbell Row 3x8-12; Dumbbell Romanian Deadlift 3x8-12; Dumbbell Shoulder Press 3x8-12; Dumbbell Curl 2x10-15
+Body part|Chest Day||Bench Press 4x5-8; Incline Dumbbell Press 4x8-12; Chest Press Machine 3x8-12; Pec Deck 3x12-15
+Body part|Back Day||Pull-Up 4x6-10; Barbell Row 4x6-10; Close-Grip Lat Pulldown 3x8-12; Seated Cable Row 3x10-12; Straight-Arm Pulldown 2x12-15
+Body part|Shoulder Day||Overhead Press 4x5-8; Seated Dumbbell Press 3x8-12; Lateral Raise 4x12-20; Reverse Pec Deck 4x12-20; Dumbbell Shrug 3x10-15
+Body part|Arm Day||EZ Bar Curl 4x8-12; Close-Grip Bench Press 4x6-10; Incline Dumbbell Curl 3x8-12; Overhead Cable Triceps Extension 3x10-15; Hammer Curl 3x10-15; Rope Pushdown 3x10-15`;
+  for (const line of raw.split('\n')) {
+    const [g, name, sub, list] = line.split('|');
+    PRESETS.push({g, name, sub, ex: list.split(';').map(x => { const m = /^(.+?) (\d+)x(.+)$/.exec(x.trim()); return {name: m[1], sets: Number(m[2]), reps: m[3]}; })});
+  }
+})();
+/* days: a routine name, 'Rest', or [slot name, routine, routine…] for a day that rotates through several routines */
+const PROGRAMS = [
+  {name: 'Push Pull Legs', sub: '3 days, then rest', days: ['Push A', 'Pull A', 'Legs A', 'Rest']},
+  {name: 'Push Pull Legs ×2', sub: '6 days, then rest', days: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B', 'Rest']},
+  {name: 'Push Pull Legs (Jeff Nippard)', sub: '3 days, then rest', days: ['Push (Jeff Nippard)', 'Pull (Jeff Nippard)', 'Legs (Jeff Nippard)', 'Rest']},
+  {name: 'Arnold split', sub: '3 days, then rest', days: ['Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Arnold: Legs', 'Rest']},
+  {name: 'Arnold split (classic)', sub: '3 long days, then rest', days: ['Arnold classic: Chest & Back', 'Arnold classic: Arms & Shoulders', 'Arnold classic: Legs', 'Rest']},
+  {name: 'Upper Lower', sub: '4 days a week', days: ['Upper A', 'Lower A', 'Rest', 'Upper B', 'Lower B', 'Rest', 'Rest']},
+  {name: 'Upper Lower Arnold', sub: 'Arnold day changes each round', days: ['Upper A', 'Lower A', 'Rest', ['Arnold', 'Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Arnold: Legs'], 'Rest']},
+  {name: 'Full Body', sub: '3 days a week', days: ['Full Body A', 'Rest', 'Full Body B', 'Rest', 'Full Body C', 'Rest', 'Rest']}
+];
+const programPresets = p => [...new Set(p.days.flatMap(d => Array.isArray(d) ? d.slice(1) : d === 'Rest' ? [] : [d]))].map(n => PRESETS.find(x => x.name === n));
+function presetEx(name) { return DB.custom.find(e => !e.archived && e.name.toLowerCase() === name.toLowerCase()) || BUILTIN.find(e => e.name === name); }
+/* the routine already made from this preset and still holding the same exercises, if any */
+function presetTpl(p) {
+  const ids = p.ex.map(x => presetEx(x.name).id).join();
+  return DB.templates.find(t => t.name === p.name && t.ex.map(we => we.exId).join() === ids) || null;
+}
+function addPreset(p) {
+  const have = presetTpl(p);
+  if (have) return have;
+  let name = p.name;
+  for (let i = 2; DB.templates.some(t => t.name === name); i++) name = `${p.name} (${i})`;
+  const t = {id: uid(), name, notes: '', created: Date.now(), ex: p.ex.map(x => { const ex = presetEx(x.name);
+    return {id: uid(), exId: ex.id, n: ex.name, notes: /^\d/.test(x.reps) && !/ s$/.test(x.reps) ? x.reps.replace(/^([\d, –-]+)/, (m, a) => a.trim() + ' reps ').trim() : x.reps[0].toUpperCase() + x.reps.slice(1), ss: null, rest: null,
+      sets: Array.from({length: x.sets}, () => ({id: uid(), k: 'n', w: null, r: null, t: null, d: null, rpe: null, done: false}))}; })};
+  DB.templates.push(t);
+  return t;
+}
+function presetsView(tv) {
+  const g = tv.g || 'Programs', groups = ['Programs', ...new Set(PRESETS.map(p => p.g))];
+  const li = (a, k, name, sub, added) => `<div class="li tap" data-a="${a}" data-n="${k}"><div class="grow"><b>${esc(name)}</b>${added ? ' <span class="badge ok">Added</span>' : ''}<div class="muted tiny">${esc(sub)}</div></div><span class="chev">›</span></div>`;
+  const h = `<button class="btn pri block" data-a="blankTpl" style="padding:14px">＋ Make my own</button>
+    <div class="sec">Or pick one</div><div class="chips mb">${groups.map(x => `<button class="chip ${x === g ? 'on' : ''}" data-a="presetG" data-g="${x}">${x}</button>`).join('')}</div>
+    <div class="list">${g === 'Programs' ? PROGRAMS.map((p, i) => li('program', i, p.name, p.sub, programPresets(p).every(presetTpl))).join('')
+      : PRESETS.map((p, i) => p.g === g ? li('preset', i, p.name, `${p.ex.length} exercises · ${p.ex.reduce((a, x) => a + x.sets, 0)} sets`, presetTpl(p)) : '').join('')}</div>
+    <p class="muted tiny">Everything can be edited after you add it.</p>`;
+  return {title: 'New routine', back: true, body: h};
+}
+
+/* ----- Split cycle -----
+   DB.cycle = [{id, name, rest, tpls: [routine ids]}]. Where you are is worked out from history, never stored. */
+function cycleHas(d, w) {
+  if (d.rest) return false;
+  if (tplOf(w)) return d.tpls.includes(w.tplId);
+  const n = w.name.trim().toLowerCase();
+  return n === d.name.trim().toLowerCase() || d.tpls.some(id => { const t = DB.templates.find(x => x.id === id); return t && t.name.trim().toLowerCase() === n; });
+}
+function cycleNext() {
+  const c = DB.cycle, n = c.length;
+  if (!c.some(d => !d.rest)) return null;
+  let pos = -1, last = null;
+  for (let i = DB.workouts.length - 1; i >= 0; i--) {
+    const w = DB.workouts[i];
+    if (w.start > Date.now()) continue;
+    for (let k = 1; k <= n; k++) { const j = (pos + k + n) % n; if (cycleHas(c[j], w)) { pos = j; last = w; break; } }
+  }
+  let i = (pos + 1) % n, rests = 0;
+  while (c[i].rest) { rests++; i = (i + 1) % n; }
+  const days = last ? Math.round((startOfDay(Date.now()) - startOfDay(last.start)) / DAY) : Infinity;
+  const tpls = c[i].tpls.map(id => DB.templates.find(t => t.id === id)).filter(Boolean);
+  let tpl = tpls[0] || null;
+  if (tpls.length > 1) { const lw = DB.workouts.find(w => w.start <= Date.now() && tpls.some(t => t.id === w.tplId)); if (lw) tpl = tpls[(tpls.findIndex(t => t.id === lw.tplId) + 1) % tpls.length]; }
+  return {day: c[i], tpl, when: days <= 0 ? 'done' : days <= rests ? 'rest' : 'next', rests};
+}
+function cycleCard() {
+  const x = cycleNext();
+  if (!x) return '';
+  const label = x.when === 'done' ? `Done for today · ${x.rests ? `rest ${x.rests > 1 ? x.rests + ' days' : 'tomorrow'}, then` : 'next'}` : x.when === 'rest' ? 'Rest day · next' : 'Next in your cycle';
+  const sub = x.tpl && x.tpl.name !== x.day.name ? x.tpl.name : '';
+  return `<div class="card cyc"><div class="row"><div class="grow"><div class="muted small">${label}</div><b style="font-size:19px">${esc(x.day.name)}</b>${sub ? `<div class="small">${esc(sub)}</div>` : ''}</div>
+    <button class="btn sm" data-a="go" data-v="cycle" title="Edit your cycle">🔁 Edit</button></div>
+    <div class="btns mt"><button class="btn" data-a="cycleOther">Something else</button><button class="btn ${x.when === 'next' ? 'pri' : ''}" data-a="cycleStart">Start</button></div></div>`;
+}
+function cycleView() {
+  const c = DB.cycle, x = cycleNext();
+  const h = `<p class="muted small" style="margin-top:0">List your training and rest days in order. The Workout tab then suggests what's next from your last workout. It's only a suggestion: do another day and it carries on from there.</p>
+    ${c.length ? `<div class="list">${c.map(d => {
+      const names = d.tpls.map(id => DB.templates.find(t => t.id === id)).filter(Boolean).map(t => t.name).filter(n => n !== d.name);
+      return `<div class="li ${d.rest ? '' : 'tap'}" data-key="${d.id}" data-hold="cycle" data-id="${d.id}" ${d.rest ? '' : `data-a="cycleEdit"`}>${grip('cycle', d.id)}<div class="grow"><b ${d.rest ? 'class="muted"' : ''}>${esc(d.name)}</b>${x && x.day === d ? ' <span class="badge ac">Next</span>' : ''}${names.length ? `<div class="muted tiny">${esc(names.join(' → '))}</div>` : ''}</div>
+        <button class="btn sm danger" data-a="cycleDel" data-id="${d.id}" title="Remove this day">✕</button></div>`; }).join('')}</div>` : `<div class="empty">No days yet.<br><span class="small">e.g. Upper, Lower, Rest, Arnold, Rest</span></div>`}
+    <div class="btns"><button class="btn" data-a="cycleRest">＋ Rest day</button><button class="btn pri" data-a="cycleAdd">＋ Training day</button></div>
+    ${c.length && !x ? '<p class="muted small mt">Add a training day to get suggestions.</p>' : ''}
+    ${c.length ? '<button class="btn danger block mt2" data-a="cycleClear">Remove cycle</button>' : ''}`;
+  return {title: 'Split cycle', back: true, body: h};
+}
+function cycleDayForm(d) {
+  return new Promise(res => {
+    let done = false;
+    const sel = d ? d.tpls.filter(id => DB.templates.some(t => t.id === id)) : [];
+    const sheet = openModal(`<h3>${d ? 'Edit training day' : 'Training day'}</h3><div class="field"><label>Name</label><input id="cy-name" maxlength="80" value="${esc(d ? d.name : '')}" placeholder="e.g. Upper" autocomplete="off"></div>
+      ${DB.templates.length ? `<div class="field" style="margin:0"><label>Routines (pick several to rotate through them in that order)</label></div><div id="cy-list" style="max-height:44vh;overflow-y:auto"></div>` : '<p class="muted small">You have no routines yet. You can still use a name, and add routines later.</p>'}
+      <div class="btns mt"><button class="btn" data-x="c">Cancel</button><button class="btn pri" data-x="ok">Save</button></div>`, {onClose: () => { if (!done) { done = true; res(null); } }});
+    const draw = () => { const l = $('#cy-list', sheet); if (l) l.innerHTML = DB.templates.map(t => `<button class="pk-item ${sel.includes(t.id) ? 'sel' : ''}" data-x="t" data-id="${t.id}"><span class="box">${sel.includes(t.id) ? sel.indexOf(t.id) + 1 : ''}</span><span class="grow"><b>${esc(t.name)}</b></span></button>`).join(''); };
+    draw();
+    sheet.addEventListener('click', e => {
+      const b = e.target.closest('[data-x]');
+      if (!b) return;
+      if (b.dataset.x === 't') { const k = sel.indexOf(b.dataset.id); if (k >= 0) sel.splice(k, 1); else sel.push(b.dataset.id); return draw(); }
+      let v = null;
+      if (b.dataset.x === 'ok') {
+        const name = $('#cy-name', sheet).value.trim() || (sel.length ? DB.templates.find(t => t.id === sel[0]).name : '');
+        if (!name) return toast('Enter a name or pick a routine', true);
+        v = {name, tpls: sel};
+      }
+      done = true; closeModal(); res(v);
+    });
+  });
+}
+
+/* ----- Progress -----
+   Compares each session's best set (est. 1RM, or reps/time where there is no weight) with the best so far.
+   A new best must beat the old one by 1%. A break of 4+ weeks starts a fresh baseline. */
+const TREND = {up: ['▲', 'Going up', 'ok'], flat: ['●', 'Not moving', 'pr'], stall: ['■', 'Stalled', 'bad'], down: ['▼', 'Dropping', 'bad'], new: ['·', 'Too early', '']};
+function bodyWeightAt(ts) {
+  const b = DB.body.filter(x => x.type === 'weight').sort((a, c) => a.ts - c.ts);
+  if (!b.length) return 75;
+  return (b.filter(x => x.ts <= ts).pop() || b[0]).v;
+}
+function trendScore(type, s, ts) {
+  switch (type) {
+    case 'wr': return e1rm(s.w, s.r) || null;
+    case 'wbw': return e1rm(bodyWeightAt(ts) + (s.w || 0), s.r) || null;
+    case 'abw': return e1rm(bodyWeightAt(ts) - (s.w || 0), s.r) || null;
+    case 'bw': return s.r || null;
+    case 'time': return s.t || null;
+    case 'wt': return (s.w || 1) * (s.t || 0) || null;
+    case 'wd': return (s.w || 1) * (s.d || 0) || null;
+  }
+  return null;
+}
+function trendOf(pts) {
+  let seg = pts;
+  for (let i = pts.length - 1; i > 0; i--) if (pts[i].x - pts[i - 1].x > 28 * DAY) { seg = pts.slice(i); break; }
+  const n = seg.length, last = seg[n - 1];
+  let bi = 0;
+  for (let i = 1; i < n; i++) if (seg[i].y > seg[bi].y * 1.01) bi = i;
+  const since = n - 1 - bi, days = Math.round((startOfDay(last.x) - startOfDay(seg[bi].x)) / DAY), best = seg[bi];
+  const avg3 = seg.slice(-3).reduce((a, p) => a + p.y, 0) / Math.min(3, n);
+  const st = n < 3 || (!bi && days < 14) ? 'new' : since >= 3 && days >= 14 && avg3 <= best.y * 0.95 ? 'down' : bi && (days < 14 || since <= 1) ? 'up' : days >= 28 && since >= 4 ? 'stall' : 'flat';
+  return {st, days, best, last, n, drop: Math.round((1 - avg3 / best.y) * 100)};
+}
+function trendText(t) {
+  const span = t.days >= 14 ? `${Math.floor(t.days / 7)} weeks` : `${t.days} days`;
+  return t.st === 'new' ? (t.n < 3 ? `${3 - t.n} more session${t.n === 2 ? '' : 's'} needed` : 'Needs two weeks of sessions') : t.st === 'up' ? `Last new best ${relDays(t.best.x).toLowerCase()}` : t.st === 'down' ? `Last 3 sessions about ${t.drop}% below your best` : `No new best in ${span} of training`;
+}
+function liftTrends(only) {
+  const m = new Map();
+  for (let i = DB.workouts.length - 1; i >= 0; i--) {
+    const w = DB.workouts[i];
+    for (const we of w.ex) {
+      if (only && we.exId !== only) continue;
+      const ex = exOf(we);
+      if (ex.muscle === 'Cardio' || ex.missing || ['b_stretching', 'b_foam-rolling'].includes(ex.id)) continue;
+      let y = 0;
+      for (const s of we.sets) if (isWorking(s)) y = Math.max(y, trendScore(ex.type, s, w.start) || 0);
+      if (!y) continue;
+      if (!m.has(ex.id)) m.set(ex.id, {ex, pts: []});
+      const pts = m.get(ex.id).pts, l = pts[pts.length - 1];
+      if (l && startOfDay(l.x) === startOfDay(w.start)) l.y = Math.max(l.y, y); else pts.push({x: w.start, y});
+    }
+  }
+  const rank = ['down', 'stall', 'flat', 'up', 'new'], out = [];
+  for (const {ex, pts} of m.values()) if (only || Date.now() - pts[pts.length - 1].x <= 42 * DAY) out.push(Object.assign({ex}, trendOf(pts)));
+  return out.sort((a, b) => rank.indexOf(a.st) - rank.indexOf(b.st) || b.last.x - a.last.x);
+}
+/* Muscles an exercise also trains; those sets count as half */
+function secondaryMuscles(ex) {
+  const n = ex.name.toLowerCase(), has = r => r.test(n);
+  switch (ex.muscle) {
+    case 'Chest': return has(/press|push-up|dip/) ? ['Triceps', 'Shoulders'] : [];
+    case 'Back': return has(/deadlift|rack pull/) ? ['Glutes', 'Hamstrings'] : has(/row|pulldown|pull-up|chin-up|muscle-up/) && !has(/straight-arm/) ? ['Biceps'] : [];
+    case 'Lower Back': return has(/extension/) ? ['Glutes', 'Hamstrings'] : [];
+    case 'Shoulders': return has(/press|push-up/) ? ['Triceps'] : [];
+    case 'Triceps': return has(/bench press|dip|push-up/) && !has(/bench dip/) ? ['Chest'] : [];
+    case 'Quads': return has(/squat|lunge|leg press|step-up/) && !has(/sissy/) ? ['Glutes'] : [];
+    case 'Hamstrings': return has(/deadlift|good morning|swing/) ? ['Glutes'] : [];
+    case 'Glutes': return has(/thrust|bridge|pull-through/) ? ['Hamstrings'] : [];
+    case 'Forearms': return has(/reverse curl/) ? ['Biceps'] : [];
+  }
+  return [];
+}
+const VOL_MUSCLES = ['Chest', 'Back', 'Shoulders', 'Biceps', 'Triceps', 'Quads', 'Hamstrings', 'Glutes', 'Calves', 'Abs'];
+const LOW_SETS = 4;
+/* Average weekly sets per muscle over the last 4 weeks (or since training started); null when under a week of data */
+function weeklySets() {
+  const now = Date.now(), from = now - 28 * DAY;
+  const ws = DB.workouts.filter(w => w.start >= from && w.start <= now);
+  if (!ws.length) return null;
+  const first = ws[ws.length - 1].start, start = first > from + 14 * DAY || first === DB.workouts[DB.workouts.length - 1].start ? first : from;
+  const days = (now - start) / DAY;
+  if (days < 7) return null;
+  const m = {};
+  VOL_MUSCLES.forEach(k => { m[k] = 0; });
+  for (const w of ws) for (const we of w.ex) {
+    const ex = exOf(we), n = we.sets.filter(isWorking).length;
+    if (ex.muscle in m) m[ex.muscle] += n;
+    for (const k of secondaryMuscles(ex)) m[k] += n / 2;
+  }
+  return VOL_MUSCLES.map(k => ({m: k, n: round(m[k] / (days / 7), 1)}));
+}
+const trendBadge = st => `<span class="badge ${TREND[st][2]}">${TREND[st][0]} ${TREND[st][1]}</span>`;
+const trendRow = t => `<div class="li tap" data-a="openEx" data-id="${esc(t.ex.id)}"><div class="grow"><b>${esc(t.ex.name)}</b><div class="muted tiny">${esc(trendText(t))}</div></div>${trendBadge(t.st)}</div>`;
+function progressCard() {
+  const all = liftTrends(), judged = all.filter(t => t.st !== 'new');
+  if (!all.length) return '';
+  const cnt = k => judged.filter(t => t.st === k).length;
+  const bad = judged.filter(t => t.st === 'stall' || t.st === 'down');
+  const low = (weeklySets() || []).filter(x => x.n > 0 && x.n < LOW_SETS);
+  return `<div class="list"><div class="li tap" data-a="go" data-v="progress"><div class="grow"><b>Progress</b><div class="small mt" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${judged.length ? ['up', 'flat', 'stall', 'down'].filter(cnt).map(k => `<span class="badge ${TREND[k][2]}">${TREND[k][0]} ${cnt(k)} ${TREND[k][1].toLowerCase()}</span>`).join('') : '<span class="muted">Shows after 3 sessions of a lift</span>'}</div></div><span class="chev">›</span></div>
+    ${bad.slice(0, 3).map(trendRow).join('')}${low.length ? `<div class="li tap" data-a="go" data-v="progress"><div class="grow small">Low weekly sets: <b>${low.map(x => x.m).join(', ')}</b></div></div>` : ''}</div>`;
+}
+function progressView() {
+  const all = liftTrends(), vol = weeklySets();
+  let h = all.length ? `<div class="list">${all.map(trendRow).join('')}</div>` : '<div class="empty">Log some workouts to see how each lift is moving.</div>';
+  h += `<div class="sec">Sets per muscle, per week</div>`;
+  if (vol) {
+    const mx = Math.max(12, ...vol.map(x => x.n));
+    h += `<div class="card">${vol.slice().sort((a, b) => b.n - a.n).map(x => `<div class="hbar"><span class="lb">${x.m}</span><span class="tr"><i style="width:${x.n / mx * 100}%;${x.n < LOW_SETS ? 'background:var(--bad)' : ''}"></i></span><span class="vl" ${x.n < LOW_SETS ? 'style="color:var(--bad)"' : ''}>${fmtNum(x.n, 1)}</span></div>`).join('')}
+      <p class="muted tiny" style="margin-bottom:0">Average of the last 4 weeks. Red is under ${LOW_SETS} sets.</p></div>`;
+  } else h += '<div class="card muted small">Shows after a week of workouts.</div>';
+  h += `<details class="card"><summary><b>How this is worked out</b></summary><div class="muted small" style="line-height:1.55">
+    <p><b>Lifts.</b> Each session's best set is turned into an estimated 1RM (reps or time if there is no weight). Beating your best by at least 1% counts as a new best.</p>
+    <p>▲ Going up: a new best in the last 2 weeks of training.<br>● Not moving: none for 2 to 4 weeks.<br>■ Stalled: none for 4 weeks and at least 4 sessions.<br>▼ Dropping: your last 3 sessions average 5% or more below your best.</p>
+    <p>Research has no agreed definition of a plateau, so these cut-offs are practical choices. They count from your best to your latest session. A break of 4 weeks or more starts fresh, and lifts not done for 6 weeks are hidden.</p>
+    <p><b>Sets.</b> A set counts as 1 for the main muscle and ½ for helpers, e.g. bench is 1 chest, ½ triceps, ½ shoulders. Warm-ups don't count. A 2026 review of 67 studies (Pelland et al., Sports Medicine) found this half-set counting predicted results best. About 4 sets a week was enough for measurable growth, 5 to 10 gave the most growth per set, and more sets still helped but by less each time.</p></div></details>`;
+  return {title: 'Progress', back: true, body: h};
+}
+
+/* ----- Hold and drag to reorder -----
+   The list shrinks to compact rows under the finger, and scrolls by itself near the top and bottom edges. */
+function grip(kind, id) { return `<button class="grip" data-grip="${kind}" data-id="${id}" title="Hold and drag to move" aria-label="Hold and drag to move"><svg viewBox="0 0 12 18" width="12" height="18" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button>`; }
+function dragUnits(kind) {
+  if (kind === 'ex') {
+    const ed = currentEditor(); if (!ed) return null;
+    const units = [];
+    for (const we of ed.w.ex) { const l = units[units.length - 1]; if (we.ss && l && l.items[0].ss === we.ss) l.items.push(we); else units.push({items: [we]}); }
+    units.forEach(u => { u.label = u.items.map(we => exOf(we).name).join(' + '); });
+    return {units, apply: us => { ed.w.ex = us.flatMap(u => u.items); }};
+  }
+  const key = kind === 'tpl' ? 'templates' : 'cycle';
+  return {units: DB[key].map(t => ({items: [t], label: t.name})), apply: us => { DB[key] = us.flatMap(u => u.items); }};
+}
+const DROW = 50, DTOP = 48, DZONE = 110;
+let press = null, drag = null, noClickUntil = 0;
+function dragStart() {
+  const p = press; press = null;
+  clearTimeout(p.t);
+  const src = dragUnits(p.kind);
+  if (!src || src.units.length < 2) return;
+  const from = src.units.findIndex(u => u.items.some(x => x.id === p.id));
+  if (from < 0) return;
+  const el = document.createElement('div');
+  el.className = 'dragger';
+  el.innerHTML = `<div class="drag-in">${src.units.map(u => `<div class="drag-row">${grip('', '')}<span class="grow">${esc(u.label)}</span></div>`).join('')}</div><div class="drag-top">Drag to move, let go to drop</div>`;
+  document.body.appendChild(el);
+  drag = {el, src, from, to: from, id: p.id, pid: p.pid, y: p.y, y0: p.y, armed: false, off: p.y - DROW / 2 - from * DROW, box: el.firstChild, rows: [...el.querySelectorAll('.drag-row')], ts: performance.now()};
+  drag.rows[from].classList.add('on');
+  dragDraw();
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
+  requestAnimationFrame(dragFrame);
+}
+function dragDraw() {
+  const d = drag, n = d.rows.length;
+  d.to = Math.max(0, Math.min(n - 1, Math.floor((d.y - d.off) / DROW)));
+  d.box.style.transform = `translateY(${d.off}px)`;
+  d.rows.forEach((r, i) => {
+    const k = i === d.from ? 0 : i < d.from ? (i >= d.to ? i + 1 : i) : (i <= d.to ? i - 1 : i);
+    r.style.transform = `translateY(${i === d.from ? d.y - d.off - DROW / 2 : k * DROW}px)`;
+  });
+}
+function dragFrame(ts) {
+  const d = drag;
+  if (!d) return;
+  const dt = Math.min(50, Math.max(0, ts - d.ts)) / 1000, H = window.innerHeight;
+  d.ts = ts;
+  if (Math.abs(d.y - d.y0) > 10) d.armed = true; // holding still near an edge must not scroll yet
+  if (d.armed) {
+    const top = DTOP + 6, bottom = H - 10 - d.rows.length * DROW;
+    const upBy = (top + DZONE - d.y) / DZONE, downBy = (d.y - (H - DZONE)) / DZONE;
+    if (upBy > 0 && d.off < top) d.off = Math.min(top, d.off + Math.min(1, upBy) * 900 * dt);
+    else if (downBy > 0 && d.off > bottom) d.off = Math.max(bottom, d.off - Math.min(1, downBy) * 900 * dt);
+  }
+  dragDraw();
+  requestAnimationFrame(dragFrame);
+}
+function dragEnd(drop) {
+  if (press) { clearTimeout(press.t); press = null; }
+  const d = drag;
+  if (!d) return;
+  drag = null;
+  if (drop) noClickUntil = Date.now() + 250; // the tap that ends a drag must not also press what is under it
+  d.el.remove();
+  if (!drop || d.to === d.from) return;
+  const us = d.src.units.slice();
+  us.splice(d.to, 0, us.splice(d.from, 1)[0]);
+  d.src.apply(us);
+  save(); render();
+  const c = document.querySelector(`[data-key="${d.id}"]`);
+  if (c) { c.scrollIntoView({block: 'center'}); c.classList.add('moved'); }
+}
+document.addEventListener('pointerdown', e => {
+  if (press || drag || (e.button && e.pointerType === 'mouse')) return;
+  const g = e.target.closest('[data-grip]'), h = g || (e.target.closest('.btn,input,textarea,.sticky') ? null : e.target.closest('[data-hold]'));
+  if (!h) return;
+  press = {kind: h.dataset.grip || h.dataset.hold, id: h.dataset.id, pid: e.pointerId, y: e.clientY, x: e.clientX, grip: !!g};
+  press.t = setTimeout(dragStart, g ? 160 : 320);
+});
+document.addEventListener('pointermove', e => {
+  if (drag && e.pointerId === drag.pid) { drag.y = e.clientY; return; }
+  if (!press || e.pointerId !== press.pid) return;
+  if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+  if (press.grip) { dragStart(); if (drag) drag.y = e.clientY; } else { clearTimeout(press.t); press = null; }
+});
+document.addEventListener('pointerup', e => { const p = drag || press; if (p && p.pid === e.pointerId) { if (drag) { drag.y = e.clientY; dragDraw(); } dragEnd(true); } });
+document.addEventListener('pointercancel', e => { const p = drag || press; if (p && p.pid === e.pointerId) dragEnd(false); });
+document.addEventListener('touchmove', e => { if (drag && e.cancelable) e.preventDefault(); }, {passive: false});
+document.addEventListener('contextmenu', e => { if (drag || press) e.preventDefault(); });
+document.addEventListener('click', e => { if (Date.now() < noClickUntil) { noClickUntil = 0; e.stopPropagation(); e.preventDefault(); } }, true);
+
 /* ----- Workout start ----- */
 function startView() {
   const last = DB.workouts[0];
   let h = `<button class="btn pri block" data-a="startEmpty" style="padding:15px;font-size:16px">＋ Start empty workout</button>
-    ${last ? `<p class="muted small" style="text-align:center">Last workout: <b>${esc(last.name)}</b> · ${relDays(last.start)}</p>` : ''}
-    <div class="row mt2"><div class="sec grow" style="margin:0">Routines</div><button class="btn sm" data-a="newTpl">＋ New routine</button></div><div class="mt"></div>`;
-  if (!DB.templates.length) h += `<div class="empty">No routines yet.<br><span class="small">Create one, or finish a workout and save it as a routine.</span></div>`;
+    ${last ? `<p class="muted small" style="text-align:center">Last workout: <b>${esc(last.name)}</b> · ${relDays(last.start)}</p>` : '<div class="mt"></div>'}
+    ${cycleCard()}${progressCard()}
+    <div class="row mt2"><div class="sec grow" style="margin:0">Routines</div>${cycleNext() ? '' : '<button class="btn sm" data-a="go" data-v="cycle" title="Set up your split cycle to get a suggestion for the next workout">🔁 Cycle</button>'}<button class="btn sm" data-a="newTpl">＋ New routine</button></div><div class="mt"></div>`;
+  if (!DB.templates.length) h += `<div class="empty">No routines yet.<br><span class="small">Tap New routine to pick a ready-made one or make your own.</span></div>`;
   for (const t of DB.templates) {
     const last = lastWorkoutNote(t.id);
     const pn = noteLine('perm', t.notes, {act: `data-a="note" data-k="wp" data-id="${t.id}"`}), ln = last ? noteLine('temp', last.text, {label: lastLabel(last)}) : '';
     const names = t.ex.map(we => `${we.sets.length}× ${exOf(we).name}`);
-    h += `<div class="card"><div class="row"><b class="grow" style="font-size:16px">${esc(t.name)}</b>
+    h += `<div class="card" data-key="${t.id}"><div class="row" data-hold="tpl" data-id="${t.id}">${DB.templates.length > 1 ? grip('tpl', t.id) : ''}<b class="grow" style="font-size:16px">${esc(t.name)}</b>
       <button class="btn sm" data-a="tplMenu" data-id="${t.id}" title="Routine options">⋯</button></div>
       <div class="muted small mt" style="line-height:1.55">${names.length ? names.slice(0, 8).map(esc).join('<br>') + (names.length > 8 ? `<br>+${names.length - 8} more` : '') : 'No exercises'}</div>
       ${pn || ln ? `<div class="mt">${pn}${ln}</div>` : ''}
@@ -1132,7 +1519,7 @@ function editorView() {
   let h = `<input class="title-in" data-in="wname" value="${esc(w.name)}" placeholder="${isT ? 'Routine name' : 'Workout name'}" maxlength="80">`;
   if (mode === 'active') {
     h += `<div class="row mt small muted"><span>Started ${fmtTime(w.start)}</span><span>·</span><b data-tick="elapsed" data-start="${w.start}" style="color:var(--tx)">${fmtDur((Date.now() - w.start) / 1000)}</b><span class="grow"></span>
-      <button class="btn sm" data-a="editStart" title="Change start time">Edit time</button><button class="btn sm" data-a="manualTimer" title="Start a rest timer">⏱ Timer</button></div>`;
+      <button class="btn sm" data-a="editStart" title="Change start time">Edit time</button>${S().timer ? '<button class="btn sm" data-a="manualTimer" title="Start a rest timer">⏱ Timer</button>' : ''}</div>`;
   } else if (mode === 'history') {
     h += `<div class="row mt"><div class="field grow" style="margin:0"><label>Start</label><input type="datetime-local" data-in="wstart" value="${toLocalInput(w.start)}"></div>
       <div class="field grow" style="margin:0"><label>End</label><input type="datetime-local" data-in="wend" value="${w.end ? toLocalInput(w.end) : ''}"></div></div>`;
@@ -1172,10 +1559,10 @@ function exCard(we, i, w, mode, ssLetters) {
   if (showRpe) cols.push('44px');
   if (showChk) cols.push('40px');
   const grid = `style="grid-template-columns:${cols.join(' ')}"`;
-  let h = `<div class="excard ${we.ss ? 'ss' : ''}" data-we="${we.id}"><div class="exh">
+  let h = `<div class="excard ${we.ss ? 'ss' : ''}" data-we="${we.id}" data-key="${we.id}"><div class="exh" data-hold="ex" data-id="${we.id}">${w.ex.length > 1 ? grip('ex', we.id) : ''}
     <button class="nm" data-a="openEx" data-id="${esc(we.exId)}" title="Open exercise history">${esc(ex.name)}${ex.missing ? ' <span class="badge">deleted</span>' : ''}</button>
     ${we.ss ? `<span class="badge" style="background:rgba(167,123,255,.2);color:var(--pur)" title="Superset group">SS ${ssLetters[we.ss]}</span>` : ''}
-    ${we.rest != null || (pref && pref.rest != null) ? `<span class="badge" title="Rest timer for this exercise">⏱ ${fmtDur(we.rest != null ? we.rest : pref.rest)}</span>` : ''}
+    ${S().timer && (we.rest != null || (pref && pref.rest != null)) ? `<span class="badge" title="Rest timer for this exercise">⏱ ${fmtDur(we.rest != null ? we.rest : pref.rest)}</span>` : ''}
     <button class="btn sm" data-a="exMenu" data-we="${we.id}" title="Exercise options">⋯</button></div>`;
   h += noteLine('perm', exNote(we.exId), {act: `data-a="note" data-k="exp" data-id="${esc(we.exId)}"`});
   if (mode === 'active') {
@@ -1620,6 +2007,8 @@ function exDetailView(tv) {
     const rec = recordsFrom(pairs, type);
     const totalSets = pairs.reduce((a, p) => a + p.we.sets.filter(isWorking).length, 0);
     h += `<div class="stat-grid"><div class="stat"><b>${pairs.length}</b><span>Sessions</span></div><div class="stat"><b>${totalSets}</b><span>Working sets</span></div><div class="stat"><b>${pairs.length ? relDays(pairs[0].w.start) : '—'}</b><span>Last done</span></div></div>`;
+    const tr = liftTrends(ex.id)[0];
+    if (tr) h += `<div class="card row"><span class="grow small">${esc(trendText(tr))}</span>${trendBadge(tr.st)}</div>`;
     h += `<div class="sec">Personal records</div><div class="card">${REC_BY_TYPE[type].map(k => `<div class="kv"><span>${REC[k].label}</span><b>${rec[k] ? esc(REC[k].fmt(rec[k].v, type)) + ` <span class="muted tiny">${fmtShortDate(rec[k].ts)}</span>` : '—'}</b></div>`).join('')}</div>`;
     if (type === 'wr' && pairs.length) {
       const rm = {};
@@ -1627,8 +2016,8 @@ function exDetailView(tv) {
       h += `<div class="sec">Rep maxes</div><div class="card"><table class="t"><tr><th>Reps</th><th>Best weight</th><th>Date</th></tr>${[1,2,3,4,5,6,8,10,12,15].filter(r => rm[r]).map(r => `<tr><td>${r}RM</td><td><b>${fmtW(rm[r].w)}</b></td><td class="muted small">${fmtShortDate(rm[r].ts)}</td></tr>`).join('')}</table>
         <p class="muted tiny">Best weight lifted for at least that many reps.</p></div>`;
     }
-    h += `<div class="sec">Permanent note & rest</div><div class="card"><div class="field"><label>📌 Permanent note (shown every time — seat height, grip…)</label><textarea data-in="exnote" data-id="${esc(ex.id)}" rows="${Math.max(2, noteRows(pref.note))}">${esc(pref.note)}</textarea></div>
-      <div class="field" style="margin:0"><label>Rest timer for this exercise (blank = default ${fmtDur(S().rest)})</label><input data-in="exrest" data-id="${esc(ex.id)}" value="${pref.rest != null ? fmtDur(pref.rest) : ''}" placeholder="e.g. 3:00" inputmode="text"></div></div>`;
+    h += `<div class="sec">Permanent note${S().timer ? ' & rest' : ''}</div><div class="card"><div class="field"><label>📌 Permanent note (shown every time — seat height, grip…)</label><textarea data-in="exnote" data-id="${esc(ex.id)}" rows="${Math.max(2, noteRows(pref.note))}">${esc(pref.note)}</textarea></div>
+      ${S().timer ? `<div class="field" style="margin:0"><label>Rest timer for this exercise (blank = default ${fmtDur(S().rest)})</label><input data-in="exrest" data-id="${esc(ex.id)}" value="${pref.rest != null ? fmtDur(pref.rest) : ''}" placeholder="e.g. 3:00" inputmode="text"></div>` : ''}</div>`;
     if (ex.custom) h += `<div class="btns mt"><button class="btn" data-a="editCustom" data-id="${esc(ex.id)}">Edit exercise</button><button class="btn danger" data-a="delCustom" data-id="${esc(ex.id)}">Delete</button></div>`;
   } else if (tab === 'history') {
     if (!pairs.length) h += `<div class="empty">Not done yet.</div>`;
@@ -1743,7 +2132,7 @@ function statsView() {
 /* ----- More / body / tools / settings / data ----- */
 function moreView() {
   const item = (a, icon, l, sub, extra = '') => `<div class="li tap" data-a="${a}" ${extra}><span style="font-size:20px;width:28px;text-align:center">${icon}</span><div class="grow"><b>${l}</b>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div><span class="chev">›</span></div>`;
-  const h = `<div class="sec">Tracking</div><div class="list">${item('go', '⚖️', 'Body measurements', 'Body weight, body fat, tape measurements', 'data-v="body"')}</div>
+  const h = `<div class="sec">Tracking</div><div class="list">${item('go', '📈', 'Progress', 'Which lifts are moving, sets per muscle', 'data-v="progress"')}${item('go', '🔁', 'Split cycle', 'Suggests your next workout', 'data-v="cycle"')}${item('go', '⚖️', 'Body measurements', 'Body weight, body fat, tape measurements', 'data-v="body"')}</div>
     <div class="sec">Tools</div><div class="list">${item('go', '🧮', '1RM calculator', 'Estimate max & training percentages', 'data-v="tool" data-t="1rm"')}${item('go', '🏋️', 'Plate calculator', 'What to load on each side', 'data-v="tool" data-t="plates"')}${item('go', '🔥', 'Warm-up calculator', 'Ramp-up sets to a working weight', 'data-v="tool" data-t="warmup"')}${item('go', '⏱️', 'Rest timer', 'Standalone countdown', 'data-v="tool" data-t="timer"')}</div>
     <div class="sec">App</div><div class="list">${isInstalled() ? '' : item('install', '📲', 'Install app', 'Add IronLog to your home screen')}${item('go', '⚙️', 'Settings', 'Units, timer, plates, theme', 'data-v="settings"')}${item('go', '💾', 'Backup & data', 'Export, import, CSV, reset', 'data-v="data"')}${item('go', 'ℹ️', 'About', 'IronLog v' + APP_VERSION, 'data-v="about"')}</div>`;
   return {title: 'More', body: h};
@@ -1845,9 +2234,8 @@ function settingsView() {
   const sel = (k, opts) => `<select data-in="sets" data-k="${k}" style="width:auto">${opts.map(([v, l]) => `<option value="${v}" ${String(s[k]) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const row = (l, sub, ctl) => `<div class="li"><div class="grow"><b>${l}</b>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${ctl}</div>`;
   const h = `<div class="sec">Units</div><div class="list">${row('Weight', 'All data converts automatically', sel('unit', [['kg', 'kg'], ['lb', 'lb']]))}${row('Distance', '', sel('dist', [['km', 'km'], ['mi', 'miles']]))}${row('Body measurements', '', sel('len', [['cm', 'cm'], ['in', 'inches']]))}${row('Week starts on', 'Used for streaks & weekly stats', sel('weekStart', [[6, 'Saturday'], [0, 'Sunday'], [1, 'Monday']]))}</div>
-    <div class="sec">Workout</div><div class="list">${row('Default rest timer', 'Per-exercise rest overrides this', `<input data-in="setrest" value="${fmtDur(s.rest)}" style="width:80px;text-align:center" inputmode="text">`)}
-    ${row('Auto-start rest timer', 'When you check off a set', sw('autoRest', s.autoRest))}${row('Timer sound', '', sw('sound', s.sound))}${row('Timer vibration', '', sw('vibrate', s.vibrate))}
-    ${row('RPE column', 'Rate of perceived exertion per set', sw('rpe', s.rpe))}${row('Keep screen on', 'During a workout (if the browser allows)', sw('wake', s.wake))}</div>
+    <div class="sec">Rest timer</div><div class="list">${row('Rest timer', s.timer ? '' : 'Off: no timer starts during workouts', sw('timer', s.timer))}${s.timer ? row('Start after each set', 'When you check off a set', sw('autoRest', s.autoRest)) + row('Sound', '', sw('sound', s.sound)) + row('Vibration', '', sw('vibrate', s.vibrate)) + row('Default rest', 'Per-exercise rest overrides this', `<input data-in="setrest" value="${fmtDur(s.rest)}" style="width:80px;text-align:center" inputmode="text">`) : ''}</div>
+    <div class="sec">Workout</div><div class="list">${row('RPE column', 'Rate of perceived exertion per set', sw('rpe', s.rpe))}${row('Keep screen on', 'During a workout (if the browser allows)', sw('wake', s.wake))}</div>
     <div class="sec">Barbell & plates (${u})</div><div class="list">${row('Bar weight', '', `<input data-in="setbar" value="${fmtNum(s.bar[u])}" style="width:80px;text-align:center" inputmode="decimal">`)}
     ${row('Weight increment', 'For warm-up rounding', `<input data-in="setinc" value="${fmtNum(s.inc[u])}" style="width:80px;text-align:center" inputmode="decimal">`)}
     <div class="li" style="display:block"><b>Available plates</b><div class="muted tiny mb">Comma separated, per side</div><input data-in="setplates" value="${s.plates[u].map(p => fmtNum(p)).join(', ')}" inputmode="decimal"></div></div>
@@ -1923,6 +2311,7 @@ async function importData(text) {
     const add = (key) => { const ids = new Set(DB[key].map(x => x.id)); let n = 0; for (const x of d[key]) if (!ids.has(x.id)) { DB[key].push(x); n++; } return n; };
     const n = add('workouts') + add('templates') + add('custom') + add('body');
     for (const [k, v] of Object.entries(d.exPrefs)) if (!DB.exPrefs[k]) DB.exPrefs[k] = v;
+    if (!DB.cycle.length) DB.cycle = d.cycle;
     sortWorkouts();
     toast(`Merged ${n} new item${n === 1 ? '' : 's'}`);
   }
@@ -1951,15 +2340,47 @@ const A = {
   },
   startEmpty: () => beginWorkout({id: uid(), name: '', start: Date.now(), end: null, notes: '', ex: []}),
   startTpl: el => { const t = DB.templates.find(x => x.id === el.dataset.id); if (t) beginWorkout(newWorkoutFrom(t)); },
-  newTpl: () => { const t = {id: uid(), name: 'New Routine', notes: '', ex: [], created: Date.now()}; DB.templates.push(t); save(); pushView({v: 'edit', mode: 'template', id: t.id}); },
+  newTpl: () => pushView({v: 'presets'}),
+  presetG: el => { topView().g = el.dataset.g; render(); },
+  preset: el => {
+    const p = PRESETS[el.dataset.n], have = presetTpl(p);
+    openModal(`<h3>${esc(p.name)}</h3>${p.sub ? `<p class="muted small" style="margin-top:0">${esc(p.sub)}</p>` : ''}${p.ex.map(x => `<div class="kv"><span>${esc(x.name)}</span><b style="white-space:nowrap">${x.sets} × ${esc(x.reps)}</b></div>`).join('')}
+      <div class="btns mt2"><button class="btn" data-a="closeModal">Close</button>${have ? '' : `<button class="btn pri" data-a="presetAdd" data-n="${el.dataset.n}">Add routine</button>`}</div>`);
+  },
+  presetAdd: el => { addPreset(PRESETS[el.dataset.n]); save(); closeModal(); render(); toast('Added to your routines'); },
+  program: el => {
+    const p = PROGRAMS[el.dataset.n], n = el.dataset.n;
+    openModal(`<h3>${esc(p.name)}</h3><p class="muted small" style="margin-top:0">${esc(p.sub)}</p>${p.days.map((d, i) => `<div class="kv"><span>${esc(Array.isArray(d) ? d[0] : d)}${Array.isArray(d) ? `<br><span class="muted tiny">${esc(d.slice(1).join(' → '))}</span>` : ''}</span><span class="muted small" style="white-space:nowrap">Day ${i + 1}</span></div>`).join('')}
+      <div class="btns mt2" style="flex-direction:column"><button class="btn pri block" data-a="programAdd" data-n="${n}" data-c="1">Add routines and ${DB.cycle.length ? 'replace' : 'set'} my cycle</button><button class="btn block" data-a="programAdd" data-n="${n}">Add routines only</button><button class="btn block" data-a="closeModal">Close</button></div>`);
+  },
+  programAdd: el => {
+    const p = PROGRAMS[el.dataset.n], ids = new Map(programPresets(p).map(x => [x.name, addPreset(x).id]));
+    if (el.dataset.c) DB.cycle = p.days.map(d => d === 'Rest' ? {id: uid(), name: 'Rest', rest: true, tpls: []} : Array.isArray(d) ? {id: uid(), name: d[0], rest: false, tpls: d.slice(1).map(x => ids.get(x))} : {id: uid(), name: d, rest: false, tpls: [ids.get(d)]});
+    save(); setTab('workout'); toast(el.dataset.c ? 'Routines and cycle added' : 'Added to your routines');
+  },
+  cycleStart: () => { const x = cycleNext(); if (x) beginWorkout(x.tpl ? newWorkoutFrom(x.tpl) : {id: uid(), name: x.day.name, start: Date.now(), end: null, notes: '', ex: []}); },
+  cycleOther: async () => {
+    const opts = [], seen = new Set();
+    for (const d of DB.cycle) {
+      if (d.rest) continue;
+      const ts = d.tpls.map(id => DB.templates.find(t => t.id === id)).filter(Boolean);
+      for (const t of ts.length ? ts : [null]) { const k = t ? t.id : d.name; if (!seen.has(k)) { seen.add(k); opts.push({label: t ? t.name : d.name, value: {t, d}}); } }
+    }
+    const r = await optionsSheet('Start instead', opts);
+    if (r) beginWorkout(r.t ? newWorkoutFrom(r.t) : {id: uid(), name: r.d.name, start: Date.now(), end: null, notes: '', ex: []});
+  },
+  cycleRest: () => { DB.cycle.push({id: uid(), name: 'Rest', rest: true, tpls: []}); save(); render(); },
+  cycleAdd: async () => { const v = await cycleDayForm(); if (v) { DB.cycle.push({id: uid(), name: v.name, rest: false, tpls: v.tpls}); save(); render(); } },
+  cycleEdit: async el => { const d = DB.cycle.find(x => x.id === el.dataset.id), v = d && await cycleDayForm(d); if (v) { Object.assign(d, v); save(); render(); } },
+  cycleDel: el => { DB.cycle = DB.cycle.filter(x => x.id !== el.dataset.id); save(); render(); },
+  cycleClear: async () => { if (await confirmDlg('Remove cycle?', 'Your routines and workouts stay.', 'Remove', true)) { DB.cycle = []; save(); render(); } },
+  blankTpl: () => { state.stack.pop(); const t = {id: uid(), name: 'New Routine', notes: '', ex: [], created: Date.now()}; DB.templates.push(t); save(); pushView({v: 'edit', mode: 'template', id: t.id}); },
   tplMenu: async el => {
     const t = DB.templates.find(x => x.id === el.dataset.id); if (!t) return;
     const i = DB.templates.indexOf(t);
-    const r = await optionsSheet(t.name, [{label: 'Edit routine', value: 'edit', icon: '✏️'}, {label: 'Duplicate', value: 'dup', icon: '⧉'}, i > 0 ? {label: 'Move up', value: 'up', icon: '↑'} : null,
-      i < DB.templates.length - 1 ? {label: 'Move down', value: 'down', icon: '↓'} : null, {label: 'Delete', value: 'del', icon: '🗑', danger: true}]);
+    const r = await optionsSheet(t.name, [{label: 'Edit routine', value: 'edit', icon: '✏️'}, {label: 'Duplicate', value: 'dup', icon: '⧉'}, {label: 'Delete', value: 'del', icon: '🗑', danger: true}]);
     if (r === 'edit') pushView({v: 'edit', mode: 'template', id: t.id});
     else if (r === 'dup') { const c = clone(t); c.id = uid(); c.name = t.name + ' (copy)'; c.created = Date.now(); c.ex.forEach(we => { we.id = uid(); we.sets.forEach(s => s.id = uid()); }); DB.templates.splice(i + 1, 0, c); save(); render(); }
-    else if (r === 'up' || r === 'down') { const j = r === 'up' ? i - 1 : i + 1; [DB.templates[i], DB.templates[j]] = [DB.templates[j], DB.templates[i]]; save(); render(); }
     else if (r === 'del') A.delTpl({dataset: {id: t.id}});
   },
   delTpl: async el => {
@@ -1993,10 +2414,10 @@ const A = {
     const r = await optionsSheet(ex.name, [
       {label: (we.notes || we._shownotes ? 'Delete' : 'Add') + (ed.mode === 'template' ? ' note for this routine' : ' temporary note'), value: 'notes', icon: '📝'},
       {label: pref.note ? 'Edit permanent note' : 'Add permanent note', value: 'sticky', icon: '📌'},
-      {label: `Rest timer (${fmtDur(restFor(we))})`, value: 'rest', icon: '⏱'},
+      S().timer ? {label: `Rest timer (${fmtDur(restFor(we))})`, value: 'rest', icon: '⏱'} : null,
       i < w.ex.length - 1 ? {label: we.ss && w.ex[i + 1].ss === we.ss ? 'Unlink superset with next' : 'Superset with next exercise', value: 'ss', icon: '🔗'} : null,
       we.ss ? {label: 'Remove from superset', value: 'unss', icon: '⛓'} : null,
-      i > 0 ? {label: 'Move up', value: 'up', icon: '↑'} : null, i < w.ex.length - 1 ? {label: 'Move down', value: 'down', icon: '↓'} : null,
+      we.ss && i > 0 && w.ex[i - 1].ss === we.ss ? {label: 'Move earlier in superset', value: 'up', icon: '↑'} : null,
       {label: 'Replace exercise', value: 'replace', icon: '⇄'}, {label: 'Exercise history & records', value: 'info', icon: '📈'},
       {label: 'Remove exercise', value: 'remove', icon: '🗑', danger: true}]);
     if (!r) return;
@@ -2016,7 +2437,7 @@ const A = {
       fixSupersets(w);
     }
     else if (r === 'unss') { we.ss = null; fixSupersets(w); }
-    else if (r === 'up' || r === 'down') { const j = r === 'up' ? i - 1 : i + 1; [w.ex[i], w.ex[j]] = [w.ex[j], w.ex[i]]; fixSupersets(w); }
+    else if (r === 'up') [w.ex[i], w.ex[i - 1]] = [w.ex[i - 1], w.ex[i]];
     else if (r === 'replace') {
       const ids = await openPicker({multi: false, title: 'Replace ' + ex.name});
       if (!ids) return;
@@ -2102,7 +2523,7 @@ const A = {
     }
     s.done = true;
     save();
-    if (ed.mode === 'active' && S().autoRest) {
+    if (ed.mode === 'active' && S().timer && S().autoRest) {
       const idx = ed.w.ex.indexOf(we), nx = ed.w.ex[idx + 1];
       const inSS = we.ss && nx && nx.ss === we.ss;
       if (!inSS) startRest(restFor(we));
@@ -2273,7 +2694,7 @@ const INH = {
     save(); toast('Saved');
   },
   sets: (el, c) => { if (!c) return; const k = el.dataset.k; S()[k] = k === 'weekStart' ? Number(el.value) : el.value; if (k === 'theme') applyTheme(); save(); render(); },
-  setb: (el, c) => { if (!c) return; S()[el.dataset.k] = el.checked; save(); if (el.dataset.k === 'wake') wakeLock(el.checked); },
+  setb: (el, c) => { if (!c) return; S()[el.dataset.k] = el.checked; save(); if (el.dataset.k === 'wake') wakeLock(el.checked); if (el.dataset.k === 'timer') { if (!el.checked) DB.timer = null; save(); render(); } },
   setrest: (el, c) => { if (!c) return; const s = parseDur(el.value, 's'); if (s == null || s > 3600) { el.value = fmtDur(S().rest); return toast('Invalid time', true); } S().rest = s; el.value = fmtDur(s); save(); toast('Saved'); },
   setbar: (el, c) => { if (!c) return; const n = parseNum(el.value); if (n == null || n < 0 || n > 200) { el.value = fmtNum(S().bar[S().unit]); return toast('Invalid weight', true); } S().bar[S().unit] = n; save(); toast('Saved'); },
   setinc: (el, c) => { if (!c) return; const n = parseNum(el.value); if (n == null || n <= 0 || n > 50) { el.value = fmtNum(S().inc[S().unit]); return toast('Invalid increment', true); } S().inc[S().unit] = n; save(); toast('Saved'); },
