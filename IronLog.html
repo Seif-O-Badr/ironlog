@@ -187,7 +187,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.15.0';
+const APP_VERSION = '4.16.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1112,22 +1112,53 @@ const PRESETS = [];
 Push|Push B|Shoulder focus|Overhead Press 4x5-8; Incline Bench Press 3x6-10; Cable Crossover 3x10-15; Cable Lateral Raise 4x12-20; Overhead Cable Triceps Extension 3x10-15
 Push|Push C|Machines and cables|Chest Press Machine 3x8-12; Machine Shoulder Press 3x8-12; Pec Deck 3x10-15; Machine Lateral Raise 3x12-20; Rope Pushdown 3x10-15
 Push|Push (chest focused)|Extra chest work|Bench Press 4x5-8; Incline Dumbbell Press 4x8-12; Chest Press Machine 3x8-12; Low-to-High Cable Fly 3x12-15; Lateral Raise 3x12-20; Triceps Pushdown 2x10-15
+Push|Push (shoulder focused)|Extra side and front delt work|Seated Dumbbell Press 4x6-10; Incline Dumbbell Press 3x8-12; Cable Lateral Raise 4x12-20; Machine Shoulder Press 3x8-12; Machine Lateral Raise 3x12-20; Rope Pushdown 3x10-15
+Push|Push (triceps focused)|Extra triceps work|Close-Grip Bench Press 4x5-8; Incline Dumbbell Press 3x8-12; Overhead Cable Triceps Extension 4x10-15; Lateral Raise 3x12-20; Skull Crusher 3x8-12; Rope Pushdown 3x10-15
+Push|Push (heavy)|Low reps on the big lifts|Bench Press 5x3-5; Overhead Press 4x4-6; Weighted Chest Dip 3x5-8; Lateral Raise 3x10-15; Skull Crusher 3x6-10
 Push|Push (Jeff Nippard)|From his June 2023 push day, as published by BarBend|Close-Grip Incline Bench Press 3x8, 5, 15; Machine Shoulder Press 3x10-12; Skull Crusher 3x6-8; High-to-Low Cable Fly 3x10-12; Machine Lateral Raise 3x20; Plate Front Raise 2x15-20; Diamond Push-Up 1xto failure
 Push|Push 2 (Jeff Nippard)|From his push pull legs series, as published by Fitness Volt|Bench Press 1x3-5; Larsen Press 2x10; Arnold Press 3x8-10; Cable Press-Around 2x12-15; Cable Y-Raise 3x12-15; Triceps Pushdown 3x8; Overhead Cable Triceps Extension 3x8; Cross-Body Cable Triceps Extension 2x10-12
 Pull|Pull A|Vertical pull focus|Pull-Up 4x6-10; Seated Cable Row 3x8-12; Chest-Supported Dumbbell Row 3x8-12; Face Pull 3x12-20; EZ Bar Curl 3x8-12; Hammer Curl 2x10-15
 Pull|Pull B|Row focus|Barbell Row 4x6-10; Lat Pulldown 3x8-12; Single-Arm Cable Row 3x10-12; Reverse Pec Deck 3x12-20; Incline Dumbbell Curl 3x8-12; Rope Hammer Curl 2x10-15
 Pull|Pull C|Machines and cables|Machine Lat Pulldown 3x8-12; Machine Row 3x8-12; Straight-Arm Pulldown 3x12-15; Cable Rear Delt Fly 3x12-20; Machine Preacher Curl 3x10-15
 Pull|Pull (back width)|Extra lat work|Weighted Pull-Up 3x5-8; Wide-Grip Lat Pulldown 3x8-12; Single-Arm Lat Pulldown 3x10-12; Seated Cable Row 3x8-12; Straight-Arm Pulldown 2x12-15; Dumbbell Curl 3x8-12
+Pull|Pull (back thickness)|Extra rowing|Chest-Supported T-Bar Row Machine 4x6-10; Dumbbell Row 3x8-12; Wide-Grip Seated Cable Row 3x8-12; Lat Pulldown 3x8-12; Dumbbell Shrug 3x10-15; Hammer Curl 3x8-12
+Pull|Pull (biceps focused)|Extra biceps work|Chin-Up 4x6-10; Machine Row 3x8-12; EZ Bar Curl 4x6-10; Incline Dumbbell Curl 3x8-12; Rope Hammer Curl 3x10-15; Reverse Pec Deck 3x12-20
+Pull|Pull (rear delts and traps)|Extra upper back work|Barbell Row 4x6-10; Lat Pulldown 3x8-12; Reverse Pec Deck 4x12-20; Face Pull 3x12-20; Barbell Shrug 4x8-12; Dumbbell Curl 3x8-12
+Pull|Pull (heavy)|Low reps on the big lifts|Deadlift 3x3-5; Weighted Pull-Up 4x4-6; Barbell Row 4x5-8; Face Pull 3x12-15; Barbell Curl 3x6-10
 Pull|Pull (Jeff Nippard)|From his back and biceps day, as published by BarBend|Single-Arm Lat Pulldown 3x12-15; Pull-Up 1xmax; Kroc Row 3x10-12; Cable Shrug 3x10-12; Reverse Pec Deck 3x10-12; Overhead Cable Curl 3x10-12
 Legs|Legs A|Squat focus|Back Squat 4x5-8; Romanian Deadlift 3x8-12; Leg Press 3x10-15; Seated Leg Curl 3x10-15; Standing Calf Raise 4x8-15
 Legs|Legs B|Hinge focus|Romanian Deadlift 4x6-10; Hack Squat 3x8-12; Bulgarian Split Squat 3x8-12; Lying Leg Curl 3x10-15; Leg Extension 3x12-15; Seated Calf Raise 4x10-15
 Legs|Legs C|Machines only|Leg Press 4x8-12; Seated Leg Curl 4x8-12; Leg Extension 3x10-15; Hip Adduction Machine 3x10-15; Leg Press Calf Raise 4x10-15
 Legs|Legs (glute focused)|Extra glute work|Hip Thrust 4x6-10; Bulgarian Split Squat 3x8-12; Romanian Deadlift 3x8-12; Hip Abduction Machine 3x12-20; Cable Kickback 3x12-15
+Legs|Legs (quad focused)|Extra quad work, some hamstrings|Back Squat 4x5-8; Leg Press 3x8-12; Bulgarian Split Squat 3x8-12; Leg Extension 4x10-15; Seated Leg Curl 3x10-15; Standing Calf Raise 4x8-15
+Legs|Legs (hamstring focused)|Extra hamstring work, some quads|Romanian Deadlift 4x6-10; Seated Leg Curl 4x8-12; Weighted Back Extension 3x10-15; Lying Leg Curl 3x10-15; Hack Squat 3x8-12; Seated Calf Raise 4x10-15
+Legs|Legs (glutes and hamstrings)|Second lower day for glutes|Hip Thrust 4x8-12; Single-Leg Romanian Deadlift 3x8-12; Lying Leg Curl 3x10-15; Step-Up 3x8-12 each leg; Hip Abduction Machine 3x15-20; Standing Calf Raise 3x10-15
+Legs|Legs (heavy)|Low reps on the big lifts|Back Squat 5x3-5; Romanian Deadlift 4x5-8; Leg Press 3x6-10; Lying Leg Curl 3x8-12; Standing Calf Raise 4x6-10
 Legs|Legs (Jeff Nippard)|From his leg day, as published by Fitness Volt|Back Squat 1x2-4; Pause Squat 2x5; Romanian Deadlift 3x8-10; Walking Lunge 2x10 each leg; Seated Leg Curl 3x10-12; Leg Press Calf Raise 4x10-12; Weighted Decline Sit-Up 3x10-12
 Upper|Upper A|Strength focus|Bench Press 4x5-8; Barbell Row 4x6-10; Overhead Press 3x6-10; Lat Pulldown 3x8-12; EZ Bar Curl 3x8-12; Skull Crusher 3x8-12
 Upper|Upper B|Higher reps|Incline Dumbbell Press 4x8-12; Seated Cable Row 4x8-12; Machine Shoulder Press 3x10-12; Pull-Up 3x6-12; Lateral Raise 3x12-20; Hammer Curl 3x10-15; Rope Pushdown 3x10-15
+Upper|Upper (push focused)|Extra chest, shoulders and triceps|Bench Press 4x5-8; Seated Dumbbell Press 3x8-12; Lat Pulldown 3x8-12; Pec Deck 3x10-15; Seated Cable Row 3x8-12; Lateral Raise 3x12-20; Triceps Pushdown 3x10-15
+Upper|Upper (pull focused)|Extra back, rear delts and biceps|Pull-Up 4x6-10; Barbell Row 4x6-10; Incline Dumbbell Press 4x8-12; Chest-Supported Dumbbell Row 3x8-12; Reverse Pec Deck 3x12-20; Lateral Raise 3x12-20; EZ Bar Curl 3x8-12
+Upper|Upper (heavy)|Low reps on the big lifts|Bench Press 4x3-5; Barbell Row 4x4-6; Overhead Press 3x5-8; Weighted Pull-Up 3x5-8; Barbell Curl 2x6-10; Skull Crusher 2x6-10
+Upper|Upper (machines and cables)|Easy to set up|Chest Press Machine 4x8-12; Machine Row 4x8-12; Machine Shoulder Press 3x8-12; Machine Lat Pulldown 3x8-12; Machine Lateral Raise 3x12-20; Cable Curl 3x10-15; Triceps Pushdown 3x10-15
 Lower|Lower A|Squat focus|Back Squat 4x5-8; Romanian Deadlift 3x8-12; Leg Extension 3x10-15; Lying Leg Curl 3x10-15; Standing Calf Raise 4x8-15; Cable Crunch 3x10-15
 Lower|Lower B|Hinge focus|Deadlift 3x3-6; Leg Press 4x8-12; Walking Lunge 3x10-12 each leg; Seated Leg Curl 3x10-15; Seated Calf Raise 4x10-15; Hanging Leg Raise 3x8-15
+Lower|Lower (quad focused)|Extra quad work|Hack Squat 4x6-10; Leg Press 3x10-15; Romanian Deadlift 3x8-12; Leg Extension 4x10-15; Standing Calf Raise 4x8-15; Cable Crunch 3x10-15
+Lower|Lower (hamstring focused)|Extra hamstring work|Romanian Deadlift 4x6-10; Lying Leg Curl 4x8-12; Bulgarian Split Squat 3x8-12; Weighted Back Extension 3x10-15; Seated Calf Raise 4x10-15; Hanging Leg Raise 3x8-15
+Lower|Lower (heavy)|Low reps on the big lifts|Back Squat 4x3-5; Deadlift 3x3-5; Leg Press 3x6-10; Lying Leg Curl 3x6-10; Standing Calf Raise 4x6-10
+Lower|Lower (machines)|Easy to set up|Leg Press 4x8-12; Seated Leg Curl 4x8-12; Leg Extension 3x10-15; Machine Hip Thrust 3x8-12; Leg Press Calf Raise 4x10-15; Machine Crunch 3x10-15
+Anterior / Posterior|Anterior A|Front of the body: quads, chest, shoulders, triceps|Back Squat 4x5-8; Bench Press 4x5-8; Leg Extension 3x10-15; Incline Dumbbell Press 3x8-12; Lateral Raise 3x12-20; Triceps Pushdown 3x10-15; Cable Crunch 3x10-15
+Anterior / Posterior|Posterior A|Back of the body: hamstrings, back, rear delts, biceps|Romanian Deadlift 4x6-10; Pull-Up 4x6-10; Seated Leg Curl 3x10-15; Seated Cable Row 3x8-12; Reverse Pec Deck 3x12-20; EZ Bar Curl 3x8-12; Standing Calf Raise 4x8-15
+Anterior / Posterior|Anterior B|Second front day|Overhead Press 4x5-8; Leg Press 4x8-12; Chest Press Machine 3x8-12; Bulgarian Split Squat 3x8-12; Cable Lateral Raise 3x12-20; Overhead Cable Triceps Extension 3x10-15; Hanging Leg Raise 3x8-15
+Anterior / Posterior|Posterior B|Second back day|Barbell Row 4x6-10; Hip Thrust 3x8-12; Lat Pulldown 3x8-12; Lying Leg Curl 4x8-12; Face Pull 3x12-20; Hammer Curl 3x10-15; Seated Calf Raise 4x10-15
+Anterior / Posterior|Anterior (quad focused)|Quads first, then chest and shoulders|Back Squat 4x5-8; Leg Press 3x8-12; Leg Extension 4x10-15; Incline Dumbbell Press 3x8-12; Lateral Raise 3x12-20; Triceps Pushdown 2x10-15
+Anterior / Posterior|Posterior (hamstring focused)|Hamstrings first, then back|Romanian Deadlift 4x6-10; Seated Leg Curl 4x8-12; Weighted Back Extension 3x10-15; Lat Pulldown 3x8-12; Machine Row 3x8-12; Dumbbell Curl 2x8-12; Seated Calf Raise 3x10-15
+Anterior / Posterior|Anterior (chest and shoulders)|Upper body first, then quads|Bench Press 4x5-8; Seated Dumbbell Press 3x8-12; Pec Deck 3x10-15; Lateral Raise 4x12-20; Hack Squat 3x8-12; Skull Crusher 3x8-12
+Anterior / Posterior|Posterior (back focused)|Back first, then hamstrings|Weighted Pull-Up 4x5-8; Chest-Supported Dumbbell Row 4x8-12; Straight-Arm Pulldown 3x12-15; Reverse Pec Deck 3x12-20; Lying Leg Curl 3x10-15; EZ Bar Curl 3x8-12; Standing Calf Raise 3x8-15
+Torso / Limbs|Torso A|Chest, back and shoulders|Bench Press 4x5-8; Barbell Row 4x6-10; Incline Dumbbell Press 3x8-12; Lat Pulldown 3x8-12; Lateral Raise 3x12-20; Face Pull 3x12-20
+Torso / Limbs|Limbs A|Legs and arms, squat focus|Back Squat 4x5-8; Seated Leg Curl 3x10-15; Leg Extension 3x10-15; EZ Bar Curl 3x8-12; Skull Crusher 3x8-12; Standing Calf Raise 4x8-15
+Torso / Limbs|Torso B|Chest, back and shoulders|Overhead Press 4x5-8; Pull-Up 4x6-10; Chest Press Machine 3x8-12; Seated Cable Row 3x8-12; Cable Lateral Raise 3x12-20; Reverse Pec Deck 3x12-20
+Torso / Limbs|Limbs B|Legs and arms, hinge focus|Romanian Deadlift 4x6-10; Leg Press 3x8-12; Lying Leg Curl 3x10-15; Incline Dumbbell Curl 3x8-12; Overhead Cable Triceps Extension 3x10-15; Seated Calf Raise 4x10-15
 Arnold|Arnold: Chest & Back|Shorter version|Bench Press 4x6-10; Pull-Up 4x6-12; Incline Dumbbell Press 3x8-12; Barbell Row 3x8-12; Dumbbell Fly 3x10-15; Seated Cable Row 3x8-12
 Arnold|Arnold: Arms & Shoulders|Shorter version|Overhead Press 4x6-10; Lateral Raise 4x12-20; Barbell Curl 3x8-12; Skull Crusher 3x8-12; Rear Delt Fly 3x12-20; Incline Dumbbell Curl 3x10-12; Triceps Pushdown 3x10-15
 Arnold|Arnold: Legs|Shorter version|Back Squat 4x6-10; Romanian Deadlift 3x8-12; Walking Lunge 3x10-12 each leg; Lying Leg Curl 3x10-15; Standing Calf Raise 4x10-15; Hanging Leg Raise 3x10-20
@@ -1138,10 +1169,32 @@ Full body|Full Body A|Squat and bench|Back Squat 3x5-8; Bench Press 3x5-8; Barbe
 Full body|Full Body B|Hinge and press|Romanian Deadlift 3x6-10; Overhead Press 3x6-10; Lat Pulldown 3x8-12; Leg Extension 2x10-15; Triceps Pushdown 2x10-15; Standing Calf Raise 3x8-15
 Full body|Full Body C|Machines and dumbbells|Leg Press 3x8-12; Incline Dumbbell Press 3x8-12; Seated Cable Row 3x8-12; Seated Leg Curl 3x10-15; Face Pull 2x12-20; Hammer Curl 2x10-15
 Full body|Full Body (dumbbells only)|Home or hotel gym|Goblet Squat 3x8-15; Dumbbell Bench Press 3x8-12; Dumbbell Row 3x8-12; Dumbbell Romanian Deadlift 3x8-12; Dumbbell Shoulder Press 3x8-12; Dumbbell Curl 2x10-15
+Full body|Full Body (30 minutes)|Few exercises, done quickly|Leg Press 3x8-12; Dumbbell Bench Press 3x8-12; Lat Pulldown 3x8-12; Seated Leg Curl 2x10-15; Lateral Raise 2x12-20
+Full body|Full Body (push focused)|Extra chest, shoulders and triceps|Bench Press 4x5-8; Hack Squat 3x8-12; Seated Dumbbell Press 3x8-12; Lat Pulldown 3x8-12; Seated Leg Curl 2x10-15; Triceps Pushdown 3x10-15
+Full body|Full Body (pull focused)|Extra back and biceps|Pull-Up 4x6-10; Romanian Deadlift 3x8-12; Seated Cable Row 3x8-12; Chest Press Machine 3x8-12; Leg Extension 2x10-15; EZ Bar Curl 3x8-12
+Full body|Full Body (leg focused)|Extra quads and hamstrings|Back Squat 4x5-8; Seated Leg Curl 3x8-12; Leg Extension 3x10-15; Incline Dumbbell Press 3x8-12; Machine Row 3x8-12; Standing Calf Raise 3x8-15
+Full body|5x5 A|Squat, bench, row|Back Squat 5x5; Bench Press 5x5; Barbell Row 5x5
+Full body|5x5 B|Squat, press, deadlift|Back Squat 5x5; Overhead Press 5x5; Deadlift 1x5
+Dumbbells|Dumbbell Push|Dumbbells and a bench|Dumbbell Bench Press 4x8-12; Seated Dumbbell Press 3x8-12; Incline Dumbbell Fly 3x10-15; Lateral Raise 4x12-20; Overhead Dumbbell Triceps Extension 3x10-15
+Dumbbells|Dumbbell Pull|Dumbbells and a bench|Dumbbell Row 4x8-12; Chest-Supported Dumbbell Row 3x8-12; Dumbbell Pullover 3x10-15; Rear Delt Fly 3x12-20; Incline Dumbbell Curl 3x8-12; Hammer Curl 3x10-15
+Dumbbells|Dumbbell Legs|Dumbbells and a bench|Bulgarian Split Squat 4x8-12; Dumbbell Romanian Deadlift 4x8-12; Goblet Squat 3x10-15; Walking Lunge 3x10-12 each leg; Single-Leg Calf Raise 4x10-15 each leg
+Bodyweight|Bodyweight Push|No weights|Push-Up 4x8-20; Pike Push-Up 3x6-12; Decline Push-Up 3x8-15; Diamond Push-Up 3x6-15; Plank 3x30-60 s
+Bodyweight|Bodyweight Pull|Needs a pull-up bar|Pull-Up 4x5-12; Chin-Up 3x5-12; Inverted Row 4x8-15; Superman 3x12-20; Hanging Leg Raise 3x8-15
+Bodyweight|Bodyweight Legs|No weights|Pistol Squat 3x4-10 each leg; Jump Squat 3x8-12; Bodyweight Squat 3x15-30; Nordic Curl 3x4-8; Single-Leg Hip Thrust 3x10-15 each leg; Bodyweight Calf Raise 4x15-25
 Body part|Chest Day||Bench Press 4x5-8; Incline Dumbbell Press 4x8-12; Chest Press Machine 3x8-12; Pec Deck 3x12-15
 Body part|Back Day||Pull-Up 4x6-10; Barbell Row 4x6-10; Close-Grip Lat Pulldown 3x8-12; Seated Cable Row 3x10-12; Straight-Arm Pulldown 2x12-15
 Body part|Shoulder Day||Overhead Press 4x5-8; Seated Dumbbell Press 3x8-12; Lateral Raise 4x12-20; Reverse Pec Deck 4x12-20; Dumbbell Shrug 3x10-15
-Body part|Arm Day||EZ Bar Curl 4x8-12; Close-Grip Bench Press 4x6-10; Incline Dumbbell Curl 3x8-12; Overhead Cable Triceps Extension 3x10-15; Hammer Curl 3x10-15; Rope Pushdown 3x10-15`;
+Body part|Arm Day||EZ Bar Curl 4x8-12; Close-Grip Bench Press 4x6-10; Incline Dumbbell Curl 3x8-12; Overhead Cable Triceps Extension 3x10-15; Hammer Curl 3x10-15; Rope Pushdown 3x10-15
+Body part|Leg Day||Back Squat 4x5-8; Leg Press 3x8-12; Romanian Deadlift 3x8-12; Leg Extension 3x10-15; Seated Leg Curl 3x10-15; Standing Calf Raise 4x8-15
+Body part|Quad Day||Back Squat 4x5-8; Hack Squat 3x8-12; Leg Press 3x10-15; Leg Extension 4x10-15; Seated Calf Raise 4x10-15
+Body part|Hamstring & Glute Day||Romanian Deadlift 4x6-10; Hip Thrust 4x8-12; Seated Leg Curl 4x8-12; Lying Leg Curl 3x10-15; Standing Calf Raise 4x8-15
+Body part|Chest & Triceps||Bench Press 4x5-8; Incline Dumbbell Press 4x8-12; Pec Deck 3x10-15; Overhead Cable Triceps Extension 3x10-15; Triceps Pushdown 3x10-15
+Body part|Back & Biceps||Pull-Up 4x6-10; Barbell Row 4x6-10; Seated Cable Row 3x8-12; EZ Bar Curl 3x8-12; Hammer Curl 3x10-15
+Body part|Chest & Biceps||Bench Press 4x5-8; Incline Dumbbell Press 4x8-12; Cable Crossover 3x10-15; Incline Dumbbell Curl 3x8-12; Cable Curl 3x10-15
+Body part|Back & Triceps||Lat Pulldown 4x8-12; Barbell Row 4x6-10; Single-Arm Cable Row 3x10-12; Skull Crusher 3x8-12; Rope Pushdown 3x10-15
+Body part|Legs & Shoulders||Back Squat 4x5-8; Romanian Deadlift 3x8-12; Leg Extension 3x10-15; Seated Dumbbell Press 4x6-10; Lateral Raise 4x12-20; Reverse Pec Deck 3x12-20
+Body part|Shoulders & Arms||Overhead Press 4x5-8; Lateral Raise 4x12-20; Reverse Pec Deck 3x12-20; EZ Bar Curl 3x8-12; Triceps Pushdown 3x10-15; Hammer Curl 2x10-15; Overhead Cable Triceps Extension 2x10-15
+Body part|Abs & Calves||Cable Crunch 4x10-15; Hanging Leg Raise 3x8-15; Pallof Press 3x10-15 each side; Standing Calf Raise 4x8-15; Seated Calf Raise 4x10-15`;
   for (const line of raw.split('\n')) {
     const [g, name, sub, list] = line.split('|');
     PRESETS.push({g, name, sub, ex: list.split(';').map(x => { const m = /^(.+?) (\d+)x(.+)$/.exec(x.trim()); return {name: m[1], sets: Number(m[2]), reps: m[3]}; })});
@@ -1149,14 +1202,46 @@ Body part|Arm Day||EZ Bar Curl 4x8-12; Close-Grip Bench Press 4x6-10; Incline Du
 })();
 /* days: a routine name, 'Rest', or [slot name, routine, routine…] for a day that rotates through several routines */
 const PROGRAMS = [
-  {name: 'Push Pull Legs', sub: '3 days, then rest', days: ['Push A', 'Pull A', 'Legs A', 'Rest']},
-  {name: 'Push Pull Legs ×2', sub: '6 days, then rest', days: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B', 'Rest']},
-  {name: 'Push Pull Legs (Jeff Nippard)', sub: '3 days, then rest', days: ['Push (Jeff Nippard)', 'Pull (Jeff Nippard)', 'Legs (Jeff Nippard)', 'Rest']},
-  {name: 'Arnold split', sub: '3 days, then rest', days: ['Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Arnold: Legs', 'Rest']},
-  {name: 'Arnold split (classic)', sub: '3 long days, then rest', days: ['Arnold classic: Chest & Back', 'Arnold classic: Arms & Shoulders', 'Arnold classic: Legs', 'Rest']},
-  {name: 'Upper Lower', sub: '4 days a week', days: ['Upper A', 'Lower A', 'Rest', 'Upper B', 'Lower B', 'Rest', 'Rest']},
-  {name: 'Upper Lower Arnold', sub: 'Arnold day changes each round', days: ['Upper A', 'Lower A', 'Rest', ['Arnold', 'Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Arnold: Legs'], 'Rest']},
-  {name: 'Full Body', sub: '3 days a week', days: ['Full Body A', 'Rest', 'Full Body B', 'Rest', 'Full Body C', 'Rest', 'Rest']}
+  {g: 'Push Pull Legs', name: 'Push Pull Legs', sub: '3 days, then rest', days: ['Push A', 'Pull A', 'Legs A', 'Rest']},
+  {g: 'Push Pull Legs', name: 'Push Pull Legs ×2', sub: '6 days, then rest', days: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B', 'Rest']},
+  {g: 'Push Pull Legs', name: 'PPL: quads, then hamstrings', sub: '6 days, then rest', days: ['Push A', 'Pull A', 'Legs (quad focused)', 'Push B', 'Pull B', 'Legs (hamstring focused)', 'Rest']},
+  {g: 'Push Pull Legs', name: 'PPL: new focus each time', sub: '6 days: chest, width, quads, then shoulders, thickness, hamstrings', days: ['Push (chest focused)', 'Pull (back width)', 'Legs (quad focused)', 'Push (shoulder focused)', 'Pull (back thickness)', 'Legs (hamstring focused)', 'Rest']},
+  {g: 'Push Pull Legs', name: 'PPL: rotating focus', sub: '3 days, then rest. Each day changes focus every round', days: [['Push', 'Push (chest focused)', 'Push (shoulder focused)', 'Push (triceps focused)'], ['Pull', 'Pull (back width)', 'Pull (back thickness)', 'Pull (biceps focused)'], ['Legs', 'Legs (quad focused)', 'Legs (hamstring focused)', 'Legs (glute focused)'], 'Rest']},
+  {g: 'Push Pull Legs', name: 'PPL: arms focused', sub: '6 days, then rest', days: ['Push (triceps focused)', 'Pull (biceps focused)', 'Legs A', 'Push B', 'Pull (biceps focused)', 'Legs B', 'Rest']},
+  {g: 'Push Pull Legs', name: 'PPL: heavy, then higher reps', sub: '6 days, then rest', days: ['Push (heavy)', 'Pull (heavy)', 'Legs (heavy)', 'Push C', 'Pull C', 'Legs C', 'Rest']},
+  {g: 'Push Pull Legs', name: 'PPL: machines and cables', sub: '3 days, then rest', days: ['Push C', 'Pull C', 'Legs C', 'Rest']},
+  {g: 'Push Pull Legs', name: 'Push Pull Legs (Jeff Nippard)', sub: '3 days, then rest', days: ['Push (Jeff Nippard)', 'Pull (Jeff Nippard)', 'Legs (Jeff Nippard)', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower', sub: '4 days a week', days: ['Upper A', 'Lower A', 'Rest', 'Upper B', 'Lower B', 'Rest', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower: quads, then hamstrings', sub: '4 days a week, upper days switch from push to pull focus', days: ['Upper (push focused)', 'Lower (quad focused)', 'Rest', 'Upper (pull focused)', 'Lower (hamstring focused)', 'Rest', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower: heavy, then higher reps', sub: '4 days a week', days: ['Upper (heavy)', 'Lower (heavy)', 'Rest', 'Upper B', 'Lower (machines)', 'Rest', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower: every other day', sub: '3 or 4 days a week', days: ['Upper A', 'Rest', 'Lower A', 'Rest', 'Upper B', 'Rest', 'Lower B', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower: machines and cables', sub: '4 days a week', days: ['Upper (machines and cables)', 'Lower (machines)', 'Rest', 'Upper (machines and cables)', 'Lower (machines)', 'Rest', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower + arm day', sub: '5 days a week', days: ['Upper A', 'Lower A', 'Rest', 'Upper B', 'Lower B', 'Shoulders & Arms', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower Push Pull Legs', sub: '5 days a week', days: ['Upper A', 'Lower A', 'Rest', 'Push B', 'Pull B', 'Legs B', 'Rest']},
+  {g: 'Upper Lower', name: 'Upper Lower Arnold', sub: 'Arnold day changes each round', days: ['Upper A', 'Lower A', 'Rest', ['Arnold', 'Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Arnold: Legs'], 'Rest']},
+  {g: 'Bro split', name: 'Bro split', sub: '5 days: one body part a day', days: ['Chest Day', 'Back Day', 'Shoulder Day', 'Arm Day', 'Leg Day', 'Rest', 'Rest']},
+  {g: 'Bro split', name: 'Bro split: legs in the middle', sub: '5 days with a rest after legs', days: ['Chest Day', 'Back Day', 'Leg Day', 'Rest', 'Shoulder Day', 'Arm Day', 'Rest']},
+  {g: 'Bro split', name: 'Bro split: quads and hamstrings apart', sub: '6 days, then rest', days: ['Chest Day', 'Quad Day', 'Back Day', 'Shoulder Day', 'Hamstring & Glute Day', 'Arm Day', 'Rest']},
+  {g: 'Bro split', name: 'Bro split: 4 days', sub: 'Two body parts on upper days', days: ['Chest & Triceps', 'Back & Biceps', 'Rest', 'Shoulder Day', 'Leg Day', 'Rest', 'Rest']},
+  {g: 'Bro split', name: 'Bro split: 3 days', sub: 'Everything once in 3 days', days: ['Chest & Triceps', 'Rest', 'Back & Biceps', 'Rest', 'Legs & Shoulders', 'Rest', 'Rest']},
+  {g: 'Bro split', name: 'Bro split: opposite arms', sub: 'Fresh arms: chest with biceps, back with triceps', days: ['Chest & Biceps', 'Back & Triceps', 'Legs & Shoulders', 'Rest']},
+  {g: 'Anterior Posterior', name: 'Anterior Posterior', sub: '4 days a week: front of the body, then back', days: ['Anterior A', 'Posterior A', 'Rest', 'Anterior B', 'Posterior B', 'Rest', 'Rest']},
+  {g: 'Anterior Posterior', name: 'Anterior Posterior: 2 on, 1 off', sub: 'More often: 4 or 5 days a week', days: ['Anterior A', 'Posterior A', 'Rest', 'Anterior B', 'Posterior B', 'Rest']},
+  {g: 'Anterior Posterior', name: 'Anterior Posterior: legs, then upper body', sub: '4 days: quads and hamstrings first, then chest and back', days: ['Anterior (quad focused)', 'Posterior (hamstring focused)', 'Rest', 'Anterior (chest and shoulders)', 'Posterior (back focused)', 'Rest', 'Rest']},
+  {g: 'Anterior Posterior', name: 'Anterior Posterior + arm day', sub: '5 days a week', days: ['Anterior A', 'Posterior A', 'Rest', 'Anterior B', 'Posterior B', 'Arm Day', 'Rest']},
+  {g: 'Torso Limbs', name: 'Torso Limbs', sub: '4 days a week: trunk, then arms and legs', days: ['Torso A', 'Limbs A', 'Rest', 'Torso B', 'Limbs B', 'Rest', 'Rest']},
+  {g: 'Torso Limbs', name: 'Torso Limbs: 2 on, 1 off', sub: 'More often: 4 or 5 days a week', days: ['Torso A', 'Limbs A', 'Rest', 'Torso B', 'Limbs B', 'Rest']},
+  {g: 'Arnold', name: 'Arnold split', sub: '3 days, then rest', days: ['Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Arnold: Legs', 'Rest']},
+  {g: 'Arnold', name: 'Arnold split: quads, then hamstrings', sub: '6 days, then rest', days: ['Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Legs (quad focused)', 'Arnold: Chest & Back', 'Arnold: Arms & Shoulders', 'Legs (hamstring focused)', 'Rest']},
+  {g: 'Arnold', name: 'Arnold split (classic)', sub: '3 long days, then rest', days: ['Arnold classic: Chest & Back', 'Arnold classic: Arms & Shoulders', 'Arnold classic: Legs', 'Rest']},
+  {g: 'Full body', name: 'Full Body', sub: '3 days a week', days: ['Full Body A', 'Rest', 'Full Body B', 'Rest', 'Full Body C', 'Rest', 'Rest']},
+  {g: 'Full body', name: 'Full Body: new focus each day', sub: '3 days a week: push, legs, pull', days: ['Full Body (push focused)', 'Rest', 'Full Body (leg focused)', 'Rest', 'Full Body (pull focused)', 'Rest', 'Rest']},
+  {g: 'Full body', name: 'Full Body: 2 days', sub: 'For busy weeks', days: ['Full Body A', 'Rest', 'Rest', 'Full Body B', 'Rest', 'Rest', 'Rest']},
+  {g: 'Full body', name: 'Full Body: 30 minutes', sub: 'Every other day', days: ['Full Body (30 minutes)', 'Rest']},
+  {g: 'Full body', name: '5x5 strength', sub: '3 days a week, two workouts taking turns', days: ['5x5 A', 'Rest', '5x5 B', 'Rest']},
+  {g: 'Glutes, home and travel', name: 'Glute focused', sub: '4 days a week', days: ['Legs (glute focused)', 'Upper A', 'Rest', 'Legs (glutes and hamstrings)', 'Upper B', 'Rest', 'Rest']},
+  {g: 'Glutes, home and travel', name: 'Dumbbells only', sub: '3 days, then rest', days: ['Dumbbell Push', 'Dumbbell Pull', 'Dumbbell Legs', 'Rest']},
+  {g: 'Glutes, home and travel', name: 'Bodyweight only', sub: '3 days, then rest. Needs a pull-up bar', days: ['Bodyweight Push', 'Bodyweight Pull', 'Bodyweight Legs', 'Rest']}
 ];
 const programPresets = p => [...new Set(p.days.flatMap(d => Array.isArray(d) ? d.slice(1) : d === 'Rest' ? [] : [d]))].map(n => PRESETS.find(x => x.name === n));
 function presetEx(name) { return DB.custom.find(e => !e.archived && e.name.toLowerCase() === name.toLowerCase()) || BUILTIN.find(e => e.name === name); }
@@ -1180,9 +1265,9 @@ function presetsView(tv) {
   const g = tv.g || 'Programs', groups = ['Programs', ...new Set(PRESETS.map(p => p.g))];
   const li = (a, k, name, sub, added) => `<div class="li tap" data-a="${a}" data-n="${k}"><div class="grow"><b>${esc(name)}</b>${added ? ' <span class="badge ok">Added</span>' : ''}<div class="muted tiny">${esc(sub)}</div></div><span class="chev">›</span></div>`;
   const h = `<button class="btn pri block" data-a="blankTpl" style="padding:14px">＋ Make my own</button>
-    <div class="sec">Or pick one</div><div class="chips mb">${groups.map(x => `<button class="chip ${x === g ? 'on' : ''}" data-a="presetG" data-g="${x}">${x}</button>`).join('')}</div>
-    <div class="list">${g === 'Programs' ? PROGRAMS.map((p, i) => li('program', i, p.name, p.sub, programPresets(p).every(presetTpl))).join('')
-      : PRESETS.map((p, i) => p.g === g ? li('preset', i, p.name, `${p.ex.length} exercises · ${p.ex.reduce((a, x) => a + x.sets, 0)} sets`, presetTpl(p)) : '').join('')}</div>
+    <div class="sec">Or pick one</div><div class="chips mb">${groups.map(x => `<button class="chip ${x === g ? 'on' : ''}" data-a="presetG" data-g="${x}">${x === 'Programs' ? 'Full splits' : x} <span class="tiny">${x === 'Programs' ? PROGRAMS.length : PRESETS.filter(p => p.g === x).length}</span></button>`).join('')}</div>
+    ${g === 'Programs' ? [...new Set(PROGRAMS.map(p => p.g))].map(k => `<div class="sec">${k}</div><div class="list">${PROGRAMS.map((p, i) => p.g === k ? li('program', i, p.name, p.sub, programPresets(p).every(presetTpl)) : '').join('')}</div>`).join('')
+      : `<div class="list">${PRESETS.map((p, i) => p.g === g ? li('preset', i, p.name, `${p.sub ? p.sub + ' · ' : ''}${p.ex.length} exercises · ${p.ex.reduce((a, x) => a + x.sets, 0)} sets`, presetTpl(p)) : '').join('')}</div>`}
     <p class="muted tiny">Everything can be edited after you add it.</p>`;
   return {title: 'New routine', back: true, body: h};
 }
@@ -2341,7 +2426,7 @@ const A = {
   startEmpty: () => beginWorkout({id: uid(), name: '', start: Date.now(), end: null, notes: '', ex: []}),
   startTpl: el => { const t = DB.templates.find(x => x.id === el.dataset.id); if (t) beginWorkout(newWorkoutFrom(t)); },
   newTpl: () => pushView({v: 'presets'}),
-  presetG: el => { topView().g = el.dataset.g; render(); },
+  presetG: el => { topView().g = el.dataset.g; render(); const c = $('.chip.on[data-a=presetG]'), r = c.parentNode; r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.offsetWidth) / 2; },
   preset: el => {
     const p = PRESETS[el.dataset.n], have = presetTpl(p);
     openModal(`<h3>${esc(p.name)}</h3>${p.sub ? `<p class="muted small" style="margin-top:0">${esc(p.sub)}</p>` : ''}${p.ex.map(x => `<div class="kv"><span>${esc(x.name)}</span><b style="white-space:nowrap">${x.sets} × ${esc(x.reps)}</b></div>`).join('')}
@@ -2350,7 +2435,7 @@ const A = {
   presetAdd: el => { addPreset(PRESETS[el.dataset.n]); save(); closeModal(); render(); toast('Added to your routines'); },
   program: el => {
     const p = PROGRAMS[el.dataset.n], n = el.dataset.n;
-    openModal(`<h3>${esc(p.name)}</h3><p class="muted small" style="margin-top:0">${esc(p.sub)}</p>${p.days.map((d, i) => `<div class="kv"><span>${esc(Array.isArray(d) ? d[0] : d)}${Array.isArray(d) ? `<br><span class="muted tiny">${esc(d.slice(1).join(' → '))}</span>` : ''}</span><span class="muted small" style="white-space:nowrap">Day ${i + 1}</span></div>`).join('')}
+    openModal(`<h3>${esc(p.name)}</h3><p class="muted small" style="margin-top:0">${esc(p.sub)}</p>${p.days.map((d, i) => `<div class="kv"><span>${esc(Array.isArray(d) ? d[0] : d)}${d === 'Rest' ? '' : `<br><span class="muted tiny">${esc(Array.isArray(d) ? d.slice(1).join(' → ') : PRESETS.find(x => x.name === d).ex.map(x => x.name).join(', '))}</span>`}</span><span class="muted small" style="white-space:nowrap">Day ${i + 1}</span></div>`).join('')}
       <div class="btns mt2" style="flex-direction:column"><button class="btn pri block" data-a="programAdd" data-n="${n}" data-c="1">Add routines and ${DB.cycle.length ? 'replace' : 'set'} my cycle</button><button class="btn block" data-a="programAdd" data-n="${n}">Add routines only</button><button class="btn block" data-a="closeModal">Close</button></div>`);
   },
   programAdd: el => {
