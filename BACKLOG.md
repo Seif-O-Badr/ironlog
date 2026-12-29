@@ -2,6 +2,11 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.17.0
+- **Custom button hidden on iPhone:** dialogs now fit the visible part of the screen, below the status bar and above the keyboard.
+- **Older devices:** no longer needs recent browser features.
+- **Linked exercises:** an orange chain icon links two exercises (superset), three (tri-set) or more (giant set).
+
 ## Done in 4.16.0
 - **More presets:** 40 full splits (push pull legs with changing focus, bro split, anterior/posterior, torso/limbs and more) and 87 single workouts.
 
