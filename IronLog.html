@@ -90,10 +90,21 @@ h1,h2,h3,h4{margin:0}
 .excard.ss{border-left:4px solid var(--ac)}
 .excard.lk,.card.lk{margin-bottom:0}
 .lnk{flex:none;width:34px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--ac);border:1px solid var(--line)}
-.lnk svg,.chain svg{width:18px;height:18px;display:block}
+.lnk svg{width:18px;height:18px;display:block}
 .lnk.on{background:var(--ac);border-color:var(--ac);color:#111}
-.chain{display:flex;align-items:center;justify-content:center;width:100%;height:34px;color:var(--ac);font-size:12px;font-weight:700}
-.chain span{margin-left:5px}
+/* two hanging chains hook into a hole in each card; they lie over the card edges */
+.excard.lk,.card.lk{padding-bottom:24px}
+.chain{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:44px;pointer-events:none}
+.chain+.excard,.chain+.card{padding-top:24px}
+.chain svg{position:absolute;top:-20px;width:24px;height:84px;overflow:visible}
+.chain svg:first-child{left:26px}.chain svg:last-child{right:26px}
+.chain .cl{pointer-events:auto;padding:5px 12px;border-radius:14px;border:1px solid var(--ac);color:var(--ac);font-size:12px;font-weight:700}
+.chain .cl i{font-style:normal;opacity:.7;margin-left:6px}
+.chain .hole{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.chain .c1{stroke:#7a3300}.chain .c2{stroke:#ff7a1a}.chain .c3{stroke:#ffc48f}
+@keyframes hook{0%{transform:translateY(-26px) rotate(-14deg);opacity:0}45%{transform:none;opacity:1}62%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}100%{transform:none}}
+.chain.new svg{transform-origin:50% 10%;animation:hook .7s ease-out}
+@media (prefers-reduced-motion:reduce){.chain.new svg{animation:none}}
 .lki{color:var(--ac)}.lki svg{width:13px;height:13px;vertical-align:-2px}
 .exh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .exh .nm{font-weight:700;color:var(--ac);font-size:16px;text-align:left;flex:1;min-width:0}
@@ -204,7 +215,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.17.0';
+const APP_VERSION = '4.17.1';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1662,10 +1673,17 @@ function editorView() {
 const linkedNext = (w, i) => !!(w.ex[i].ss && w.ex[i + 1] && w.ex[i + 1].ss === w.ex[i].ss);
 const linkedPrev = (w, i) => i > 0 && linkedNext(w, i - 1);
 function groupName(w, i) { const n = w.ex.filter(x => x.ss === w.ex[i].ss).length; return n === 2 ? 'Superset' : n === 3 ? 'Tri-set' : 'Giant set'; }
+/* chain links seen from the front (loops) and from the side (bars), each drawn as dark edge, metal and shine */
+const CHAIN = (function () {
+  const loop = y => `<g fill="none"><rect class="c1" x="6" y="${y}" width="12" height="22" rx="6" stroke-width="6"/><rect class="c2" x="6" y="${y}" width="12" height="22" rx="6" stroke-width="4"/><path class="c3" d="M5.2 ${y + 15}V${y + 7}a6 6 0 0 1 3-5.6" stroke-width="1.3" stroke-linecap="round"/></g>`;
+  const bar = y => `<g stroke-linecap="round"><path class="c1" d="M12 ${y}v17" stroke-width="6.5"/><path class="c2" d="M12 ${y}v17" stroke-width="4.5"/><path class="c3" d="M11 ${y + 1}v14" stroke-width="1.2"/></g>`;
+  return `<svg viewBox="0 0 24 84" aria-hidden="true"><circle class="hole" cx="12" cy="9" r="6.5"/><circle class="hole" cx="12" cy="75" r="6.5"/>${loop(11)}${loop(51)}${bar(33.5)}${bar(3)}${bar(64)}</svg>`;
+})();
 /* the chain drawn between two linked exercises */
 function chain(w, i, act) {
   if (!linkedNext(w, i)) return '';
-  return act ? `<button class="chain" data-a="unlink" data-we="${w.ex[i].id}" title="Unlink here">${IC.link}<span>${groupName(w, i)}</span></button>` : `<div class="chain">${IC.link}<span>${groupName(w, i)}</span></div>`;
+  const l = groupName(w, i);
+  return `<div class="chain" data-g="${w.ex[i].ss}">${CHAIN}${act ? `<button class="cl" data-a="unlink" data-we="${w.ex[i].id}" title="Unlink here" aria-label="${l}, unlink here">${l}<i>✕</i></button>` : `<span class="cl">${l}</span>`}${CHAIN}</div>`;
 }
 /* pick which exercises go with this one: 2 = superset, 3 = tri-set, more = giant set */
 function linkForm(w, we) {
@@ -2559,6 +2577,7 @@ const A = {
     const ids = await linkForm(r.ed.w, r.we);
     if (!ids) return;
     linkWith(r.ed.w, r.we, ids); save(); render();
+    if (r.we.ss) document.querySelectorAll(`.chain[data-g="${r.we.ss}"]`).forEach(x => x.classList.add('new'));
     const c = document.querySelector(`[data-key="${r.we.id}"]`), b = c && c.getBoundingClientRect();
     if (c && (b.top < 60 || b.top > window.innerHeight - 120)) c.scrollIntoView({block: 'center'});
   },
