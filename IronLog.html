@@ -39,7 +39,7 @@ h1,h2,h3,h4{margin:0}
 #banner.show{display:block}
 .bn{display:flex;align-items:center;gap:10px;background:var(--ac);color:#111;padding:10px 14px;border-radius:12px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.35);width:100%;margin-top:6px}
 .bn.rest{background:var(--card2);color:var(--tx);border:1px solid var(--line);flex-wrap:wrap}
-.bn .grow{flex:1;text-align:left}
+.bn .grow{flex:1;text-align:start}
 .restprog{height:4px;background:var(--line);border-radius:3px;overflow:hidden;width:100%}
 .restprog i{display:block;height:100%;background:var(--ac)}
 .rb{padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:600}
@@ -107,8 +107,8 @@ h1,h2,h3,h4{margin:0}
 @media (prefers-reduced-motion:reduce){.chain.new svg{animation:none}}
 .lki{color:var(--ac)}.lki svg{width:13px;height:13px;vertical-align:-2px}
 .exh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.exh .nm{font-weight:700;color:var(--ac);font-size:16px;text-align:left;flex:1;min-width:0}
-.sticky{background:rgba(242,184,75,.12);color:var(--warn);border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere;display:block;width:100%;text-align:left}
+.exh .nm{font-weight:700;color:var(--ac);font-size:16px;text-align:start;flex:1;min-width:0}
+.sticky{background:rgba(242,184,75,.12);color:var(--warn);border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere;display:block;width:100%;text-align:start}
 .sticky.tmp{background:rgba(76,157,255,.13);color:var(--blue)}
 html[data-theme=light] .sticky{color:#8a5a00}html[data-theme=light] .sticky.tmp{color:#1a5fb4}
 .sticky.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -126,7 +126,7 @@ html[data-theme=light] .sticky{color:#8a5a00}html[data-theme=light] .sticky.tmp{
 .srow.done .chk{background:var(--ok);color:#06140c}
 .addset{width:100%;padding:8px;border-radius:9px;background:var(--card2);margin-top:6px;font-weight:600;color:var(--tx2);font-size:14px}
 .exnotes{margin:4px 0 6px;font-size:13px;min-height:38px;padding:6px 8px}
-.opts .opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.opts .opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 6px;border-bottom:1px solid var(--line);text-align:start;font-size:15px}
 .opts .opt:last-child{border-bottom:0}
 .opts .opt.danger{color:var(--bad)}
 /* drag to reorder */
@@ -153,7 +153,7 @@ html[data-theme=light] .sticky{color:#8a5a00}html[data-theme=light] .sticky.tmp{
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12.5px;color:var(--tx2);margin-bottom:4px;font-weight:600}
 .pk-list{flex:1;overflow-y:auto;margin:8px -16px 0;padding:0 16px}
-.pk-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.pk-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);width:100%;text-align:start}
 .pk-item .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
 .pk-item.sel .box{background:var(--ac);border-color:var(--ac);color:#111}
 .pk-foot{padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
@@ -166,7 +166,7 @@ svg.chart text{fill:var(--tx3);font-size:10px}
 .hbar .lb{width:92px;flex:none;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hbar .tr{flex:1;height:10px;background:var(--card2);border-radius:5px;overflow:hidden}
 .hbar .tr i{display:block;height:100%;background:var(--ac);border-radius:5px}
-.hbar .vl{width:40px;text-align:right;font-weight:600}
+.hbar .vl{width:40px;text-align:end;font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal .dn{font-size:11px;color:var(--tx3);font-weight:700;padding:4px 0}
 .cal button{aspect-ratio:1;min-height:36px;border-radius:10px;background:var(--card);font-size:13px;position:relative;border:1px solid transparent}
@@ -181,7 +181,7 @@ svg.chart text{fill:var(--tx3);font-size:10px}
 .kv:last-child{border-bottom:0}
 .kv b{font-weight:700}
 table.t{width:100%;border-collapse:collapse;font-size:14px}
-table.t td,table.t th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.t td,table.t th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:start}
 table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
 .switch{position:relative;width:46px;height:28px;flex:none}
 .switch input{opacity:0;width:0;height:0;position:absolute}
@@ -198,6 +198,28 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
 .nogap .opts .opt>*+*{margin-left:12px!important}.nogap .chips>*+*{margin-left:6px}.nogap .plates>*+*{margin-left:3px}
 .nogap .btns>*{margin:0 8px 8px 0}.nogap .btns>*:last-child{margin-right:0}.nogap .btns[style*=column]>*{margin-right:0}
 .nogap [style*="gap:6px"]>*{margin:0 6px 6px 0}
+/* exercise drawings */
+.fig{display:block;width:100%;max-height:210px;direction:ltr}
+.fig path,.fig circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .f1{stroke:#8b95a7}.fig .f3{stroke:#c5ccd8}.fig .f2{stroke:#8b95a7;opacity:.45}.fig .ft{fill:#8b95a7;stroke:#8b95a7;stroke-width:7}.fig .fh{fill:#a9b2c1}
+.fig .fm{stroke:var(--ac)}.fig circle.fm{fill:var(--ac);stroke:none}
+.fig .fl{stroke:var(--tx3);opacity:.55}.fig .fp{stroke:#4a5468}.fig .fd{stroke:#5a6272}.fig .fe{fill:#5a6272}.fig .fw{fill:#39414f;stroke:#6b7383;stroke-width:2}
+.fig .fc{stroke:var(--tx3)}.fig .fb{stroke:var(--blue)}.fig .fr{stroke:#5a6272;stroke-width:4}.fig .fa{stroke:var(--tx3);stroke-width:2.5}
+.mypic{display:block;max-width:100%;max-height:320px;margin:0 auto;border-radius:10px}
+/* Arabic: right to left, exercise names with the English small underneath */
+.en{display:block;font-size:11px;font-weight:500;color:var(--tx2);direction:ltr;text-align:right;line-height:1.3}
+.en,html[dir=rtl] bdi{overflow-wrap:anywhere}
+.opts .en,.sheet h3 .en{font-size:12px}
+html[dir=rtl] .sec,html[dir=rtl] .srow.hdr{letter-spacing:0}
+html[dir=rtl] svg,html[dir=rtl] .plates{direction:ltr}
+html[dir=rtl] .switch{transform:scaleX(-1)}
+html[dir=rtl] .excard.ss{border-left:1px solid var(--line);border-right:4px solid var(--ac)}
+html[dir=rtl] .grip{margin:-4px -6px -4px 0}html[dir=rtl] .drag-row .grip{margin:0}
+html[dir=rtl] .chain .cl i{margin-left:0;margin-right:6px}
+html[dir=rtl] .pv{direction:ltr}
+html[dir=rtl].nogap .row>*+*,html[dir=rtl].nogap .exh>*+*,html[dir=rtl].nogap #top>*+*,html[dir=rtl].nogap .pk-foot>*+*,html[dir=rtl].nogap .hbar>*+*,html[dir=rtl].nogap .drag-row>*+*{margin-left:0!important;margin-right:8px!important}
+html[dir=rtl].nogap .list .li>*+*,html[dir=rtl].nogap .bn>*+*,html[dir=rtl].nogap .pk-item>*+*,html[dir=rtl].nogap .setline>*+*,html[dir=rtl].nogap .opts .opt>*+*{margin-left:0!important;margin-right:10px!important}
+html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
 .warnbox{background:rgba(255,77,94,.12);color:var(--bad);padding:10px;border-radius:10px;margin-bottom:10px;font-size:13px}
 </style>
 </head>
@@ -215,7 +237,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.17.1';
+const APP_VERSION = '4.18.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -230,17 +252,17 @@ const nz = (v, d) => v == null ? d : v;
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 function parseNum(s) {
   if (s == null) return null;
-  s = String(s).trim().replace(',', '.');
+  s = digits(s).trim().replace(',', '.');
   if (s === '' || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
 function round(n, d = 2) { const f = Math.pow(10, d); return Math.round(n * f) / f; }
 function fmtNum(n, d = 2) { return isNum(n) ? String(round(n, d)) : ''; }
-function fmtBig(n) { return isNum(n) ? Math.round(n).toLocaleString() : '0'; }
+function fmtBig(n) { return isNum(n) ? Math.round(n).toLocaleString(isAr() ? 'en-US' : undefined) : '0'; }
 function parseDur(s, plain) {
   if (s == null) return null;
-  s = String(s).trim();
+  s = digits(s).trim();
   if (!s) return null;
   if (s.includes(':')) {
     const p = s.split(':').map(x => x.trim());
@@ -265,9 +287,9 @@ function fmtDurLong(sec) {
   return h ? `${h}h ${m}m` : `${m}m`;
 }
 const DAY = 86400000;
-function fmtDate(ts, opts) { return new Date(ts).toLocaleDateString(undefined, opts || {weekday:'short', day:'numeric', month:'short', year:'numeric'}); }
-function fmtTime(ts) { return new Date(ts).toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'}); }
-function fmtShortDate(ts) { return new Date(ts).toLocaleDateString(undefined, {day:'numeric', month:'short'}); }
+function fmtDate(ts, opts) { return new Date(ts).toLocaleDateString(LOC(), opts || {weekday:'short', day:'numeric', month:'short', year:'numeric'}); }
+function fmtTime(ts) { return new Date(ts).toLocaleTimeString(LOC(), {hour:'2-digit', minute:'2-digit'}); }
+function fmtShortDate(ts) { return new Date(ts).toLocaleDateString(LOC(), {day:'numeric', month:'short'}); }
 function toLocalInput(ts) {
   const d = new Date(ts), p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
@@ -630,9 +652,456 @@ function allExercises(includeArchived) {
   return [...EXMAP.values()].filter(e => includeArchived || !e.archived);
 }
 
+/* ---------------- exercise drawings ----------------
+   Every built-in exercise is drawn from two poses (start, end), so the pictures need no files and no internet.
+   Units: floor is y 0, up is positive, the side view faces right. h hip, t torso angle, a/l where the hand/foot is
+   (elbow and knee are worked out), A/L the same given as two angles, a2/l2 the other limb, k what is held. */
+const FIG = (function () {
+  const LEN = {t: 48, ua: 25, fa: 24, th: 38, sh: 38}, rad = d => d * Math.PI / 180;
+  const at = (p, d, n) => [p[0] + n * Math.cos(rad(d)), p[1] + n * Math.sin(rad(d))];
+  /* middle joint between p and q for two bones; side 1 bends towards the body's front, -1 to its back */
+  function joint(p, q, a, b, side) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], d0 = Math.hypot(dx, dy) || 0.01, d = Math.min(d0, a + b - 0.01);
+    const m = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - m * m)), ux = dx / d0, uy = dy / d0;
+    return {mid: [p[0] + ux * m - uy * h * side, p[1] + uy * m + ux * h * side], end: [p[0] + ux * d, p[1] + uy * d]};
+  }
+  const legLen = (p, q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); return d > 64 && d < 76 ? d / 2 + 0.15 : LEN.th; };
+  const limb = (p, to, ang, a, b, side) => { if (!ang) return joint(p, to, a, b, side); const mid = at(p, ang[0], a); return {mid, end: at(mid, ang[1], b)}; };
+  function frame(p, o, muscle) {
+    let s = '';
+    const bb = [1e9, 1e9, -1e9, -1e9];
+    const see = (x, y, r) => { bb[0] = Math.min(bb[0], x - r); bb[1] = Math.min(bb[1], -y - r); bb[2] = Math.max(bb[2], x + r); bb[3] = Math.max(bb[3], -y + r); };
+    const n = v => v.toFixed(1);
+    const line = (pts, w, cls) => { pts.forEach(q => see(q[0], q[1], w / 2)); s += `<path class="${cls}" d="M${pts.map(q => n(q[0]) + ' ' + n(-q[1])).join('L')}" stroke-width="${w}"/>`; };
+    const disc = (q, r, cls) => { see(q[0], q[1], r); s += `<circle class="${cls}" cx="${n(q[0])}" cy="${n(-q[1])}" r="${r}"/>`; };
+    const props = g => (g || []).forEach(x => { if (x[0] === 'c') disc([x[1], x[2]], x[3], 'fe'); else line([[x[1], x[2]], [x[3], x[4]]], x[0] === 'p' ? 7 : x[0] === 'b' ? 3 : 1.6, x[0] === 'p' ? 'fp' : 'fl'); });
+    /* a strip of muscle along a bone, on its front (1) or back (-1) */
+    const mus = (a, b, f0, f1, side, off, w) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ox = -dy / d * off * side, oy = dx / d * off * side; line([[a[0] + dx * f0 + ox, a[1] + dy * f0 + oy], [a[0] + dx * f1 + ox, a[1] + dy * f1 + oy]], w, 'fm'); };
+    if (o.floor !== 0) line([[-5, 0], [o.w || 125, 0]], 1.6, 'fl');
+    props(o.g); props(p.g);
+    const is = (...k) => k.includes(muscle);
+    const held = (q, k, from) => {
+      if (k === 'bar') { disc(q, 13, 'fw'); disc(q, 3, 'fe'); }
+      else if (k === 'ez') { disc(q, 9, 'fw'); disc(q, 2.5, 'fe'); }
+      else if (k === 'db') { line([[q[0] - 7, q[1]], [q[0] + 7, q[1]]], 3, 'fd'); line([[q[0] - 7, q[1] - 4], [q[0] - 7, q[1] + 4]], 5, 'fd'); line([[q[0] + 7, q[1] - 4], [q[0] + 7, q[1] + 4]], 5, 'fd'); }
+      else if (k === 'kb') { const b = p.kbup ? [q[0] - 7, q[1] - 3] : [q[0], q[1] - 10]; line([q, b], 4, 'fd'); disc(b, 8, 'fe'); }
+      else if (k === 'pl') { disc(q, 11, 'fw'); disc(q, 3, 'fe'); }
+      else if (k === 'ball') disc([q[0] + 6, q[1]], 9, 'fw');
+      else if (k === 'rod') disc(q, 3.5, 'fe');
+      else if (k === 'rope') line([q, at(q, from == null ? -90 : from, 9)], 3, 'fd');
+    };
+    if (o.fv) { // seen from the front: x is the distance from the middle, the left side mirrors the right
+      const cx = 60, hip = [cx, p.h], sy = p.h + (p.s == null ? 46 : p.s), W = 13, side = {};
+      const lean = p.lean || 0;
+      for (const m of [1, -1]) {
+        const a = m < 0 && p.a2 ? p.a2 : p.a, l = m < 0 && p.l2 ? p.l2 : p.l;
+        const S0 = [cx + lean + m * W, sy], H0 = [cx + m * 7, p.h];
+        const T = q => [cx + m * q[0], q[1]];
+        const pick = (P, Q, x, y, up) => { const u = joint(P, Q, x, y, 1), v = joint(P, Q, x, y, -1); return (up ? u.mid[1] > v.mid[1] : m * u.mid[0] > m * v.mid[0]) ? u : v; };
+        side[m] = {S: S0, H: H0, a: a && pick(S0, T(a), LEN.ua, LEN.fa, p.up), l: l && pick(H0, T(l), legLen(H0, T(l)), legLen(H0, T(l)))};
+      }
+      for (const m of [1, -1]) { const q = side[m]; if (o.c && q.a && !(o.one && m < 0)) line([[cx + m * o.c[0], o.c[1]], q.a.end], 1.6, 'fc'); if (o.cf && q.l && m > 0) line([[cx + o.cf[0], o.cf[1]], q.l.end], 1.6, 'fc'); }
+      if (o.band && side[1].a) line([side[-1].a.end, side[1].a.end], 2.5, 'fb');
+      if (o.kband && side[1].l) line([side[-1].l.mid, side[1].l.mid], 3, 'fb');
+      for (const m of [1, -1]) { const q = side[m]; if (q.l) { line([q.H, q.l.mid, q.l.end], 10, 'f1'); line([q.l.end, [q.l.end[0] + m * 5, q.l.end[1] - 1]], 7, 'f1'); } }
+      if (o.k === 'bar' && o.behind) line([[cx - 48, side[1].a.end[1]], [cx + 48, side[1].a.end[1]]], 3, 'fd');
+      s += `<path class="ft" d="M${n(cx + lean - 13)} ${n(-sy)}L${n(cx + lean + 13)} ${n(-sy)}L${n(cx + 8)} ${n(-p.h)}L${n(cx - 8)} ${n(-p.h)}Z"/>`;
+      see(cx + lean - 16, sy, 3); see(cx + lean + 16, sy, 3); see(cx, p.h, 6);
+      const hd = [cx + lean * 1.25, sy + (p.hd == null ? 17 : p.hd)];
+      for (const m of [1, -1]) {
+        const q = side[m];
+        if (is('Chest')) line([[cx + lean + m * 4, sy - 9], [cx + lean + m * 11, sy - 6]], 9, 'fm');
+        if (is('Back')) line([[cx + lean + m * 11, sy - 8], [cx + lean * 0.5 + m * 8, sy - 24]], 7, 'fm');
+        if (is('Traps')) line([[cx + lean + m * 3, sy + 4], [cx + lean + m * 11, sy - 1]], 6, 'fm');
+        if (is('Glutes', 'Abductors')) line([q.H, [q.H[0] + m * 4, q.H[1] - 10]], 9, 'fm');
+      }
+      disc(hd, 9, 'fh');
+      if (is('Abs')) line([[cx, p.h + 6], [cx + lean * 0.6, sy - 18]], 9, 'fm');
+      for (const m of [1, -1]) {
+        const q = side[m];
+        if (q.l && is('Quads')) mus(q.H, q.l.mid, 0.2, 0.85, 0, 0, 7);
+        if (q.l && is('Adductors')) mus(q.H, q.l.mid, 0.1, 0.8, m, -3, 5);
+        if (q.l && is('Hamstrings')) mus(q.H, q.l.mid, 0.2, 0.85, 0, 0, 5);
+        if (!q.a) continue;
+        line([q.S, q.a.mid, q.a.end], 7.5, 'f3');
+        if (is('Shoulders')) disc(at(q.S, 90 - m * 20, 1), 6, 'fm');
+        if (is('Biceps', 'Triceps')) mus(q.S, q.a.mid, 0.25, 0.85, 0, 0, 5);
+        if (is('Forearms')) mus(q.a.mid, q.a.end, 0.1, 0.8, 0, 0, 5);
+      }
+      if (o.k === 'bar' && !o.behind) { const y = side[1].a.end[1]; line([[cx - 48, y], [cx + 48, y]], 3, 'fd'); for (const m of [1, -1]) line([[cx + m * 44, y - 11], [cx + m * 44, y + 11]], 5, 'fd'); }
+      else if (o.k && !(p.a2 && o.one)) for (const m of [1, -1]) { if (side[m].a) held(side[m].a.end, o.k); }
+      else if (o.k) held(side[1].a.end, o.k);
+      if (o.roll) line([[cx - 16, side[1].a.end[1]], [cx + 16, side[1].a.end[1]]], 4, 'fd');
+      return {s, bb};
+    }
+    const S0 = at(p.h, p.t, LEN.t), sh = p.sh || [0, 0], SH = [S0[0] + sh[0], S0[1] + sh[1]];
+    const arm = p.a || p.A ? limb(SH, p.a, p.A, LEN.ua, LEN.fa, p.ab || -1) : null, arm2 = p.a2 || p.A2 ? limb(SH, p.a2, p.A2, LEN.ua, LEN.fa, p.ab2 || p.ab || -1) : null;
+    const leg = limb(p.h, p.l, p.L, p.L ? LEN.th : legLen(p.h, p.l), p.L ? LEN.sh : legLen(p.h, p.l), p.lb || 1), leg2 = p.l2 || p.L2 ? limb(p.h, p.l2, p.L2, LEN.th, LEN.sh, p.lb2 || p.lb || 1) : null;
+    const hand = arm && arm.end, foot = (g, f, c) => { const e = at(g.end, f == null ? 0 : f, 11); line([g.end, e], 7, c); return e; };
+    if (o.c && hand) line([o.c, hand], 1.6, 'fc');
+    if (o.cf) line([o.cf, leg.end], 1.6, 'fc');
+    if (o.ch) line([o.ch, p.h], 1.6, 'fc');
+    if (o.lm) line([o.lm, hand], 4, 'fd');
+    if (arm2) { line([SH, arm2.mid, arm2.end], 7, 'f2'); if (o.k2) held(arm2.end, o.k2); }
+    if (leg2) { line([p.h, leg2.mid, leg2.end], 9, 'f2'); foot(leg2, p.f2 == null ? p.f : p.f2, 'f2'); }
+    if (o.on === 'back') held(at([SH[0] - Math.sin(rad(p.t)) * 9, SH[1] + Math.cos(rad(p.t)) * 9], p.t, 3), o.k);
+    line([p.h, leg.mid], 11, 'f1'); line([leg.mid, leg.end], 9, 'f1'); foot(leg, p.f, 'f1');
+    line([p.h, at(p.h, p.t, LEN.t - 2)], 15, 'f1');
+    const hd = at(SH, p.hd == null ? p.t : p.hd, 16);
+    line([SH, hd], 6, 'f1'); disc(hd, 9, 'fh');
+    if (is('Chest')) mus(p.h, SH, 0.55, 0.88, -1, 4, 8);
+    if (is('Back')) mus(p.h, SH, 0.4, 0.9, 1, 4.5, 7);
+    if (is('Lower Back')) mus(p.h, SH, 0.1, 0.45, 1, 4.5, 7);
+    if (is('Abs')) mus(p.h, SH, 0.12, 0.55, -1, 4.5, 6);
+    if (is('Traps')) mus(p.h, SH, 0.75, 1.05, 1, 4, 7);
+    if (is('Neck')) line([SH, at(SH, p.hd == null ? p.t : p.hd, 8)], 6, 'fm');
+    if (is('Glutes', 'Abductors')) disc(at(p.h, p.t + 90, 3), 7, 'fm');
+    if (is('Quads')) mus(p.h, leg.mid, 0.25, 0.85, 1, 2.5, 6);
+    if (is('Hamstrings')) mus(p.h, leg.mid, 0.25, 0.85, -1, 2.5, 6);
+    if (is('Adductors')) mus(p.h, leg.mid, 0.2, 0.8, 0, 0, 5);
+    if (is('Calves')) mus(leg.mid, leg.end, 0.1, 0.6, -1, 2, 6);
+    if (o.on === 'hip') held(at(p.h, p.t - 90, 14), o.k);
+    if (arm) {
+      line([SH, arm.mid, hand], 7.5, 'f3');
+      if (is('Shoulders')) disc(SH, 6.5, 'fm');
+      if (is('Biceps')) mus(SH, arm.mid, 0.2, 0.9, 1, 1.5, 5);
+      if (is('Triceps')) mus(SH, arm.mid, 0.2, 0.9, -1, 1.5, 5);
+      if (is('Forearms')) mus(arm.mid, hand, 0.1, 0.85, 0, 0, 5);
+      if (o.k && !o.on) held(hand, o.k, p.kr);
+      if (o.wh) disc(at(hand, 270, 4), 9, 'fw');
+    }
+    if (o.on === 'foot') held(leg.end, o.k);
+    if (o.on === 'plate') held(at(at(p.h, p.t, 26), p.t + 90, 13), 'pl');
+    return {s, bb};
+  }
+  /* ---- movements: [start pose, end pose], options ---- */
+  const flat = [['p', 8, 38, 82, 38], ['b', 20, 36, 20, 0], ['b', 70, 36, 70, 0]];
+  const inc = [['p', 14, 78, 54, 32], ['p', 54, 31, 78, 31], ['b', 36, 50, 30, 0], ['b', 66, 28, 66, 0]];
+  const seat = [['p', 36, 32, 66, 32], ['p', 34, 38, 32, 84], ['b', 50, 28, 50, 0]];
+  const stool = [['p', 34, 32, 66, 32], ['b', 50, 28, 50, 0]];
+  const stand = (a, x) => Object.assign({h: [50, 78], t: 90, l: [50, 4], a}, x);
+  const sit = (a, x) => Object.assign({h: [50, 41], t: 92, l: [86, 4], a}, x);
+  const lie = (a, x) => Object.assign({h: [70, 49], t: 180, l: [102, 4], a}, x);
+  const incl = (a, x) => Object.assign({h: [62, 41], t: 131, l: [98, 4], a}, x);
+  const over = (a, x) => Object.assign({h: [28, 72], t: 24, l: [44, 4], a}, x);
+  const hang = (S, x) => Object.assign({h: [S[0] - 2, S[1] - 48], t: 88, a: [60, 178], L: [-88, -105], f: -60}, x);
+  const bar0 = [['b', 60, 178, 96, 178], ['b', 96, 178, 96, 60]];
+  const push = (d, x) => Object.assign(d ? {h: [79, 15], t: 7, a: [118, 2], L: [186, 187], f: -80} : {h: [73, 34], t: 22, a: [118, 2], L: [202, 202], f: -80}, x);
+  const curlA = f => [-93, f];
+  const F = (h, a, l, x) => Object.assign({h, a, l}, x);
+  const M = {
+    bench: () => [[lie([24, 97]), lie([34, 66])], {g: flat, w: 120}],
+    incline: () => [[incl([34, 126]), incl([46, 92])], {g: inc}],
+    decline: () => [[{h: [72, 60], t: 199, l: [112, 34], a: [28, 93], f: -60}, {h: [72, 60], t: 199, l: [112, 34], a: [40, 64], f: -60}], {g: [['p', 14, 30, 82, 53], ['b', 26, 32, 26, 0], ['b', 74, 48, 74, 0], ['b', 100, 0, 108, 38]]}],
+    larsen: () => [[lie([24, 97], {l: [140, 46], f: 60}), lie([34, 66], {l: [140, 46], f: 60})], {g: flat, w: 150}],
+    floorpress: () => [[{h: [70, 8], t: 180, l: [112, 4], a: [24, 56]}, {h: [70, 8], t: 180, l: [112, 4], A: [-12, 95]}], {w: 130}],
+    chestm: () => [[sit([70, 78]), sit([97, 84])], {g: seat, k: 'rod', lm: [100, 150]}],
+    inclinem: () => [[incl([48, 92]), incl([62, 118])], {g: inc, k: 'rod', lm: [20, 160]}],
+    declinem: () => [[sit([70, 72]), sit([92, 60])], {g: seat, k: 'rod', lm: [96, 140]}],
+    flyend: () => [[{fv: 1, h: 34, s: 8, hd: 12, a: [56, 48], l: [22, 4]}, {fv: 1, h: 34, s: 8, hd: 12, a: [6, 89], l: [22, 4]}], {fv: 1, g: [['p', 42, 28, 78, 28], ['b', 60, 25, 60, 0]]}],
+    pecdeck: () => [[F(40, [48, 98], [18, 4]), F(40, [5, 78], [18, 4])], {fv: 1, k: 'rod', g: [['p', 42, 33, 78, 33], ['p', 60, 38, 60, 88], ['b', 60, 30, 60, 0]]}],
+    cross: () => [[F(76, [52, 122], [14, 4]), F(76, [4, 76], [14, 4])], {fv: 1, c: [66, 165], k: 'rod', g: [['b', -8, 0, -8, 168], ['b', 128, 0, 128, 168]], w: 125}],
+    crosslow: () => [[F(76, [46, 78], [14, 4]), F(76, [4, 114], [14, 4])], {fv: 1, c: [66, 8], k: 'rod', g: [['b', -8, 0, -8, 168], ['b', 128, 0, 128, 168]]}],
+    cablepress: () => [[stand([64, 116], {l: [62, 4], l2: [30, 4]}), stand([98, 122], {l: [62, 4], l2: [30, 4]})], {c: [0, 122], k: 'rod', g: [['b', 0, 0, 0, 165]]}],
+    around: () => [[F(76, [54, 112], [14, 4], {a2: [18, 76]}), F(76, [-16, 104], [14, 4], {a2: [18, 76]})], {fv: 1, one: 1, c: [66, 110], k: 'rod', g: [['b', 128, 0, 128, 165]]}],
+    pullover: () => [[lie([24, 97]), lie([-20, 70], {ab: -1})], {g: flat, k: 'db'}],
+    squeeze: () => [[lie([24, 97]), lie([32, 68])], {g: flat, k: 'db'}],
+    landmine: () => [[stand([64, 122], {l: [58, 4], l2: [34, 4]}), stand([86, 156], {l: [58, 4], l2: [34, 4], t: 82})], {lm: [150, 4], k: 'rod', w: 155}],
+    svend: () => [[stand([62, 114]), stand([98, 118])], {k: 'pl'}],
+    pushup: () => [[push(0), push(1)], {w: 140}],
+    pushplate: () => [[push(0), push(1)], {w: 140, on: 'plate'}],
+    pushinc: () => [[{h: [62, 48], t: 40, a: [104, 34], L: [220, 220], f: -60}, {h: [70, 40], t: 31, a: [104, 34], L: [211, 211], f: -60}], {g: [['p', 94, 29, 126, 29], ['b', 110, 26, 110, 0]], w: 135}],
+    pushdec: () => [[{h: [72, 44], t: 6, a: [122, 2], L: [186, 186], f: -80}, {h: [74, 32], t: -10, a: [120, 2], L: [170, 170], f: -80}], {g: [['p', -14, 28, 14, 28], ['b', 0, 25, 0, 0]], w: 145}],
+    dip: () => [[{h: [46, 88], t: 84, a: [56, 88], L: [-85, 200], f: -120}, {h: [40, 66], t: 66, a: [56, 88], L: [-85, 200], f: -120}], {g: [['b', 40, 88, 84, 88], ['b', 62, 86, 62, 0]]}],
+    dipw: () => { const m = M.dip(); m[0].forEach(p => { const x = p.h[0]; p.g = [['l', x, p.h[1], x + 8, 30], ['c', x + 8, 26, 10]]; }); return m; },
+    dipa: () => [[{h: [46, 88], t: 84, a: [56, 88], L: [-85, 180], f: -120, g: [['p', -4, 46, 22, 46], ['b', 8, 43, 8, 0]]}, {h: [40, 66], t: 66, a: [56, 88], L: [-85, 180], f: -120, g: [['p', -8, 24, 16, 24], ['b', 4, 21, 4, 0]]}], {g: [['b', 40, 88, 84, 88], ['b', 62, 86, 62, 0]]}],
+    deadlift: () => [[{h: [28, 46], t: 27, l: [48, 4], a: [60, 16]}, stand([56, 78])], {k: 'bar'}],
+    deficit: () => [[{h: [28, 52], t: 22, l: [48, 12], a: [60, 16]}, stand([56, 86], {h: [50, 86], l: [48, 12]})], {k: 'bar', g: [['p', 34, 4, 66, 4]]}],
+    rack: () => [[{h: [30, 62], t: 40, l: [48, 4], a: [60, 46]}, stand([56, 78])], {k: 'bar', g: [['b', 50, 30, 74, 30], ['b', 70, 0, 70, 120]]}],
+    trapbar: () => [[{h: [32, 44], t: 48, l: [50, 4], a: [58, 32]}, stand([52, 77])], {k: 'bar'}],
+    sumo: () => [[F(46, [7, 14], [38, 4], {s: 32}), F(76, [7, 74], [36, 4])], {fv: 1, k: 'bar'}],
+    row: () => [[over([70, 44]), over([48, 76])], {}],
+    pendlay: () => [[over([72, 16], {h: [26, 62], t: 4}), over([52, 56], {h: [26, 62], t: 4})], {}],
+    yates: () => [[over([68, 64], {h: [36, 74], t: 48, l: [46, 4]}), over([52, 86], {h: [36, 74], t: 48, l: [46, 4]})], {}],
+    tbar: () => [[over([70, 46]), over([52, 74])], {lm: [150, 4], w: 155, k: 'pl'}],
+    meadows: () => [[over([70, 46], {l: [60, 4], l2: [18, 4]}), over([48, 76], {l: [60, 4], l2: [18, 4]})], {lm: [150, 4], w: 155, k: 'pl'}],
+    seal: () => [[{h: [30, 72], t: 0, L: [180, 180], a: [80, 24], f: -90}, {h: [30, 72], t: 0, L: [180, 180], a: [62, 62], f: -90}], {g: [['p', -30, 61, 84, 61], ['b', -10, 58, -10, 0], ['b', 40, 58, 40, 0]], k: 'bar'}],
+    dbrow: () => [[over([64, 44], {h: [30, 72], t: 12, a2: [96, 42], l: [30, 4]}), over([44, 72], {h: [30, 72], t: 12, a2: [96, 42], l: [30, 4]})], {g: [['p', 72, 36, 126, 36], ['b', 82, 33, 82, 0], ['b', 116, 33, 116, 0]], w: 130, k: 'db'}],
+    csrow: () => [[{h: [34, 48], t: 40, l: [6, 4], a: [74, 34], lb: 1, f: -30}, {h: [34, 48], t: 40, l: [6, 4], a: [50, 60], f: -30}], {g: [['p', 34, 32, 82, 72], ['b', 62, 50, 74, 0]], w: 110}],
+    crow: () => [[{h: [30, 30], t: 86, l: [98, 22], a: [80, 70], f: 70}, {h: [30, 30], t: 94, l: [98, 22], a: [46, 52], f: 70}], {g: [['p', 14, 20, 60, 20], ['b', 36, 17, 36, 0], ['b', 108, 4, 112, 40], ['b', 136, 0, 136, 80]], c: [136, 52], k: 'rod', w: 142}],
+    mrow: () => [[sit([92, 80]), sit([58, 68])], {g: [['p', 36, 32, 66, 32], ['b', 50, 28, 50, 0], ['p', 64, 56, 64, 88], ['b', 66, 60, 90, 0]], k: 'rod', lm: [112, 20], w: 118}],
+    tbarm: () => [[{h: [34, 48], t: 44, l: [8, 4], a: [80, 38], f: -30}, {h: [34, 48], t: 44, l: [8, 4], a: [54, 62], f: -30}], {g: [['p', 34, 32, 80, 74], ['b', 62, 52, 70, 0]], k: 'pl', lm: [130, 10], w: 135}],
+    pulldown: () => [[sit([64, 135]), sit([64, 92], {t: 100})], {g: [['p', 34, 32, 66, 32], ['b', 50, 28, 50, 0], ['p', 66, 52, 84, 52], ['b', 96, 0, 96, 180], ['b', 64, 180, 96, 180]], c: [64, 180], k: 'rod'}],
+    pulldownm: () => [[sit([64, 135]), sit([64, 92])], {g: [['p', 34, 32, 66, 32], ['p', 34, 38, 32, 80], ['b', 50, 28, 50, 0], ['p', 66, 52, 84, 52]], k: 'rod', lm: [6, 150]}],
+    straight: () => [[stand([94, 128], {t: 68, h: [42, 77]}), stand([62, 76], {t: 74, h: [42, 77]})], {c: [116, 170], k: 'rod', g: [['b', 116, 0, 116, 172]]}],
+    pulloverm: () => [[sit([54, 137]), sit([72, 50])], {g: seat, k: 'rod', lm: [44, 92]}],
+    pullup: () => [[hang([58, 129]), hang([50, 166], {t: 82, h: [44, 118]})], {g: bar0, floor: 0, k: 'rod'}],
+    pullupw: () => { const m = M.pullup(); m[0].forEach(p => { const x = p.h[0], y = p.h[1]; p.g = [['l', x, y, x + 10, y - 50], ['c', x + 10, y - 54, 10]]; }); return m; },
+    pullupa: () => { const m = M.pullup(); m[0].forEach(p => { p.L = [-80, 180]; p.f = -90; p.g = [['p', p.h[0] - 32, p.h[1] - 46, p.h[0] + 14, p.h[1] - 46], ['b', p.h[0] - 10, p.h[1] - 49, p.h[0] - 10, p.h[1] - 66]]; }); return m; },
+    muscleup: () => [[hang([58, 129]), hang([56, 226], {h: [48, 179], t: 80})], {g: bar0, floor: 0, k: 'rod'}],
+    invrow: () => [[{h: [70, 28], t: 155, a: [30, 98], L: [-18, -18], f: 70}, {h: [66, 52], t: 142, a: [30, 98], L: [-37, -37], f: 60}], {g: [['b', 30, 98, 30, 100], ['c', 30, 98, 3.5], ['b', 22, 0, 22, 118]], w: 150}],
+    backext: () => [[{h: [58, 62], t: -52, A: [-60, 100], L: [226, 226], f: -45}, {h: [58, 62], t: 46, A: [-30, 110], L: [226, 226], f: -45}], {g: [['p', 40, 36, 60, 48], ['b', 50, 40, 50, 0], ['b', 14, 0, 2, 22]]}],
+    backextw: () => [[{h: [58, 62], t: -52, A: [-60, 60], L: [226, 226], f: -45}, {h: [58, 62], t: 46, A: [-60, 100], L: [226, 226], f: -45}], {k: 'pl', g: [['p', 40, 36, 60, 48], ['b', 50, 40, 50, 0], ['b', 14, 0, 2, 22]]}],
+    revhyper: () => [[{h: [44, 66], t: 0, a: [84, 44], L: [-92, -92], f: -90}, {h: [44, 66], t: 0, a: [84, 44], L: [180, 180], f: -90}], {g: [['p', 42, 54, 92, 54], ['b', 56, 51, 56, 0], ['b', 84, 51, 84, 0]]}],
+    superman: () => [[{h: [66, 9], t: 0, A: [0, 0], L: [180, 180], f: -160}, {h: [66, 9], t: 14, A: [18, 18], L: [166, 166], f: 180}], {w: 180}],
+    jefferson: () => [[stand([54, 98], {h: [50, 98], l: [50, 24]}), stand([64, 14], {h: [44, 97], t: -44, l: [50, 24]})], {k: 'bar', g: [['p', 34, 15, 70, 15], ['b', 40, 12, 40, 0], ['b', 64, 12, 64, 0]]}],
+    ohp: () => [[stand([62, 130]), stand([52, 174])], {}],
+    pushpress: () => [[stand([62, 114], {h: [46, 66], t: 88}), stand([52, 174])], {}],
+    ohpsit: () => [[sit([60, 95]), sit([50, 137])], {g: seat}],
+    ohpback: () => [[sit([38, 98]), sit([48, 137])], {g: stool}],
+    zpress: () => [[{h: [40, 8], t: 90, l: [114, 4], a: [52, 62], f: 80}, {h: [40, 8], t: 90, l: [114, 4], a: [42, 104], f: 80}], {w: 130}],
+    ohpm: () => [[sit([62, 94]), sit([56, 137])], {g: seat, k: 'rod', lm: [4, 120]}],
+    lateral: () => [[F(76, [18, 74], [10, 4]), F(76, [58, 124], [10, 4])], {fv: 1, k: 'db'}],
+    lateralsit: () => [[F(41, [18, 40], [16, 4]), F(41, [58, 88], [16, 4])], {fv: 1, k: 'db', g: [['p', 42, 34, 78, 34], ['b', 60, 31, 60, 0]]}],
+    lean: () => [[F(76, [20, 76], [6, 4], {lean: -16, a2: [52, 112]}), F(76, [44, 130], [6, 4], {lean: -16, a2: [52, 112]})], {fv: 1, one: 1, k: 'db', g: [['b', 6, 0, 6, 165]]}],
+    lateralc: () => [[F(76, [2, 76], [10, 4], {a2: [18, 74]}), F(76, [58, 124], [10, 4], {a2: [18, 74]})], {fv: 1, one: 1, c: [-62, 8], k: 'rod', g: [['b', -2, 0, -2, 165]]}],
+    lateralm: () => [[F(41, [22, 52], [16, 4]), F(41, [54, 96], [16, 4])], {fv: 1, k: 'rod', g: [['p', 42, 34, 78, 34], ['p', 60, 38, 60, 96], ['b', 60, 31, 60, 0]]}],
+    front: () => [[stand([58, 78]), stand([98, 128])], {}],
+    frontc: () => [[stand([58, 78]), stand([98, 128])], {c: [0, 8], k: 'rod', g: [['b', 0, 0, 0, 165]]}],
+    rearfly: () => [[F(70, [10, 44], [12, 4], {s: 14, hd: 6}), F(70, [58, 88], [12, 4], {s: 14, hd: 6})], {fv: 1, k: 'db'}],
+    revpec: () => { const m = M.pecdeck(); m[0] = [F(40, [6, 84], [18, 4]), F(40, [58, 88], [18, 4])]; return m; },
+    rearc: () => [[F(76, [-14, 124], [14, 4]), F(76, [58, 124], [14, 4])], {fv: 1, c: [-66, 150], k: 'rod', g: [['b', -8, 0, -8, 165], ['b', 128, 0, 128, 165]]}],
+    yraise: () => [[F(76, [-4, 86], [14, 4]), F(76, [40, 164], [14, 4])], {fv: 1, c: [-66, 8], k: 'rod', g: [['b', -8, 0, -8, 165], ['b', 128, 0, 128, 165]]}],
+    face: () => [[stand([92, 132]), stand([64, 138], {ab: -1, t: 94})], {c: [130, 146], k: 'rod', g: [['b', 130, 0, 130, 165]], w: 135}],
+    upright: () => [[F(76, [9, 76], [10, 4]), F(76, [9, 112], [10, 4], {up: 1})], {fv: 1, k: 'bar'}],
+    uprightc: () => [[F(76, [7, 76], [10, 4]), F(76, [7, 112], [10, 4], {up: 1})], {fv: 1, c: [0, 6], roll: 1}],
+    pike: () => [[{h: [58, 84], t: -48, a: [104, 2], L: [-112, -112], f: -60}, {h: [62, 78], t: -58, a: [104, 2], L: [-104, -118], f: -60}], {w: 130}],
+    hspu: () => [[{h: [58, 100], t: -91, a: [60, 3], L: [89, 92], f: 60, hd: -60, ab: -1}, {h: [58, 74], t: -91, a: [62, 3], L: [89, 92], f: 60}], {g: [['b', 40, 0, 40, 185]]}],
+    hshold: () => [[{h: [58, 100], t: -91, a: [60, 3], L: [89, 92], f: 60, hd: -70}], {g: [['b', 40, 0, 40, 185]]}],
+    apart: () => [[F(76, [8, 118], [10, 4]), F(76, [58, 122], [10, 4])], {fv: 1, band: 1}],
+    extrot: () => [[F(76, [-6, 96], [10, 4], {a2: [18, 74]}), F(76, [36, 98], [10, 4], {a2: [18, 74]})], {fv: 1, one: 1, c: [-62, 98], k: 'rod', g: [['b', -2, 0, -2, 165]]}],
+    shrug: () => [[F(76, [18, 72], [10, 4], {s: 43}), F(76, [18, 81], [10, 4], {s: 52, hd: 13})], {fv: 1}],
+    shrugc: () => [[F(76, [9, 72], [10, 4], {s: 43}), F(76, [9, 81], [10, 4], {s: 52, hd: 13})], {fv: 1, c: [0, 6], roll: 1}],
+    curl: () => [[stand(null, {A: curlA(-80)}), stand(null, {A: curlA(62)})], {}],
+    curlalt: () => [[stand(null, {A: curlA(62), A2: [-90, -84]}), stand(null, {A: curlA(-84), A2: [-88, 58]})], {k: 'db', k2: 'db'}],
+    curlinc: () => [[{h: [62, 41], t: 122, l: [98, 4], A: [-92, -90]}, {h: [62, 41], t: 122, l: [98, 4], A: [-92, 50]}], {g: inc}],
+    conc: () => [[sit(null, {t: 58, h: [40, 41], A: [-84, -90], l: [78, 4]}), sit(null, {t: 58, h: [40, 41], A: [-84, 78], l: [78, 4]})], {g: [['p', 22, 32, 56, 32], ['b', 40, 28, 40, 0]], k: 'db'}],
+    preacher: () => [[sit(null, {A: [-42, -30], t: 84}), sit(null, {A: [-42, 88], t: 84})], {g: [['p', 34, 32, 64, 32], ['b', 50, 28, 50, 0], ['p', 64, 74, 86, 54], ['b', 78, 58, 78, 0]]}],
+    curlm: () => { const m = M.preacher(); m[1].k = 'rod'; m[1].lm = [74, 66]; return m; },
+    spider: () => [[{h: [34, 54], t: 42, l: [10, 4], A: [-88, -80], f: -30}, {h: [34, 54], t: 42, l: [10, 4], A: [-88, 60], f: -30}], {g: [['p', 32, 38, 74, 74], ['b', 56, 54, 56, 0]], k: 'db'}],
+    drag: () => [[stand([60, 80]), stand([60, 112])], {k: 'bar'}],
+    curlc: () => [[stand(null, {A: curlA(-60)}), stand(null, {A: curlA(66)})], {c: [116, 8], k: 'rod', g: [['b', 116, 0, 116, 165]]}],
+    bayes: () => [[stand(null, {A: [-118, -110], l: [62, 4], l2: [34, 4]}), stand(null, {A: [-112, 40], l: [62, 4], l2: [34, 4]})], {c: [-10, 10], k: 'rod', g: [['b', -10, 0, -10, 165]]}],
+    ohcurl: () => [[F(76, [58, 128], [12, 4]), F(76, [20, 134], [12, 4])], {fv: 1, c: [66, 134], k: 'rod', g: [['b', -8, 0, -8, 165], ['b', 128, 0, 128, 165]]}],
+    bandcurl: () => [[stand(null, {A: curlA(-80)}), stand(null, {A: curlA(62)})], {c: [52, 3], k: 'rod'}],
+    pushdown: () => [[stand(null, {A: [-86, 48], t: 84}), stand(null, {A: [-88, -78], t: 84})], {c: [88, 176], g: [['b', 112, 0, 112, 178], ['b', 88, 178, 112, 178]]}],
+    ohext: () => [[stand(null, {A: [84, 215], l: [62, 4], l2: [34, 4], t: 86}), stand(null, {A: [78, 66], l: [62, 4], l2: [34, 4], t: 86})], {c: [-10, 60], k: 'rod', g: [['b', -10, 0, -10, 165]]}],
+    ohextdb: () => [[sit(null, {A: [88, 235]}), sit(null, {A: [88, 86]})], {g: stool, k: 'db'}],
+    skull: () => [[lie(null, {A: [92, 90]}), lie(null, {A: [100, 195]})], {g: flat}],
+    kick: () => [[over(null, {h: [30, 72], t: 14, A: [184, -84], a2: [96, 42], l: [30, 4]}), over(null, {h: [30, 72], t: 14, A: [184, 186], a2: [96, 42], l: [30, 4]})], {k: 'db', g: [['p', 72, 36, 126, 36], ['b', 82, 33, 82, 0], ['b', 116, 33, 116, 0]], w: 130}],
+    crossext: () => [[F(76, [2, 120], [12, 4]), F(76, [48, 82], [12, 4])], {fv: 1, c: [-66, 150], k: 'rod', g: [['b', -8, 0, -8, 165], ['b', 128, 0, 128, 165]]}],
+    jm: () => [[lie([24, 97]), lie(null, {A: [50, 170]})], {g: flat, k: 'bar'}],
+    tate: () => [[{fv: 1, h: 34, s: 8, hd: 12, a: [8, 89], l: [22, 4]}, {fv: 1, h: 34, s: 8, hd: 12, a: [6, 56], l: [22, 4]}], {fv: 1, k: 'db', g: [['p', 42, 28, 78, 28], ['b', 60, 25, 60, 0]]}],
+    extm: () => [[sit(null, {A: [-32, 88]}), sit(null, {A: [-32, -28]})], {g: [...seat, ['p', 62, 64, 82, 54]], k: 'rod', lm: [70, 66]}],
+    dipm: () => [[sit([64, 74]), sit([62, 46])], {g: seat, k: 'rod', lm: [4, 66]}],
+    benchdip: () => [[{h: [58, 44], t: 90, a: [44, 43], l: [116, 4], f: 60}, {h: [60, 20], t: 86, a: [44, 43], l: [116, 4], f: 60}], {g: [['p', 12, 38, 46, 38], ['b', 28, 35, 28, 0]], w: 130}],
+    wrist: () => [[sit([84, 50], {t: 62, h: [40, 41], l: [78, 4], ab: -1}), sit([84, 60], {t: 62, h: [40, 41], l: [78, 4]})], {g: [['p', 22, 32, 56, 32], ['b', 40, 28, 40, 0]]}],
+    roller: () => [[stand([96, 116], {g: [['l', 99, 114, 99, 16], ['c', 99, 14, 9]]}), stand([96, 116], {g: [['l', 99, 114, 99, 82], ['c', 99, 78, 9]]})], {k: 'rod'}],
+    walk: () => [[stand([52, 77], {l: [68, 6], l2: [28, 8]}), stand([52, 77], {l: [30, 8], l2: [70, 6]})], {k: 'db'}],
+    hold: () => [[F(76, [18, 72], [10, 4])], {fv: 1, k: 'db'}],
+    deadhang: () => [[hang([58, 129])], {g: bar0, floor: 0, k: 'rod'}],
+    grip: () => [[stand(null, {A: [-86, 6], g: [['b', 76, 104, 88, 120], ['b', 80, 102, 98, 112]]}), stand(null, {A: [-86, 6], g: [['b', 76, 104, 92, 114], ['b', 78, 102, 94, 112]]})], {}],
+    crunch: () => [[{h: [66, 8], t: 180, l: [100, 4], A: [60, 200]}, {h: [66, 8], t: 152, l: [100, 4], A: [50, 175], hd: 130}], {w: 125}],
+    situp: () => [[{h: [66, 8], t: 180, l: [100, 4], A: [60, 200]}, {h: [66, 8], t: 102, l: [100, 4], A: [-10, 120]}], {w: 125}],
+    declsit: () => [[{h: [70, 50], t: 202, l: [108, 32], A: [80, 215], f: -50}, {h: [70, 50], t: 112, l: [108, 32], A: [0, 130], f: -50}], {g: [['p', 16, 22, 78, 44], ['b', 28, 24, 28, 0], ['b', 70, 40, 70, 0], ['b', 100, 0, 100, 34]]}],
+    declsitw: () => { const m = M.declsit(); m[0][0].A = [40, 170]; m[0][1].A = [-60, 60]; m[1].k = 'pl'; return m; },
+    ccrunch: () => [[{h: [44, 42], t: 74, L: [-88, 180], A: [40, 130], f: 180}, {h: [40, 41], t: 8, L: [-84, 180], A: [-20, 80], f: 180}], {c: [92, 160], k: 'rod', g: [['b', 104, 0, 104, 162], ['b', 92, 162, 104, 162]]}],
+    mcrunch: () => [[sit([70, 104], {t: 94}), sit([88, 76], {t: 62})], {g: seat, k: 'rod', lm: [44, 60]}],
+    legraise: () => [[hang([58, 129], {L: [-90, -90]}), hang([58, 129], {L: [4, 4], f: 60})], {g: bar0, floor: 0, k: 'rod'}],
+    kneeraise: () => [[hang([58, 129], {L: [-90, -90]}), hang([58, 129], {L: [16, -90], f: -10})], {g: bar0, floor: 0, k: 'rod'}],
+    captain: () => [[{h: [50, 84], t: 90, A: [-88, 0], L: [-90, -90]}, {h: [50, 84], t: 90, A: [-88, 0], L: [8, -40], f: 20}], {g: [['p', 36, 78, 36, 132], ['p', 50, 100, 78, 100], ['b', 32, 0, 32, 135]]}],
+    lylegs: () => [[{h: [66, 8], t: 180, A: [0, 0], L: [2, 2], f: 80}, {h: [66, 8], t: 180, A: [0, 0], L: [84, 86], f: 150}], {w: 150}],
+    ttb: () => [[hang([58, 129], {L: [-90, -90]}), hang([52, 131], {t: 104, h: [64, 85], L: [68, 98], f: 120})], {g: bar0, floor: 0, k: 'rod'}],
+    wheel: () => [[{h: [40, 41], t: 34, L: [-88, 180], a: [88, 14], f: 180}, {h: [66, 26], t: 4, L: [212, 180], a: [160, 14], f: 180}], {wh: 1, w: 175}],
+    twist: () => [[F(20, [38, 44], [14, 10], {a2: [-28, 46], s: 44}), F(20, [-28, 46], [14, 10], {a2: [38, 44], s: 44})], {fv: 1, k: 'none'}],
+    bicycle: () => [[{h: [66, 10], t: 155, A: [50, 175], L: [120, 10], L2: [16, 16], f: 60}, {h: [66, 10], t: 155, A: [50, 175], L: [16, 16], L2: [120, 10], f: 60}], {w: 150}],
+    climber: () => [[push(0, {L: [-20, 215], L2: [202, 202]}), push(0, {L2: [-20, 215]})], {w: 140}],
+    deadbug: () => [[{h: [66, 8], t: 180, A: [90, 90], L: [90, 0], f: 80}, {h: [66, 8], t: 180, A: [170, 175], L: [14, 14], A2: [90, 90], L2: [90, 0], f: 80}], {w: 150}],
+    vup: () => [[{h: [66, 8], t: 180, A: [180, 180], L: [2, 2], f: 80}, {h: [66, 8], t: 122, A: [28, 28], L: [56, 56], f: 130}], {w: 150, x0: -32}],
+    dragon: () => [[{h: [58, 92], t: 236, a: [4, 56], L: [58, 58], f: 120, hd: 180, g: []}, {h: [76, 60], t: 192, a: [4, 56], L: [12, 12], f: 80, hd: 180}], {g: [['p', 6, 40, 90, 40], ['b', 20, 36, 20, 0], ['b', 78, 36, 78, 0]], w: 155}],
+    plank: () => [[{h: [72, 26], t: 6, A: [-92, 0], L: [189, 189], f: -85}], {w: 155}],
+    plankw: () => [[{h: [72, 26], t: 6, A: [-92, 0], L: [189, 189], f: -85}], {w: 155, on: 'plate'}],
+    sideplank: () => [[{h: [70, 34], t: 16, A: [-90, 0], A2: [100, 95], L: [201, 201], f: 180}], {w: 145}],
+    copen: () => [[{h: [70, 44], t: 6, A: [-92, 0], A2: [96, 92], L: [180, 180], L2: [205, 215], f: 90}], {g: [['p', -20, 34, 12, 34], ['b', -4, 31, -4, 0]], w: 145}],
+    hollow: () => [[{h: [66, 8], t: 164, A: [150, 150], L: [18, 18], f: 60}], {w: 150}],
+    lsit: () => [[{h: [50, 34], t: 92, a: [56, 34], L: [2, 2], f: 70}], {g: [['b', 44, 32, 70, 32], ['b', 58, 30, 58, 0]], w: 140}],
+    pallof: () => [[stand([66, 108]), stand([98, 116])], {c: [70, 112], k: 'rod'}],
+    pallofv: () => [[F(70, [3, 102], [18, 4]), F(70, [3, 112], [18, 4], {up: 0})], {fv: 1, c: [-66, 105]}],
+    chop: () => [[F(74, [-28, 148], [18, 4], {a2: [36, 146], lean: 4}), F(68, [36, 58], [20, 4], {a2: [-28, 60], lean: 6})], {fv: 1, one: 1, c: [-66, 165], k: 'rod', g: [['b', -8, 0, -8, 165]]}],
+    suitcase: () => [[F(76, [18, 72], [10, 4], {a2: [20, 74]})], {fv: 1, one: 1, k: 'kb'}],
+    squat: () => [[stand([54, 118], {ab: -1}), {h: [24, 44], t: 58, l: [48, 4], a: [52, 78]}], {k: 'bar', on: 'back'}],
+    squatlow: () => [[stand([48, 116], {t: 84}), {h: [20, 44], t: 48, l: [48, 4], a: [50, 72]}], {k: 'bar', on: 'back'}],
+    squatfront: () => [[stand([63, 126], {ab: 1}), {h: [28, 42], t: 74, l: [48, 4], a: [54, 90], ab: 1}], {k: 'bar'}],
+    squatgob: () => [[stand([62, 112]), {h: [28, 40], t: 72, l: [48, 4], a: [56, 72]}], {}],
+    squatzer: () => [[stand(null, {A: [-80, 30]}), {h: [26, 42], t: 66, l: [48, 4], A: [-80, 30]}], {k: 'bar'}],
+    squatoh: () => [[stand([50, 175]), {h: [26, 42], t: 66, l: [48, 4], a: [48, 134]}], {k: 'bar'}],
+    squatbox: () => [[stand([54, 118]), {h: [18, 45], t: 62, l: [48, 4], a: [46, 80]}], {k: 'bar', on: 'back', g: [['p', 0, 34, 34, 34], ['b', 4, 31, 4, 0], ['b', 30, 31, 30, 0]]}],
+    squatbw: () => [[stand([54, 77]), {h: [24, 42], t: 60, l: [48, 4], a: [96, 86]}], {}],
+    squatbelt: () => [[stand([92, 100]), {h: [26, 42], t: 74, l: [48, 4], a: [86, 78]}], {ch: [52, 2], g: [['b', 94, 0, 94, 110]]}],
+    hack: () => [[{h: [40, 84], t: 116, l: [66, 14], a: [30, 132]}, {h: [56, 48], t: 116, l: [66, 14], a: [46, 96]}], {g: [['b', 76, 0, 10, 142], ['p', 52, 8, 88, 8]], k: 'rod'}],
+    vsquat: () => [[{h: [44, 86], t: 98, l: [58, 12], a: [48, 140]}, {h: [34, 48], t: 78, l: [58, 12], a: [54, 100]}], {g: [['p', 40, 5, 82, 5]], k: 'rod', lm: [-20, 60], w: 100}],
+    legpress: () => [[{h: [46, 22], t: 142, l: [100, 74], a: [44, 26], f: 125}, {h: [46, 22], t: 142, l: [76, 48], a: [44, 26], f: 125}], {}],
+    legext: () => [[sit([44, 40], {L: [2, -100]}), sit([44, 40], {L: [2, 2], f: 80})], {g: seat}],
+    bulgarian: () => [[{h: [50, 74], t: 86, l: [62, 4], L2: [-108, 188], f2: 200, a: [52, 72]}, {h: [40, 44], t: 80, l: [62, 4], L2: [-70, 172], f2: 200, a: [52, 44]}], {g: [['p', -26, 40, 8, 40], ['b', -10, 37, -10, 0]]}],
+    split: () => [[{h: [48, 70], t: 90, l: [72, 4], l2: [18, 6], a: [50, 70], f2: -20}, {h: [46, 42], t: 90, l: [72, 4], L2: [-94, 190], f2: -80, a: [50, 42]}], {}],
+    lunge: () => [[stand([52, 77]), {h: [48, 42], t: 88, l: [74, 4], L2: [-94, 190], f2: -80, a: [52, 42]}], {}],
+    lungerev: () => [[stand([52, 77]), {h: [40, 42], t: 84, l: [62, 4], L2: [-98, 190], f2: -80, a: [46, 42]}], {}],
+    stepup: () => [[{h: [40, 74], t: 80, l: [72, 38], l2: [34, 4], a: [48, 74]}, {h: [68, 112], t: 90, l: [70, 38], l2: [58, 40], a: [70, 111]}], {g: [['p', 54, 30, 96, 30], ['b', 60, 27, 60, 0], ['b', 90, 27, 90, 0]]}],
+    sissy: () => [[stand([92, 110]), {h: [36, 52], t: 122, l: [40, 8], L: [-24, 228], a: [60, 110], f: -40}], {g: [['b', 94, 0, 94, 120]]}],
+    pistol: () => [[stand([92, 118], {l2: [74, 14]}), {h: [30, 34], t: 62, l: [48, 4], L2: [6, 6], f2: 70, a: [100, 82]}], {w: 130}],
+    jump: () => [[{h: [26, 46], t: 54, l: [48, 4], a: [28, 66]}, {h: [50, 98], t: 90, L: [-90, -92], f: -50, a: [58, 194]}], {}],
+    boxjump: () => [[{h: [6, 46], t: 54, l: [28, 4], a: [2, 62]}, {h: [84, 92], t: 66, l: [92, 40], a: [128, 128]}], {g: [['p', 72, 32, 122, 32], ['b', 76, 29, 76, 0], ['b', 118, 29, 118, 0]]}],
+    wallsit: () => [[{h: [22, 42], t: 90, L: [0, -90], a: [58, 52]}], {g: [['b', 10, 0, 10, 130]], w: 95}],
+    rdl: () => [[stand([56, 78]), {h: [26, 74], t: 10, l: [48, 4], a: [60, 34]}], {}],
+    stiff: () => [[stand([56, 78]), {h: [32, 76], t: -8, l: [48, 4], a: [62, 24]}], {}],
+    slrdl: () => [[stand([54, 77]), {h: [48, 78], t: 0, l: [48, 4], L2: [180, 180], f2: -90, a: [94, 30]}], {}],
+    goodm: () => [[stand([54, 118]), {h: [26, 74], t: 12, l: [48, 4], a: [74, 66], ab: -1}], {k: 'bar', on: 'back'}],
+    lycurl: () => [[{h: [58, 46], t: 0, a: [104, 24], L: [180, 178], f: -90}, {h: [58, 46], t: 0, a: [104, 24], L: [180, 80], f: 170}], {g: [['p', 24, 36, 112, 36], ['b', 40, 33, 40, 0], ['b', 100, 33, 100, 0]]}],
+    sitcurl: () => [[sit([58, 44], {L: [4, 4], f: 80}), sit([58, 44], {L: [2, -112], f: -20})], {g: [...seat, ['p', 66, 56, 78, 56]]}],
+    stcurl: () => [[stand([84, 98], {l2: [50, 4]}), stand([84, 98], {L: [-88, 176], f: 100, l2: [50, 4]})], {g: [['b', 88, 0, 88, 110], ['p', 64, 40, 64, 62]]}],
+    nordic: () => [[{h: [42, 46], t: 90, L: [-90, 180], A: [-70, 90], f: 180}, {h: [76, 28], t: 26, L: [208, 180], A: [-40, 50], f: 180}], {g: [['p', 0, 18, 22, 18], ['b', 4, 0, 4, 18]]}],
+    ghr: () => [[{h: [66, 70], t: -30, L: [186, 180], A: [-60, 60], f: 90}, {h: [32, 104], t: 92, L: [-84, 180], A: [-70, 90], f: 90}], {g: [['p', 26, 54, 54, 54], ['b', 40, 51, 40, 0], ['b', -14, 0, -14, 80]]}],
+    ballcurl: () => [[{h: [66, 24], t: 195, A: [0, 0], l: [138, 34], f: 80}, {h: [66, 32], t: 208, A: [-14, 0], l: [100, 36], f: 40}], {g: []}],
+    swing: () => [[{h: [22, 66], t: 22, l: [46, 4], a: [36, 52]}, stand([96, 124])], {k: 'kb'}],
+    thrust: () => [[{h: [58, 22], t: 156, l: [96, 4], a: [58, 34]}, {h: [62, 42], t: 180, l: [96, 4], a: [58, 54]}], {g: [['p', 0, 34, 24, 34], ['b', 4, 31, 4, 0], ['b', 20, 31, 20, 0]]}],
+    thrust1: () => [[{h: [58, 22], t: 156, l: [96, 4], a: [30, 38], L2: [50, 20], f2: 60}, {h: [62, 42], t: 180, l: [96, 4], a: [36, 40], L2: [40, 10], f2: 60}], {g: [['p', 0, 34, 24, 34], ['b', 4, 31, 4, 0], ['b', 20, 31, 20, 0]]}],
+    bridge: () => [[{h: [62, 8], t: 180, l: [96, 4], a: [60, 20]}, {h: [62, 32], t: 209, l: [96, 4], a: [58, 44]}], {}],
+    bridgebw: () => [[{h: [62, 8], t: 180, l: [96, 4], A: [0, 0]}, {h: [62, 32], t: 209, l: [96, 4], A: [-12, 0]}], {}],
+    frog: () => [[F(10, null, [6, 4], {s: 0}), F(10, null, [6, 4], {s: 0})], {fv: 1}],
+    kickback: () => [[stand([88, 104], {t: 72, l2: [50, 4], l: [58, 8]}), stand([88, 104], {t: 66, l2: [50, 4], L: [214, 214], f: -60})], {cf: [122, 8], g: [['b', 122, 0, 122, 165], ['b', 90, 104, 122, 104]]}],
+    kickm: () => [[{h: [40, 76], t: 34, a: [92, 78], l: [54, 24], l2: [40, 4]}, {h: [40, 76], t: 34, a: [92, 78], L: [222, 214], l2: [40, 4], f: -60}], {g: [['p', 52, 68, 86, 90], ['b', 72, 78, 72, 0]]}],
+    pullthru: () => [[{h: [24, 70], t: 12, l: [48, 4], a: [38, 50]}, stand([58, 80])], {c: [-26, 10], k: 'rope', g: [['b', -26, 0, -26, 120]], x0: -30}],
+    abd: () => [[F(41, [20, 40], [12, 6]), F(41, [20, 40], [44, 8])], {fv: 1, g: [['p', 40, 34, 80, 34], ['p', 60, 38, 60, 90], ['b', 60, 31, 60, 0]]}],
+    add: () => { const m = M.abd(); m[0].reverse(); return m; },
+    abdc: () => [[F(76, [18, 74], [4, 6], {a2: [52, 104], l2: [8, 4]}), F(76, [18, 74], [46, 18], {a2: [52, 104], l2: [8, 4]})], {fv: 1, cf: [-68, 6], g: [['b', 6, 0, 6, 165]]}],
+    addc: () => [[F(76, [18, 74], [44, 14], {a2: [30, 84], l2: [8, 4]}), F(76, [18, 74], [-4, 8], {a2: [30, 84], l2: [8, 4]})], {fv: 1, cf: [68, 6], g: [['b', 128, 0, 128, 165]]}],
+    latwalk: () => [[F(62, [6, 92], [14, 4]), F(60, [6, 90], [34, 4])], {fv: 1, kband: 1}],
+    calf: () => [[stand([62, 128], {h: [50, 82], l: [50, 9], f: -25, ab: 1}), stand([62, 142], {h: [50, 98], l: [48, 24], f: -58, ab: 1})], {g: [['p', 52, 4, 80, 4]]}],
+    calfsit: () => [[sit([86, 54], {l: [82, 8], f: -20}), sit([86, 64], {l: [80, 20], f: -55, h: [50, 43]})], {g: [...stool, ['p', 84, 4, 108, 4]]}],
+    calfpress: () => [[{h: [46, 22], t: 142, l: [98, 72], a: [44, 26], f: 140}, {h: [46, 22], t: 142, l: [98, 72], a: [44, 26], f: 80}], {}],
+    donkey: () => [[{h: [36, 82], t: 4, l: [40, 9], a: [88, 48], f: -25}, {h: [36, 96], t: -4, l: [38, 24], a: [88, 48], f: -58}], {g: [['p', 42, 4, 70, 4], ['b', 74, 46, 104, 46], ['b', 90, 44, 90, 0]]}],
+    calfone: () => [[stand([52, 80], {h: [50, 82], l: [50, 9], f: -25, L2: [-80, 200]}), stand([52, 96], {h: [50, 98], l: [48, 24], f: -58, L2: [-80, 200]})], {k: 'db', g: [['p', 52, 4, 80, 4]]}],
+    tib: () => [[{h: [26, 80], t: 86, l: [54, 9], a: [34, 80], f: -10}, {h: [26, 80], t: 86, l: [54, 9], a: [34, 80], f: 45}], {g: [['b', 14, 0, 14, 150]]}],
+    neckc: () => [[lie([54, 60], {hd: 215}), lie([54, 60], {hd: 120})], {g: [['p', 26, 38, 84, 38], ['b', 34, 36, 34, 0], ['b', 74, 36, 74, 0]]}],
+    necke: () => [[{h: [40, 49], t: 0, L: [180, 200], a: [70, 28], hd: -50, f: -90}, {h: [40, 49], t: 0, L: [180, 200], a: [70, 28], hd: 45, f: -90}], {g: [['p', 0, 38, 84, 38], ['b', 14, 36, 14, 0], ['b', 74, 36, 74, 0]]}],
+    clean: () => [[{h: [28, 46], t: 27, l: [48, 4], a: [60, 16]}, {h: [44, 66], t: 86, l: [50, 4], a: [60, 116], ab: 1}], {k: 'bar'}],
+    hclean: () => [[{h: [30, 68], t: 44, l: [48, 4], a: [62, 54]}, {h: [44, 66], t: 86, l: [50, 4], a: [60, 116], ab: 1}], {k: 'bar'}],
+    cleanjerk: () => [[{h: [28, 46], t: 27, l: [48, 4], a: [60, 16]}, {h: [48, 70], t: 90, l: [72, 4], l2: [18, 8], a: [50, 167], f2: -30}], {k: 'bar'}],
+    cleanpress: () => [[{h: [28, 46], t: 27, l: [48, 4], a: [60, 16]}, stand([52, 174])], {k: 'bar'}],
+    snatch: () => [[{h: [26, 40], t: 24, l: [48, 4], a: [60, 16]}, {h: [28, 46], t: 70, l: [48, 4], a: [46, 140]}], {k: 'bar'}],
+    hsnatch: () => [[{h: [30, 68], t: 40, l: [48, 4], a: [62, 54]}, {h: [28, 46], t: 70, l: [48, 4], a: [46, 140]}], {k: 'bar'}],
+    jerk: () => [[stand([62, 114], {h: [46, 66], t: 88}), {h: [46, 68], t: 88, l: [50, 4], a: [50, 165]}], {k: 'bar'}],
+    thruster: () => [[{h: [28, 42], t: 74, l: [48, 4], a: [54, 90], ab: 1}, stand([52, 174])], {k: 'bar'}],
+    onesnatch: () => [[{h: [26, 44], t: 34, l: [48, 4], a: [54, 26], a2: [58, 48]}, stand([52, 174], {a2: [54, 77], kbup: 1})], {}],
+    kclean: () => [[{h: [26, 60], t: 24, l: [48, 4], a: [44, 50]}, stand([62, 118], {kbup: 1, a2: [54, 77]})], {k: 'kb'}],
+    manmaker: () => [[push(0, {a: [118, 6]}), stand([52, 174])], {k: 'db', w: 140}],
+    tgu: () => [[{h: [66, 8], t: 180, l: [100, 4], a: [20, 57], A2: [-20, 0], kbup: 1}, stand([50, 174], {kbup: 1, a2: [54, 77]})], {k: 'kb'}],
+    burpee: () => [[push(1), {h: [60, 98], t: 90, L: [-90, -92], f: -50, a: [68, 194]}], {w: 140}],
+    sledpush: () => [[{h: [30, 58], t: 32, a: [92, 62], l: [48, 10], l2: [-6, 6], f2: -40}, {h: [30, 58], t: 32, a: [92, 62], l: [-6, 6], l2: [48, 10], f: -40}], {g: [['b', 94, 90, 94, 6], ['b', 88, 5, 140, 5], ['p', 104, 12, 132, 12], ['p', 104, 20, 132, 20]], w: 145}],
+    sledpull: () => [[{h: [26, 52], t: 104, a: [58, 80], l: [52, 4], l2: [34, 4]}, {h: [20, 52], t: 112, a: [30, 72], l: [52, 4], l2: [10, 6]}], {c: [104, 16], k: 'rod', g: [['b', 100, 5, 146, 5], ['p', 108, 12, 138, 12], ['p', 108, 20, 138, 20]], w: 150}],
+    ropes: () => [[{h: [30, 58], t: 66, l: [48, 4], a: [92, 108], a2: [82, 62], g: [['b', 92, 108, 112, 60], ['b', 112, 60, 150, 6], ['b', 82, 62, 110, 26], ['b', 110, 26, 150, 6]]}, {h: [30, 58], t: 66, l: [48, 4], a: [82, 62], a2: [92, 108], g: [['b', 92, 108, 112, 60], ['b', 112, 60, 150, 6], ['b', 82, 62, 110, 26], ['b', 110, 26, 150, 6]]}], {w: 155}],
+    slam: () => [[stand([52, 172]), {h: [24, 54], t: 32, l: [48, 4], a: [80, 34]}], {k: 'ball'}],
+    wallball: () => [[{h: [28, 42], t: 72, l: [48, 4], a: [58, 78]}, stand([64, 170], {g: [['c', 90, 200, 9]]})], {k: 'ball', g: [['b', 106, 0, 106, 212]]}],
+    tire: () => [[{h: [26, 42], t: 34, l: [44, 4], a: [74, 22], g: [['p', 74, 8, 136, 8], ['p', 74, 16, 136, 16]]}, {h: [40, 72], t: 66, l: [58, 4], l2: [22, 6], a: [84, 92], g: [['p', 96, 6, 122, 68], ['p', 88, 10, 114, 72]]}], {w: 140}],
+    stretch: () => [[{h: [40, 9], t: 84, l: [114, 5], a: [70, 40], f: 80}, {h: [40, 9], t: 38, l: [114, 5], a: [116, 16], f: 80, hd: 20}], {w: 130}],
+    foam: () => [[{h: [66, 24], t: 166, a: [6, 2], L: [-6, -8], f: 60, g: [['c', 92, 9, 8]]}, {h: [78, 24], t: 160, a: [18, 2], L: [-6, -8], f: 60, g: [['c', 92, 9, 8]]}], {w: 165}],
+    run: () => [[{h: [50, 78], t: 80, A: [-120, -10], A2: [-50, 40], l: [80, 20], l2: [16, 34], f2: -80}, {h: [50, 78], t: 80, A: [-50, 40], A2: [-120, -10], l: [16, 34], l2: [80, 20], f: -80}], {}],
+    walking: () => [[{h: [50, 77], t: 88, A: [-108, -80], A2: [-74, -50], l: [68, 6], l2: [28, 8], f2: -30}, {h: [50, 77], t: 88, A: [-74, -50], A2: [-108, -80], l: [28, 8], l2: [68, 6], f: -30}], {}],
+    ellip: () => [[{h: [46, 88], t: 88, a: [82, 116], a2: [70, 108], l: [66, 18], l2: [28, 26]}, {h: [46, 88], t: 88, a: [70, 108], a2: [82, 116], l: [28, 26], l2: [66, 18]}], {g: [['b', 10, 22, 84, 12], ['b', 84, 4, 90, 124], ['b', 0, 3, 100, 3], ['c', 98, 22, 13]]}],
+    bike: () => [[{h: [34, 74], t: 54, a: [96, 92], l: [50, 10], l2: [54, 34]}, {h: [34, 74], t: 54, a: [96, 92], l: [54, 34], l2: [50, 10]}], {g: [['p', 24, 64, 42, 64], ['b', 34, 62, 52, 22], ['b', 52, 22, 88, 60], ['b', 34, 60, 88, 60], ['b', 88, 90, 96, 22]]}],
+    rower: () => [[{h: [50, 24], t: 68, l: [90, 20], a: [106, 58], f: 50}, {h: [20, 24], t: 106, l: [90, 20], a: [24, 58], f: 50}], {g: [['b', 0, 12, 112, 12], ['b', 96, 12, 104, 34], ['b', 4, 12, 4, 0], ['b', 112, 0, 112, 40]], c: [118, 42], k: 'rod', x: 1}],
+    ski: () => [[stand([82, 162], {t: 82}), {h: [30, 62], t: 44, l: [48, 4], a: [44, 62]}], {c: [104, 178], k: 'rod', g: [['b', 106, 0, 106, 182]]}],
+    swim: () => [[{h: [70, 20], t: 4, A: [2, 2], A2: [200, 190], L: [176, 184], L2: [188, 180], f: 180}, {h: [70, 20], t: 4, A: [-90, -100], A2: [70, 20], L: [188, 180], L2: [176, 184], f: 180}], {floor: 0}],
+    stairs: () => [[{h: [44, 92], t: 82, a: [82, 104], l: [66, 42], l2: [40, 22]}, {h: [50, 100], t: 82, a: [86, 112], l: [62, 26], l2: [66, 46]}], {g: [['b', 20, 14, 50, 14], ['b', 50, 14, 50, 32], ['b', 50, 32, 84, 32], ['b', 84, 32, 84, 50], ['b', 84, 50, 110, 50], ['b', 90, 50, 90, 116]]}],
+    rope: () => [[{h: [50, 84], t: 90, A: [-100, -20], L: [-88, -92], f: -30}, {h: [50, 76], t: 90, A: [-100, -20], l: [50, 4]}], {jr: 1}],
+    hiit: () => [[stand([52, 77]), {h: [50, 80], t: 90, a: [58, 176], l: [72, 14], l2: [26, 14]}], {}]
+  };
+  /* legs in the front view of a few movements read better with their own drawing */
+  M.jacks = () => [[F(76, [18, 74], [6, 4]), F(84, [22, 176], [34, 10])], {fv: 1}];
+  M.frog = () => [[{h: [66, 9], t: 180, A: [0, 0], L: [36, -30], f: 40}, {h: [64, 26], t: 202, A: [-8, 0], L: [8, -40], f: 40}], {}];
+  /* movement [held item] [extra]: exercises */
+  const MAP = `bench bar: Bench Press, Paused Bench Press, Close-Grip Bench Press; incline bar: Incline Bench Press, Close-Grip Incline Bench Press; decline bar: Decline Bench Press
+floorpress bar: Floor Press; bench db: Dumbbell Bench Press; incline db: Incline Dumbbell Press; decline db: Decline Dumbbell Press; flyend db: Dumbbell Fly, Incline Dumbbell Fly
+pullover: Dumbbell Pullover; squeeze: Squeeze Press; bench bar smith: Smith Machine Bench Press; incline bar smith: Smith Machine Incline Press; chestm: Chest Press Machine; inclinem: Incline Chest Press Machine
+declinem: Decline Chest Press Machine; pecdeck: Pec Deck; cross: Cable Crossover, High-to-Low Cable Fly; crosslow: Low-to-High Cable Fly; cablepress: Cable Chest Press; around: Cable Press-Around; larsen bar: Larsen Press
+landmine: Landmine Press, Landmine Shoulder Press; svend: Svend Press; pushup: Push-Up, Diamond Push-Up; pushplate: Weighted Push-Up; pushinc: Incline Push-Up; pushdec: Decline Push-Up
+dip: Chest Dip, Triceps Dip; dipw: Weighted Chest Dip, Weighted Triceps Dip; dipa: Assisted Dip
+deadlift: Deadlift, Paused Deadlift; sumo: Sumo Deadlift; deficit: Deficit Deadlift; rack: Rack Pull; trapbar: Trap Bar Deadlift; row bar: Barbell Row; pendlay bar: Pendlay Row; yates bar: Yates Row
+tbar: T-Bar Row; seal: Seal Row; meadows: Meadows Row; dbrow: Dumbbell Row, Kroc Row; csrow db: Chest-Supported Dumbbell Row; crow: Seated Cable Row, Wide-Grip Seated Cable Row, Single-Arm Cable Row
+pulldown: Lat Pulldown, Close-Grip Lat Pulldown, Wide-Grip Lat Pulldown, Reverse-Grip Lat Pulldown, Single-Arm Lat Pulldown; straight: Straight-Arm Pulldown; mrow: Machine Row; tbarm: Chest-Supported T-Bar Row Machine
+pulldownm: Machine Lat Pulldown; pulloverm: Machine Pullover; row bar smith: Smith Machine Row; pullup: Pull-Up, Chin-Up, Neutral-Grip Pull-Up; pullupw: Weighted Pull-Up, Weighted Chin-Up; pullupa: Assisted Pull-Up, Assisted Chin-Up
+muscleup: Muscle-Up; invrow: Inverted Row; backext: Back Extension; backextw: Weighted Back Extension; revhyper: Reverse Hyperextension; superman: Superman; jefferson: Jefferson Curl
+ohp bar: Overhead Press; pushpress bar: Push Press; ohpsit bar: Seated Barbell Press; ohpback bar: Behind-the-Neck Press; zpress bar: Z Press; ohp db: Dumbbell Shoulder Press; ohpsit db: Seated Dumbbell Press, Arnold Press
+ohpsit bar smith: Smith Machine Shoulder Press; ohpm: Machine Shoulder Press; ohp kb: Kettlebell Press; lateral: Lateral Raise; lateralsit: Seated Lateral Raise; lean: Lean-Away Lateral Raise; lateralc: Cable Lateral Raise
+lateralm: Machine Lateral Raise; front db: Front Raise; frontc: Cable Front Raise; front pl: Plate Front Raise; rearfly: Rear Delt Fly; revpec: Reverse Pec Deck; rearc: Cable Rear Delt Fly; yraise: Cable Y-Raise; face: Face Pull
+upright: Upright Row; uprightc: Cable Upright Row; pike: Pike Push-Up; hspu: Handstand Push-Up; hshold: Handstand Hold; apart: Band Pull-Apart; extrot: External Rotation
+shrug bar: Barbell Shrug, Trap Bar Shrug, Smith Machine Shrug; shrug db: Dumbbell Shrug; shrugc: Cable Shrug; shrug rod: Machine Shrug
+curl bar: Barbell Curl; curl ez: EZ Bar Curl, Reverse Curl; curl db: Dumbbell Curl, Hammer Curl, Cross-Body Hammer Curl, Zottman Curl; curlalt: Alternating Dumbbell Curl; curlinc db: Incline Dumbbell Curl; conc: Concentration Curl
+preacher ez: Preacher Curl; preacher db: Dumbbell Preacher Curl; curlm: Machine Preacher Curl, Machine Bicep Curl; spider: Spider Curl; drag: Drag Curl; curlc: Cable Curl, Rope Hammer Curl; bayes: Bayesian Cable Curl; ohcurl: Overhead Cable Curl; bandcurl: Band Curl
+pushdown rod: Triceps Pushdown, Reverse-Grip Pushdown, Single-Arm Cable Pushdown; pushdown rope: Rope Pushdown; ohext: Overhead Cable Triceps Extension; skull ez: Skull Crusher; skull db: Dumbbell Skull Crusher; ohextdb: Overhead Dumbbell Triceps Extension
+kick: Dumbbell Kickback; crossext: Cross-Body Cable Triceps Extension; jm: JM Press; tate: Tate Press; extm: Machine Triceps Extension; dipm: Machine Dip; benchdip: Bench Dip
+wrist bar: Wrist Curl, Reverse Wrist Curl; wrist db: Dumbbell Wrist Curl; roller: Wrist Roller; walk: Farmer's Walk; hold: Farmer's Hold; hold pl: Plate Pinch; deadhang: Dead Hang; grip: Gripper
+crunch: Crunch; ccrunch: Cable Crunch; mcrunch: Machine Crunch; situp: Sit-Up; declsit: Decline Sit-Up; declsitw: Weighted Decline Sit-Up; legraise: Hanging Leg Raise; kneeraise: Hanging Knee Raise; captain: Captain's Chair Leg Raise
+lylegs: Lying Leg Raise; ttb: Toes-to-Bar; wheel: Ab Wheel Rollout; twist: Russian Twist; bicycle: Bicycle Crunch; climber: Mountain Climber; deadbug: Dead Bug; vup: V-Up; dragon: Dragon Flag; plank: Plank; sideplank: Side Plank; plankw: Weighted Plank
+hollow: Hollow Body Hold; lsit: L-Sit; pallof: Pallof Press; chop: Cable Woodchop; suitcase: Suitcase Carry
+squat: Back Squat, Pause Squat, Safety Bar Squat; squatlow: Low-Bar Squat; squatfront: Front Squat; squatbox: Box Squat; squatzer: Zercher Squat; squatoh: Overhead Squat; squatgob db: Goblet Squat; squat bar smith: Smith Machine Squat
+hack: Hack Squat; vsquat: Pendulum Squat, V-Squat; squatbelt: Belt Squat; legpress: Leg Press; legpress one: Single-Leg Leg Press; legext: Leg Extension; legext one: Single-Leg Extension
+bulgarian db: Bulgarian Split Squat; bulgarian bar back: Barbell Bulgarian Split Squat; split db: Split Squat; lunge db: Walking Lunge; lunge bar back: Barbell Lunge; lungerev db: Reverse Lunge; split bar back smith: Smith Machine Lunge
+stepup db: Step-Up; sissy: Sissy Squat; squatbw: Bodyweight Squat; pistol: Pistol Squat; jump: Jump Squat; boxjump: Box Jump; wallsit: Wall Sit
+rdl bar: Romanian Deadlift; rdl db: Dumbbell Romanian Deadlift; stiff bar: Stiff-Leg Deadlift; slrdl db: Single-Leg Romanian Deadlift; goodm: Good Morning; lycurl: Lying Leg Curl; sitcurl: Seated Leg Curl; stcurl: Standing Leg Curl
+nordic: Nordic Curl; ghr: Glute-Ham Raise; ballcurl: Stability Ball Leg Curl; swing: Kettlebell Swing
+thrust bar hip: Hip Thrust; thrust bar hip smith: Smith Machine Hip Thrust; thrust pl hip: Machine Hip Thrust; bridge bar hip: Glute Bridge; bridgebw: Bodyweight Glute Bridge; thrust1: Single-Leg Hip Thrust; kickback: Cable Kickback; kickm: Glute Kickback Machine
+pullthru: Cable Pull-Through; frog: Frog Pump; abd: Hip Abduction Machine; abdc: Cable Hip Abduction; latwalk: Banded Lateral Walk; add: Hip Adduction Machine; addc: Cable Hip Adduction; copen: Copenhagen Plank
+calf pl back: Standing Calf Raise; calf bar back smith: Smith Machine Calf Raise; calfsit: Seated Calf Raise; calfpress: Leg Press Calf Raise; donkey: Donkey Calf Raise; calfone: Single-Leg Calf Raise; calf: Bodyweight Calf Raise; tib: Tibialis Raise
+neckc: Neck Curl; necke: Neck Extension; clean: Power Clean; hclean: Hang Clean; cleanjerk: Clean and Jerk; snatch: Snatch; hsnatch: Hang Snatch; jerk: Push Jerk; thruster: Thruster; cleanpress: Clean and Press
+onesnatch db: Dumbbell Snatch; onesnatch kb: Kettlebell Snatch; kclean: Kettlebell Clean; manmaker: Man Maker; tgu: Turkish Get-Up; burpee: Burpee; sledpush: Sled Push; sledpull: Sled Pull; ropes: Battle Ropes; slam: Medicine Ball Slam; wallball: Wall Ball; tire: Tire Flip
+stretch: Stretching; foam: Foam Rolling; run: Running, Sprints; run mill: Treadmill; walking slope: Incline Walk; walking: Walking; walking hill: Hiking; bike wheels: Cycling; bike: Stationary Bike; bike fan: Assault Bike
+rower: Rowing Machine; ski: Ski Erg; ellip: Elliptical; swim: Swimming; stairs: Stair Climber; rope: Jump Rope; jacks: HIIT`;
+  const byName = new Map();
+  for (const part of MAP.split(/[;\n]/)) { const k = part.indexOf(':'), key = part.slice(0, k).trim().split(' '); part.slice(k + 1).split(',').forEach(x => byName.set(x.trim(), key)); }
+  const mill = up => [['b', -4, 6, 112, 6 + up], ['b', 104, 6 + up, 112, 104 + up], ['b', 90, 104 + up, 112, 104 + up]];
+  function extra(o, poses, w, name) {
+    if (['bar', 'db', 'kb', 'ez', 'pl', 'rod', 'rope'].includes(w)) o.k = w;
+    else if (w === 'hip' || w === 'back') o.on = w;
+    else if (w === 'smith') o.smith = 1;
+    else if (w === 'one') o.one1 = 1;
+    else if (w === 'mill') { o.g = mill(0); o.floor = 0; poses.forEach(p => { p.h = [p.h[0], p.h[1] + 10]; }); }
+    else if (w === 'slope' || w === 'hill') { o.g = w === 'slope' ? mill(16) : [['b', -10, -6, 130, 30], ['b', 60, 12, 74, 24], ['b', 74, 24, 84, 18]]; o.floor = 0; poses.forEach(p => { p.t = 78; p.h = [p.h[0], p.h[1] + 15]; p.l = [p.l[0], p.l[1] + p.l[0] * (w === 'slope' ? 0.14 : 0.26) + 5]; p.l2 = [p.l2[0], p.l2[1] + p.l2[0] * (w === 'slope' ? 0.14 : 0.26) + 5]; }); }
+    else if (w === 'wheels') { o.g = o.g.concat([['c', 12, 22, 2], ['c', 96, 22, 2], ['b', 34, 60, 12, 22], ['b', 12, 22, 52, 22]]); o.rings = [[12, 22], [96, 22]]; }
+    else if (w === 'fan') o.rings = [[100, 24]];
+  }
+  /* the picture for a built-in exercise, or '' */
+  return function (ex) {
+    const key = byName.get(ex.name);
+    if (!key) return '';
+    const [poses, o] = M[key[0]]();
+    key.slice(1).forEach(w => extra(o, poses, w, ex.name));
+    if (/^(legpress|calfpress)$/.test(key[0])) {
+      o.g = [['p', 38, 12, 60, 12], ['p', 32, 18, 2, 44], ['b', 30, 0, 126, 96]];
+      poses.forEach(p => { const x = p.l[0] + (p.f > 100 ? 7 : 10), y = p.l[1] + 6; p.g = [['p', x - 9, y + 12, x + 11, y - 12], ['c', x + 14, y + 10, 9]]; });
+    }
+    if (o.one1) poses.forEach(p => { if (key[0] === 'legpress') p.l2 = [92, 40]; else p.L2 = [2, -100]; });
+    if (o.smith && !o.on) poses[1].a[0] = poses[0].a[0];
+    if (key[0] === 'donkey') poses.forEach(p => { p.g = [['p', p.h[0] - 12, p.h[1] + 13, p.h[0] + 8, p.h[1] + 13]]; });
+    if (key[0] === 'legext') poses.forEach(p => { const k = at(at(p.h, p.L[0], 38), p.L[1], 34); p.g = [['c', k[0] + Math.sin(rad(-p.L[1])) * 7, k[1] + Math.cos(rad(p.L[1])) * 7, 5]]; });
+    if (/curl$/.test(key[0]) && ['lycurl', 'sitcurl', 'stcurl'].includes(key[0])) poses.forEach(p => { const L = p.L || [-90, -90], k = at(at(p.h, L[0], 38), L[1], 33); p.g = [['c', k[0] - Math.sin(rad(-L[1])) * 7, k[1] - Math.cos(rad(L[1])) * 7, 5]]; });
+    if (key[0] === 'ballcurl') poses.forEach(p => { p.g = [['c', p.l[0], p.l[1] - 21, 15]]; });
+    if (o.on === 'back' && !/^(squat|goodm|calf)/.test(key[0])) poses.forEach(p => { const s = at(p.h, p.t, 48); p.a = [s[0] + 4, s[1] - 8]; });
+    if (key[0] === 'calf' && !o.on) poses.forEach(p => { p.a = [52, p.h[1] - 2]; });
+    const fr = poses.map(p => frame(p, o, ex.muscle));
+    if (o.smith) fr.forEach(f => { f.bb[1] = Math.min(f.bb[1], -165); });
+    const b = [Math.min(...fr.map(f => f.bb[0])) - 4, Math.min(...fr.map(f => f.bb[1])) - 4, Math.max(...fr.map(f => f.bb[2])) + 4, Math.max(...fr.map(f => f.bb[3])) + 4];
+    const w = b[2] - b[0], h = b[3] - b[1], gap = 26;
+    const more = i => (o.smith ? (x => `<path class="fl" stroke-width="3" d="M${x} 0V-162"/>`)((k => k.toFixed(1))(railX(poses, o, key[0]))) : '') + (o.rings || []).map(r => `<circle class="fr" cx="${r[0]}" cy="${-r[1]}" r="21"/>`).join('')
+      + (o.jr ? `<path class="fc" stroke-width="2" d="${i ? 'M36 -100C-10 -170 110 -170 64 -100' : 'M36 -100C10 -10 90 6 64 -100'}"/>` : '') + (key[0] === 'swim' ? '<path class="fc" stroke-width="2" d="M-20 -12q8 -7 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>' : '');
+    return `<svg class="fig" viewBox="${b[0].toFixed(0)} ${b[1].toFixed(0)} ${(fr.length > 1 ? w * 2 + gap : w).toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="${ex.name.replace(/&/g, '&amp;')}">${fr.map((f, i) => `<g${i ? ` transform="translate(${(w + gap).toFixed(1)} 0)"` : ''}>${more(i)}${f.s}</g>`).join('')}${fr.length > 1 ? `<path class="fa" d="M${(b[2] + 5).toFixed(1)} ${((b[1] + b[3]) / 2).toFixed(1)}h15m-6 -6l6 6l-6 6"/>` : ''}</svg>`;
+  };
+  function railX(poses, o, k) { const p = poses[0], s = at(p.h, p.t, 48); return o.on === 'hip' ? p.h[0] : o.on === 'back' ? s[0] - 8 : p.a ? p.a[0] : s[0]; }
+})();
+
 /* ---------------- database ---------------- */
 function defaultSettings() {
-  return {unit:'kg', dist:'km', len:'cm', weekStart:1, rest:120, timer:true, autoRest:true, sound:true, vibrate:true, rpe:true, wake:true, theme:'dark',
+  return {unit:'kg', dist:'km', len:'cm', weekStart:1, rest:120, timer:true, autoRest:true, sound:true, vibrate:true, rpe:true, wake:true, theme:'dark', lang:'en',
     bar:{kg:20, lb:45}, plates:{kg:[25,20,15,10,5,2.5,1.25], lb:[45,35,25,10,5,2.5]}, inc:{kg:2.5, lb:5}};
 }
 function defaultDB() {
@@ -667,6 +1136,7 @@ function normalizeDB(d) {
     n.settings.plates[u] = n.settings.plates[u].filter(x => isNum(x) && x > 0).sort((a, b) => b - a);
   }
   if (!['kg','lb'].includes(n.settings.unit)) n.settings.unit = 'kg';
+  if (!['en','ar'].includes(n.settings.lang)) n.settings.lang = 'en';
   if (!['km','mi'].includes(n.settings.dist)) n.settings.dist = 'km';
   if (!['cm','in'].includes(n.settings.len)) n.settings.len = 'cm';
   if (![0, 1, 6].includes(n.settings.weekStart)) n.settings.weekStart = 1;
@@ -680,7 +1150,7 @@ function normalizeDB(d) {
   n.cycle = (Array.isArray(d.cycle) ? d.cycle : []).filter(x => x && typeof x === 'object').map(x => ({id: String(x.id || uid()), name: x.rest ? 'Rest' : String(x.name || 'Training day').slice(0, 80), rest: !!x.rest, tpls: !x.rest && Array.isArray(x.tpls) ? x.tpls.map(String) : []}));
   n.body = (Array.isArray(d.body) ? d.body : []).filter(b => b && isNum(b.ts) && isNum(b.v) && typeof b.type === 'string').map(b => ({id: String(b.id || uid()), ts: b.ts, type: b.type, v: b.v}));
   n.exPrefs = {};
-  if (d.exPrefs && typeof d.exPrefs === 'object') for (const [k, v] of Object.entries(d.exPrefs)) if (v && typeof v === 'object') n.exPrefs[k] = {rest: isNum(v.rest) ? v.rest : null, note: String(v.note || '')};
+  if (d.exPrefs && typeof d.exPrefs === 'object') for (const [k, v] of Object.entries(d.exPrefs)) if (v && typeof v === 'object') n.exPrefs[k] = {rest: isNum(v.rest) ? v.rest : null, note: String(v.note || ''), yt: ytUrl(v.yt)};
   n.active = d.active && typeof d.active === 'object' ? normWorkout(d.active, false) : null;
   n.timer = d.timer && isNum(d.timer.end) && isNum(d.timer.total) ? {end: d.timer.end, total: d.timer.total, fired: !!d.timer.fired} : null;
   n.created = isNum(d.created) ? d.created : Date.now();
@@ -799,8 +1269,1304 @@ function fmtSetShort(type, s) {
 }
 const KIND = {n: 'Normal', w: 'Warm-up', d: 'Drop set', f: 'Failure'};
 
+/* ---------------- exercise search ----------------
+   Finds by meaning, not exact wording: any word order, plurals, joined or split words, common other names, typos, English or Arabic. */
+const digits = s => String(s).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6f0).replace(/٫/g, '.');
+const plain = s => digits(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670'’]/g, '').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^a-z0-9\u0621-\u064a]+/g, ' ').trim();
+function stem(w) {
+  if (/^[a-z]/.test(w)) return w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 4 && /(ss|sh|ch|x)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+  return w.length > 4 ? w.replace(/^(بال|وال|ال|لل)(?=.{2})/, '') : w;
+}
+const PHRASES = [[/\b(ohp|military press)\b/g, 'overhead press'], [/\brdls?\b/g, 'romanian deadlift'], [/\bsldl\b/g, 'stiff leg deadlift'], [/\bbutterfl(y|ies)\b/g, 'pec deck'], [/\b(press ?downs?)\b/g, 'pushdown'],
+  [/\bups\b/g, 'up'], [/\bpress up\b/g, 'push up'], [/\b(one|1)( (arm|leg))\b/g, 'single$2'], [/\babdominals?\b/g, 'abs'], [/\bhyper ?extensions?\b/g, 'back extension'], [/\bham curls?\b/g, 'leg curl'], [/\b(flat|the|with|on|for|and|exercise|تمرين|تمارين|علي)\b/g, ' '], [/(^| )(تمرين|تمارين|علي|مع|في)(?= |$)/g, ' ']];
+const ALT = {db: 'dumbbell', bb: 'barbell', kb: 'kettlebell', bw: 'bodyweight', dl: 'deadlift', pec: 'pec chest', bench: 'bench chest', chest: 'chest bench', delt: 'delt shoulder', lat: 'lat back', core: 'ab', ab: 'ab', stomach: 'ab', belly: 'ab', butt: 'glute', booty: 'glute', hammy: 'hamstring', ham: 'hamstring',
+  thigh: 'quad hamstring', calf: 'calf calve', calve: 'calf calve', military: 'overhead', side: 'side lateral', flye: 'fly', narrow: 'close', jog: 'running', run: 'run running', cycle: 'cycling bike', bicycle: 'bicycle bike cycling', hip: 'hip glute', 'ضهر': 'ظهر', 'كتف': 'كتف اكتاف', 'باي': 'بايسبس', 'تراي': 'ترايسبس', 'بطن': 'بطن', 'دنبل': 'دمبل', 'دامبل': 'دمبل', 'دمبلز': 'دمبل', 'ماكينه': 'جهاز', 'اله': 'جهاز', 'كيبل': 'كابل', 'صدر': 'صدر بنش', 'سمانه': 'سمانه'};
+/* words that only narrow a movement down: one of these may be missing from a result */
+const SOFT = new Set('dumbbell db barbell bb bar cable machine smith ez kettlebell kb band bodyweight bw weighted seated standing lying grip wide close narrow arm single trap دمبل دنبل دامبل بار كابل كيبل جهاز ماكينه سميث حبل جالس واقف'.split(' '));
+const words = s => { const w = plain(s).split(' ').filter(Boolean); return [...w.map(stem), ...w.slice(1).map((x, i) => stem(w[i] + x))]; };
+const searchIdx = new Map();
+function searchWords(e) {
+  const k = [e.name, e.muscle, e.equip].join('|');
+  if (!searchIdx.has(k)) searchIdx.set(k, {n: words(e.name).concat(e.builtin ? words(AREX[e.name] || '') : []), m: words(e.muscle + ' / ' + e.equip).concat(words((AR[e.muscle] || '') + ' / ' + (AR[e.equip] || '')))});
+  return searchIdx.get(k);
+}
+/* letters to change, add, drop or swap to get from a to b (gives up above max) */
+function typoDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = [], p = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i];
+    for (let j = 1; j <= b.length; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+    }
+    p2 = p; p = c;
+  }
+  return p[b.length];
+}
+function searchEx(list, q) {
+  let s = plain(q);
+  PHRASES.forEach(([r, x]) => { s = s.replace(r, x); });
+  let toks = s.split(' ').filter(Boolean).map(stem);
+  if (!toks.length) return plain(q) || !String(q).trim() ? list : [];
+  const all = list.map(e => ({e, w: searchWords(e)})), vocab = new Set();
+  allExercises().forEach(e => { const w = searchWords(e); w.n.forEach(x => vocab.add(x)); w.m.forEach(x => vocab.add(x)); });
+  // "pull up" and "pullup" are the same
+  for (let i = 0; i < toks.length - 1; i++) if (!vocab.has(toks[i]) || !vocab.has(toks[i + 1])) { const j = toks[i] + toks[i + 1]; if (vocab.has(j)) toks.splice(i, 2, j); }
+  const hit = (t, w) => w === t ? 3 : w.indexOf(t) === 0 && (t.length > 1 || toks.length < 2 || t === toks[toks.length - 1]) ? 2.4 : t.length > 2 && w.includes(t) ? 1.5 : 0;
+  const ways = toks.map(t => {
+    const alt = (ALT[t] || t).split(' ');
+    if ([...vocab].some(w => alt.some(a => hit(a, w)))) return {t, f: w => Math.max(...alt.map((a, i) => hit(a, w) * (i ? 0.8 : 1)))};
+    const max = t.length < 4 ? 0 : t.length < 7 ? 1 : 2, near = new Map();
+    for (const w of vocab) { const d = Math.min(typoDist(t, w, max), w.length > t.length ? typoDist(t, w.slice(0, t.length), max) + 0.5 : 9); if (d <= max) near.set(w, d); }
+    const best = Math.min(...near.values());
+    const fix = [...near.keys()].find(w => near.get(w) === best);
+    return {t: fix || t, f: w => near.has(w) && near.get(w) <= best + 0.5 ? 2.2 - near.get(w) * 0.3 : 0};
+  });
+  const out = [];
+  for (const {e, w} of all) {
+    let sc = 0, miss = 0;
+    for (const k of ways) {
+      const v = Math.max(0, ...w.n.map(k.f), ...w.m.map(x => k.f(x) * 0.6));
+      if (v) sc += v; else if (ways.length > 1 && SOFT.has(k.t) && !miss) { miss = 1; sc -= 2; } else { sc = -99; break; }
+    }
+    if (sc > 0) out.push({e, sc: sc - e.name.split(/[ -]/).length * 0.05});
+  }
+  return out.sort((a, b) => b.sc - a.sc || exT(a.e).localeCompare(exT(b.e))).map(x => x.e);
+}
+
+/* ---------------- pictures and videos ----------------
+   Own pictures are shrunk and kept in IndexedDB on this device, so they work offline and don't fill up the workout storage. */
+const PICS = {};
+function picStore(mode, fn) {
+  return new Promise((res, rej) => {
+    const o = indexedDB.open('ironlog-pics', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('pics');
+    o.onerror = o.onblocked = () => rej(o.error || new Error('blocked'));
+    o.onsuccess = () => {
+      try {
+        const t = o.result.transaction('pics', mode);
+        fn(t.objectStore('pics'));
+        t.oncomplete = () => { o.result.close(); res(); };
+        t.onerror = t.onabort = () => { o.result.close(); rej(t.error || new Error('failed')); };
+      } catch (e) { rej(e); }
+    };
+  });
+}
+async function loadPics() {
+  try {
+    await picStore('readonly', st => { st.openCursor().onsuccess = e => { const c = e.target.result; if (c) { PICS[c.key] = c.value; c.continue(); } }; });
+    const tv = topView();
+    if (tv && tv.v === 'exdetail' && PICS[tv.id]) render();
+  } catch (e) {}
+}
+async function setPic(id, url) {
+  try { await picStore('readwrite', st => { if (url) st.put(url, id); else st.delete(id); }); }
+  catch (e) { toast('The picture could not be saved on this device', true); return false; }
+  if (url) PICS[id] = url; else delete PICS[id];
+  return true;
+}
+/* any photo the browser can show becomes a small JPEG; null with a message if it can't be opened */
+function readPic(file) {
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), img = new Image();
+    const end = v => { URL.revokeObjectURL(url); if (!v) toast('That picture could not be opened. Try another one, or a screenshot of it.', true); res(v); };
+    img.onload = () => {
+      try {
+        const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        const x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        const d = c.toDataURL('image/jpeg', 0.8);
+        end(/^data:image\/jpeg/.test(d) ? d : null);
+      } catch (e) { end(null); }
+    };
+    img.onerror = () => end(null);
+    img.src = url;
+  });
+}
+const isPic = v => typeof v === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v);
+/* a clean YouTube address from whatever was pasted, or '' */
+function ytUrl(s) {
+  const m = /^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})(?![\w-])([^\s]*)/i.exec(String(s || '').trim().replace(/^.*?((?:https?:\/\/)[^\s]*youtu)/i, '$1'));
+  if (!m) return '';
+  const t = /[?&](?:t|start)=(\d+)/.exec(m[2]);
+  return 'https://youtu.be/' + m[1] + (t ? '?t=' + t[1] : '');
+}
+function mediaCard(ex, tv) {
+  const own = PICS[ex.id], fig = own ? '' : ex.builtin ? FIG(ex) : '', yt = (DB.exPrefs[ex.id] || {}).yt || '';
+  const vid = yt && (tv.media ? tv.media === 'yt' : !own && !fig);
+  const picBtn = `<label class="btn sm">📷 ${own ? 'Change picture' : ex.builtin ? 'Use my own picture' : 'Add picture'}<input type="file" accept="image/*" data-in="expic" data-id="${esc(ex.id)}" style="display:none"></label>`;
+  return `<div class="card">${yt ? `<div class="seg">${[['pic', 'Picture'], ['yt', 'Video']].map(([k, l]) => `<button class="${(k === 'yt') === !!vid ? 'on' : ''}" data-a="exMedia" data-m="${k}">${l}</button>`).join('')}</div>` : ''}
+    ${vid ? `<a class="btn block" href="${esc(yt)}" target="_blank" rel="noopener" style="padding:26px 14px;color:inherit;text-decoration:none">▶ Watch on YouTube</a><p class="muted tiny" style="text-align:center;margin:6px 0 0">Opens YouTube, so it needs internet.</p>`
+      : own ? `<img class="mypic" src="${esc(own)}" alt="${esc(ex.name)}">` : fig ? fig + `<p class="muted tiny" style="text-align:center;margin:6px 0 0">Working muscle in orange</p>` : '<div class="empty" style="padding:14px 10px">No picture yet.</div>'}
+    <div class="btns mt">${vid ? '<button class="btn sm" data-a="exYt">Change or remove link</button>' : picBtn + (own ? `<button class="btn sm danger" data-a="exPicDel">${ex.builtin ? 'Use the drawing' : 'Remove picture'}</button>` : '') + (yt ? '' : '<button class="btn sm" data-a="exYt">▶ Add YouTube link</button>')}</div></div>`;
+}
+
+/* ---------------- Arabic ----------------
+   The app is written in English; in Arabic every text is swapped as it reaches the screen, so nothing else needs to know.
+   .nt marks text that must stay as it is (the user's own notes, names already shown in both languages). */
+const isAr = () => S().lang === 'ar';
+const LOC = () => isAr() ? 'ar-EG-u-nu-latn' : undefined;
+const exT = ex => isAr() && ex.builtin && AREX[ex.name] || ex.name;
+/* an exercise's name as shown: Arabic with the English small underneath */
+const exN = ex => !isAr() ? esc(ex.name) : `<span class="nt">${ex.builtin && AREX[ex.name] ? `${AREX[ex.name]}<span class="en">${esc(ex.name)}</span>` : `<bdi>${esc(ex.name)}</bdi>`}</span>`;
+const pl = (n, one, two, few, many) => { n = Number(n); return n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`; };
+const N = {
+  ex: n => pl(n, 'تمرين واحد', 'تمرينان', 'تمارين', 'تمرينًا'), set: n => pl(n, 'مجموعة واحدة', 'مجموعتان', 'مجموعات', 'مجموعة'), wo: n => pl(n, 'حصة واحدة', 'حصتان', 'حصص', 'حصة'),
+  day: n => pl(n, 'يوم واحد', 'يومين', 'أيام', 'يومًا'), week: n => pl(n, 'أسبوع', 'أسبوعين', 'أسابيع', 'أسبوعًا'), month: n => pl(n, 'شهر', 'شهرين', 'أشهر', 'شهرًا'), year: n => pl(n, 'سنة', 'سنتين', 'سنوات', 'سنة')
+};
+const arLow = new Map();
+/* a preset's rep target, e.g. "8-12 reps each leg" */
+const REPS = /^([\d, –-]+) reps( each leg| each side)?$/;
+const noteT = t => isAr() && (REPS.test(t) || /^\d+-\d+ s$|^(Max|To failure)$/.test(t)) ? T(t) : t;
+function arOf(s) {
+  if (AR[s] != null) return AR[s];
+  if (AREX[s]) return AREX[s];
+  if (!arLow.size) for (const k of Object.keys(AR)) arLow.set(k.toLowerCase(), AR[k]);
+  const lw = arLow.get(s.toLowerCase());
+  if (lw != null) return lw;
+  for (const [r, f] of ARULES) { const m = r.exec(s); if (m) { const v = f(...m.slice(1)); if (v != null) return v; } }
+  let m = /^([^A-Za-z0-9"“(]+)([\s\S]+)$/.exec(s);
+  if (m) { const v = arOf(m[2]); if (v != null) return m[1] + v; }
+  m = /^([\s\S]*?[^\s›:…✕·])(\s*[›:…✕·]+)$/.exec(s);
+  if (m) { const v = arOf(m[1]); if (v != null) return v + m[2]; }
+  for (const [sep, out] of [[' · ', ' · '], [' → ', ' ← '], [' + ', ' + '], [', ', '، ']]) {
+    if (!s.includes(sep)) continue;
+    const p = s.split(sep), v = p.map(x => /[A-Za-z]/.test(x) ? arOf(x) : x);
+    if (sep === ' · ' ? v.some((x, i) => x != null && x !== p[i]) : v.every(x => x != null)) return v.map((x, i) => x == null ? '\u2068' + p[i] + '\u2069' : x).join(out);
+  }
+  return null;
+}
+function T(s) {
+  if (!isAr() || s == null) return s;
+  const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(String(s));
+  if (!m[2]) return s;
+  let v = m[2];
+  if (/[A-Za-z]/.test(v)) { const a = arOf(v); if (a == null) return m[1] + (/[\u2066-\u2069]/.test(v) ? v : '\u2068' + v + '\u2069') + m[3]; v = a; }
+  // signs, × and ranges must keep reading left to right around numbers
+  if (/[\u0621-\u064a]/.test(v)) v = v.replace(/(^|[\s(])([+−-])(?=\d)/g, '$1\u200e$2').replace(/(\d)(×|–)(?=\d)/g, '$1\u200e$2\u200e');
+  else if (/\d/.test(v) && /[^\d.,:\s]/.test(v) && v[0] !== '\u200e') v = '\u200e' + v;
+  return m[1] + v + m[3];
+}
+const tText = n => { const p = n.parentNode; if (!p || p.nodeName === 'TEXTAREA' || (p.closest && p.closest('.nt'))) return; const svg = p.closest && p.closest('svg'); let v = n.nodeValue;
+  // chart labels: numbers stay short, words read right to left
+  if (!svg) v = T(v); else if (!/[\d.]k$/.test(v)) { v = T(v); if (/[\u0621-\u064a]/.test(v) && v[0] !== '\u2067') v = '\u2067' + v + '\u2069'; }
+  if (v !== n.nodeValue) n.nodeValue = v; };
+function tTree(el) {
+  if (el.nodeType === 3) return tText(el);
+  if (el.nodeType !== 1) return;
+  for (const a of ['placeholder', 'title', 'aria-label']) { const v = el.getAttribute(a); if (v) { const t = T(v); if (t !== v) el.setAttribute(a, t); } }
+  if (el.classList.contains('nt')) return;
+  for (let c = el.firstChild; c; c = c.nextSibling) tTree(c);
+}
+const arWatch = new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(tTree); });
+function applyLang() {
+  const h = document.documentElement, ar = isAr();
+  h.lang = ar ? 'ar' : 'en'; h.dir = ar ? 'rtl' : 'ltr';
+  arWatch.disconnect();
+  if (ar) { arWatch.observe(document.body, {childList: true, subtree: true}); tTree(document.body); }
+}
+const AL = {A: 'أ', B: 'ب', C: 'ج'};
+const U = u => AR[u] || u;
+const ARULES = [
+  [/^([−+-]?[\d.,]+)(k?) (kg|lb|km|mi|cm|in|m)$/, (n, k, u) => `${n}${k ? ' ألف' : ''} ${U(u)}`], [/^([\d\/]+: )?([\d.,]+)k$/, (d, n) => `${d || ''}${n} ألف`],
+  [/^([−+-])(kg|lb)$/, (s, u) => s + U(u)],
+  [/^([−+-]?[\d.,]*) (kg|lb) × (.+)$/, (n, u, r) => `${n} ${U(u)} × ${/[A-Za-z]/.test(r) ? T(r).trim() : r}`],
+  [/^([\d.,]+)×([\d.]+)m$/, (a, b) => `${a}×${b} م`], [/^([\d.,]+)m$/, n => `${n} م`],
+  [/^([\d.,]+) (km|mi) in ([\d:]+)$/, (n, u, t) => `${n} ${U(u)} في ${t}`],
+  [/^([\d:]+) \/(km|mi)$/, (t, u) => `${t} /${U(u)}`],
+  [/^(\d+|\?) reps?$/, n => n === '?' ? '؟ تكرار' : pl(n, 'تكرار واحد', 'تكراران', 'تكرارات', 'تكرارًا')],
+  [REPS, (n, x) => `${n} تكرار${x ? (x === ' each leg' ? ' لكل رجل' : ' لكل جانب') : ''}`],
+  [/^([\d, –-]+) each (leg|side)$/, (n, x) => `${n} لكل ${x === 'leg' ? 'رجل' : 'جانب'}`],
+  [/^([\d-]+) s$/, n => `${n} ث`],
+  [/^(\d+) × (.+)$/, (n, r) => { const v = arOf(r); return v == null ? null : `${n} × ${v}`; }],
+  [/^(\d+)h (\d+)m$/, (h, m) => `${h} س ${m} د`], [/^(\d+)m$/, m => `${m} د`],
+  [/^(\d+) days ago$/, n => 'منذ ' + N.day(n)], [/^(\d+) wk ago$/, n => 'منذ ' + N.week(n)], [/^(\d+) mo ago$/, n => 'منذ ' + N.month(n)], [/^(\d+) yr ago$/, n => 'منذ ' + N.year(n)],
+  [/^(\d+) wk$/, n => n === '0' ? '0' : N.week(n)], [/^(\d+) days$/, n => N.day(n)], [/^(\d+) days a week$/, n => `${n} أيام أسبوعيًا`],
+  [/^Day (\d+)$/, n => `اليوم ${n}`],
+  [/^Last time \((.+)\):?$/, x => `آخر مرة (${arOf(x)}):`],
+  [/^Last new best (.+)$/, x => `آخر رقم أفضل ${arOf(x)}`],
+  [/^(\d+) more sessions? needed$/, n => `يحتاج إلى ${pl(n, 'حصة أخرى', 'حصتين أخريين', 'حصص أخرى', 'حصة أخرى')}`],
+  [/^No new best in (\d+) (weeks|days) of training$/, (n, u) => `لا رقم أفضل جديد منذ ${u === 'weeks' ? N.week(n) : N.day(n)} من التدريب`],
+  [/^(\d+) (going up|not moving|stalled|dropping)$/, (n, x) => `${n} ${arOf(x)}`],
+  [/^Done for today · rest (?:(\d+) days|tomorrow), then$/, n => `انتهيت اليوم · راحة ${n ? N.day(n) : 'غدًا'} ثم`],
+  [/^(\d+) exercises · (\d+) sets$/, (a, b) => `${N.ex(a)} · ${N.set(b)}`], [/^(\d+) exercises$/, n => N.ex(n)], [/^(\d+) sets?$/, n => N.set(n)],
+  [/^\+?(\d+) more$/, n => `و${n} أخرى`],
+  [/^Started (.+)$/, t => `بدأت ${t}`],
+  [/^Search (\d+) exercises…$/, n => `ابحث في ${N.ex(n)}…`],
+  [/^Create “([\s\S]*)”$/, q => `إنشاء «${q}»`], [/^Add (\d+) exercises?$/, n => `إضافة ${N.ex(n)}`],
+  [/^(\d+) sets? ha(?:s|ve) values but (?:is|are) not checked\.$/, n => `${N.set(n)} بها قيم لكنها غير معلّمة كمنفذة.`],
+  [/^(\d+) empty sets? will be removed\.$/, n => `ستُحذف ${N.set(n)} فارغة.`],
+  [/^Removed (\d+) incomplete sets?$/, n => `حُذفت ${N.set(n)} غير مكتملة`],
+  [/^That's workout #(\d+)\. ([\s\S]+) · (.+)$/, (n, w, d) => `هذه الحصة رقم ${n}. ${T(w)} · ${d}`],
+  [/^New personal records \((\d+)\)$/, n => `أرقام قياسية جديدة (${n})`],
+  [/^Volume \((kg|lb)\)$/, u => `الحجم (${U(u)})`], [/^Volume per week \((kg|lb)\)$/, u => `الحجم أسبوعيًا (${U(u)})`],
+  [/^(Weight|Target|Bar|Working weight|Distance) \((kg|lb|km|mi)(; m for carries)?\)$/, (l, u, c) => `${{Weight: 'الوزن', Target: 'الوزن المطلوب', Bar: 'البار', 'Working weight': 'وزن التمرين', Distance: 'المسافة'}[l]} (${U(u)}${c ? '؛ م للحمل' : ''})`],
+  [/^(Body weight|Body fat|Waist|Chest|Shoulders|Arms|Forearms|Neck|Hips|Thighs|Calves) \((kg|lb|cm|in|%)\)$/, (l, u) => `${AR[l]} (${U(u)})`],
+  [/^Barbell & plates \((kg|lb)\)$/, u => `البار والطارات (${U(u)})`],
+  [/^Plates available: (.+) (kg|lb) \(change in Settings\)$/, (l, u) => `الطارات المتاحة: ${l.replace(/, /g, '، ')} ${U(u)} (غيّرها من الإعدادات)`],
+  [/^Can't make exactly ([\d.]+) (kg|lb)\. Closest: ([\d.]+) \w+ \(([\d.]+) \w+ short\)\.$/, (a, u, b, c) => `لا يمكن الوصول إلى ${a} ${U(u)} بالضبط. الأقرب: ${b} ${U(u)} (أقل بـ ${c} ${U(u)}).`],
+  [/^Exact: ([\d.]+) (kg|lb)$/, (n, u) => `بالضبط: ${n} ${U(u)}`],
+  [/^Rounded to ([\d.]+) (kg|lb)\. Rest 60–90s between warm-up sets\.$/, (n, u) => `مقرّب إلى ${n} ${U(u)}. استرح 60 إلى 90 ثانية بين مجموعات الإحماء.`],
+  [/^Epley ([\d.]+) · Brzycki (.+) · Lombardi ([\d.]+)$/, (a, b, c) => `\u2066Epley ${a} · Brzycki ${b} · Lombardi ${c}\u2069`],
+  [/^(.+?) · (\d+) workouts?$/, (m, n) => `${m} · ${N.wo(n)}`],
+  [/^Show more \((\d+) left\)$/, n => `عرض المزيد (باقي ${n})`],
+  [/^(\d+) sessions? · best (.+) on (.+)$/, (n, b, d) => `${pl(n, 'مرة واحدة', 'مرتان', 'مرات', 'مرة')} · الأفضل ${T(b)} في ${d}`],
+  [/^(\d+)RM$/, n => pl(n, 'تكرار واحد', 'تكراران', 'تكرارات', 'تكرارًا')],
+  [/^Rest timer for this exercise \(blank = default ([\d:]+)\)$/, t => `مؤقت الراحة لهذا التمرين (فارغ = الافتراضي ${t})`],
+  [/^Rest timer \(([\d:]+)\)$/, t => `مؤقت الراحة (${t})`],
+  [/^(Normal|Warm-up|Drop set|Failure) — tap for options$/, k => `${AR[k]}، اضغط للخيارات`],
+  [/^(Superset|Tri-set|Giant set) ([A-Z])$/, (k, l) => `${AR[k]} ${l}`], [/^(Superset|Tri-set|Giant set), unlink here$/, k => `${AR[k]}، فك الربط هنا`],
+  [/^Link with ([\s\S]+)$/, x => `ربط مع ${T(x)}`], [/^Replace ([\s\S]+)$/, x => `استبدال ${T(x)}`],
+  [/^(?:Add or edit notes|Notes) for ([\s\S]+)$/, x => `ملاحظات ${T(x)}`],
+  [/^Shown every time you do ([\s\S]+)$/, x => `تظهر كل مرة تؤدي فيها ${T(x)}`],
+  [/^"([\s\S]+)" is still running\.$/, x => `«${T(x)}» ما زالت جارية.`],
+  [/^"([\s\S]+)" already exists$/, x => `«${T(x)}» موجود بالفعل`],
+  [/^"([\s\S]+)" will be deleted\. Past workouts are not affected\.$/, x => `سيُحذف «${T(x)}». لن تتأثر الحصص السابقة.`],
+  [/^"([\s\S]+)" from (.+) will be permanently deleted\.$/, (x, d) => `ستُحذف «${T(x)}» بتاريخ ${d} نهائيًا.`],
+  [/^([\s\S]+) is used in your history or routines\. It will be hidden from lists, but past workouts keep it\.$/, x => `«${x}» مستخدم في سجلك أو روتيناتك. سيُخفى من القوائم لكنه يبقى في الحصص السابقة.`],
+  [/^([\s\S]+) will be deleted\.$/, x => `سيُحذف «${x}».`],
+  [/^([\s\S]+) and its sets will be removed from this (routine|workout)\.$/, (x, w) => `سيُحذف «${T(x)}» ومجموعاته من ${w === 'routine' ? 'هذا الروتين' : 'هذه الحصة'}.`],
+  [/^Enter (weight|reps|time|km|mi|m) first$/, f => `أدخل ${{weight: 'الوزن', reps: 'التكرارات', time: 'الوقت'}[f] || 'المسافة'} أولًا`],
+  [/^Backup contains (\d+) workouts, (\d+) routines, (\d+) custom exercises, (\d+) body entries\.$/, (a, b, c, d) => `تحتوي النسخة على: ${a} حصص، ${b} روتينات، ${c} تمارين مخصصة، ${d} قياسات جسم.`],
+  [/^Merged (\d+) new items?$/, n => `تم دمج ${n} من العناصر الجديدة`],
+  [/^It contains (\d+) workouts\. Your current data \((\d+) workouts\) will be replaced\.$/, (a, b) => `تحتوي على ${N.wo(a)}. ستُستبدل بياناتك الحالية (${N.wo(b)}).`],
+  [/^Recover unreadable data \((\d+)\)$/, n => `استعادة البيانات غير المقروءة (${n})`],
+  [/^(\d+) KB of ~5000 KB$/, n => `${n} من نحو 5000 كيلوبايت`],
+  [/^Version ([\d.]+) · data schema (\d+)$/, (v, s) => `الإصدار ${v} · مخطط البيانات ${s}`], [/^IronLog v([\d.]+)$/, v => `IronLog الإصدار ${v}`],
+  [/^(\d+) \+ (\d+) custom$/, (a, b) => `${a} + ${b} مخصص`],
+  [/^Since first entry:$/, () => 'منذ أول قياس:'],
+  [/^(?:Something went wrong|Error|Install failed): ([\s\S]+)$/, x => `حدث خطأ: \u2068${x}\u2069`],
+  [/^(\d+x\d+) ([ABC])$/, (x, l) => `${x} ${AL[l]}`],
+  [/^(.+) ([ABC])$/, (x, l) => { const v = AR[x]; return v == null ? null : `${v} ${AL[l]}`; }],
+  [/^(.+) \((copy|\d+)\)$/, (x, n) => { const v = arOf(x); return v == null ? null : `${v} (${n === 'copy' ? 'نسخة' : n})`; }],
+  [/^(.+) \(([^()]+)\)$/, (x, y) => { if (x.includes(' · ')) return null; const a = arOf(x), b = arOf(y); return a == null || b == null ? null : `${a} (${b})`; }],
+  [/^([^:]+): (.+)$/, (x, y) => { const a = AR[x], b = AR[y]; return a == null || b == null ? null : `${a}: ${b}`; }]
+];
+/* screen text ("English|Arabic", ~~ is a new line), then exercise names */
+const AR = {};
+`Workout|التدريب
+History|السجل
+Exercises|التمارين
+Stats|الإحصائيات
+More|المزيد
+Back|الظهر
+Go back|رجوع
+Start time|وقت البداية
+End time|وقت النهاية
+‹ Back|‹ رجوع
+Saved data could not be read. It was kept untouched under a backup key; you can restore it from More → Data.|تعذرت قراءة البيانات المحفوظة. تم الاحتفاظ بها كما هي، ويمكنك استعادتها من المزيد ← البيانات.
+Storage is unavailable or full — data may not be saved. Export a backup from More → Data.|مساحة التخزين غير متاحة أو ممتلئة، وقد لا تُحفظ بياناتك. صدّر نسخة احتياطية من المزيد ← البيانات.
+Could not save! Storage full or blocked. Export a backup now.|تعذر الحفظ! مساحة التخزين ممتلئة أو محظورة. صدّر نسخة احتياطية الآن.
+Chest|الصدر
+Lower Back|أسفل الظهر
+Shoulders|الأكتاف
+Traps|الترابيس
+Biceps|البايسبس
+Triceps|الترايسبس
+Forearms|السواعد
+Abs|البطن
+Quads|الفخذ الأمامي
+Hamstrings|الفخذ الخلفي
+Glutes|المؤخرة
+Adductors|الفخذ الداخلي
+Abductors|الفخذ الخارجي
+Calves|السمانة
+Neck|الرقبة
+Full Body|الجسم كامل
+Cardio|كارديو
+Other|أخرى
+Barbell|بار
+Dumbbell|دمبل
+Dumbbells|دمبل
+Machine|جهاز
+Cable|كابل
+Smith Machine|جهاز سميث
+EZ Bar|بار متعرج
+Trap Bar|تراب بار
+Kettlebell|كيتلبل
+Bodyweight|وزن الجسم
+Band|حبل مقاومة
+Cardio Machine|جهاز كارديو
+Weight & reps|وزن وتكرارات
+Bodyweight reps|تكرارات بوزن الجسم
+Weighted bodyweight (+ added weight)|وزن الجسم + وزن إضافي
+Assisted bodyweight (− assistance)|وزن الجسم مع مساعدة (−)
+Duration only|مدة فقط
+Distance & time (cardio)|مسافة ووقت (كارديو)
+Weight & duration|وزن ومدة
+Weight & distance|وزن ومسافة
+kg|كجم
+lb|رطل
+km|كم
+mi|ميل
+miles|ميل
+cm|سم
+in|بوصة
+inches|بوصة
+m|م
+Reps|تكرارات
+reps|تكرارات
+Time|الوقت
+min or h:mm:ss|دقائق أو س:دد:ثث
+sec or m:ss|ثوانٍ أو د:ثث
+Normal|عادية
+Warm-up|إحماء
+Drop set|دروب سِت
+Failure|حتى الفشل
+Heaviest weight|أثقل وزن
+Best set volume|أفضل حجم لمجموعة
+Best session volume|أفضل حجم لحصة
+Most reps (one set)|أكثر تكرارات (مجموعة واحدة)
+Most reps (session)|أكثر تكرارات (حصة)
+Least assistance|أقل مساعدة
+Longest duration|أطول مدة
+Longest distance|أطول مسافة
+Best pace|أفضل سرعة
+Today|اليوم
+Yesterday|أمس
+Upcoming|قادم
+OK|حسنًا
+Cancel|إلغاء
+Save|حفظ
+Done|تم
+Done!|انتهى!
+Close|إغلاق
+Rest|راحة
+Skip|تخطي
+Remove 15 seconds|إنقاص 15 ثانية
+Add 15 seconds|زيادة 15 ثانية
+Stop timer|إيقاف المؤقت
+Resume|متابعة
+Temporary note|ملاحظة مؤقتة
+Permanent note (shows every time)|ملاحظة دائمة (تظهر كل مرة)
+Temporary note — tap to edit|ملاحظة مؤقتة، اضغط للتعديل
+Permanent note (shows every time) — tap to edit|ملاحظة دائمة (تظهر كل مرة)، اضغط للتعديل
+This routine|هذا الروتين
+Added|مضاف
+Or pick one|أو اختر واحدًا
+Make my own|أنشئ روتينك
+Full splits|أنظمة كاملة
+Everything can be edited after you add it.|يمكنك تعديل كل شيء بعد إضافته.
+New routine|روتين جديد
+New Routine|روتين جديد
+Next in your cycle|التالي في دورتك
+Rest day · next|يوم راحة · التالي
+Done for today · next|انتهيت اليوم · التالي
+Edit your cycle|تعديل دورتك
+Something else|شيء آخر
+Start|ابدأ
+End|النهاية
+List your training and rest days in order. The Workout tab then suggests what's next from your last workout. It's only a suggestion: do another day and it carries on from there.|رتّب أيام التدريب والراحة. بعدها تقترح شاشة التدريب التالي بناءً على آخر حصة لك. هذا مجرد اقتراح: إن تدربت يومًا آخر فستكمل الدورة من عنده.
+Next|التالي
+Remove this day|حذف هذا اليوم
+No days yet.|لا توجد أيام بعد.
+e.g. Upper, Lower, Rest, Arnold, Rest|مثال: علوي، سفلي، راحة، أرنولد، راحة
+Rest day|يوم راحة
+Training day|يوم تدريب
+Add a training day to get suggestions.|أضف يوم تدريب لتظهر الاقتراحات.
+Remove cycle|حذف الدورة
+Split cycle|دورة التقسيم
+Edit training day|تعديل يوم التدريب
+Name|الاسم
+e.g. Upper|مثال: علوي
+Routines (pick several to rotate through them in that order)|الروتينات (اختر أكثر من واحد للتناوب بينها بهذا الترتيب)
+You have no routines yet. You can still use a name, and add routines later.|لا توجد روتينات بعد. يمكنك كتابة اسم فقط وإضافة الروتينات لاحقًا.
+Enter a name or pick a routine|اكتب اسمًا أو اختر روتينًا
+Going up|في تحسن
+Not moving|ثابت
+Stalled|متوقف
+Dropping|في تراجع
+Too early|مبكر للحكم
+Needs two weeks of sessions|يحتاج إلى أسبوعين من الحصص
+Last 3 sessions all below your best|آخر 3 حصص كلها أقل من أفضل أداء لك
+Progress|التقدم
+Shows after 3 sessions of a lift|يظهر بعد 3 حصص للتمرين نفسه
+Low weekly sets:|مجموعات أسبوعية قليلة:
+Log some workouts to see how each lift is moving.|سجّل بعض الحصص لترى تطور كل تمرين.
+Sets per muscle, per week|المجموعات لكل عضلة أسبوعيًا
+Average of the last 4 weeks. Red is under 4 sets.|متوسط آخر 4 أسابيع. الأحمر أقل من 4 مجموعات.
+Shows after a week of workouts.|يظهر بعد أسبوع من التدريب.
+How this is worked out|كيف يُحسب هذا
+Lifts.|التمارين.
+Only what you really lifted is compared, no estimates. A new best is more weight than ever, or more reps than ever at a weight you have used before (if it is at least 70% of your heaviest). Without weight, it is more reps or time.|تُقارن الأرقام التي رفعتها فعلًا فقط، بلا تقديرات. الرقم الأفضل الجديد هو وزن أثقل من أي وقت، أو تكرارات أكثر من أي وقت بوزن استخدمته من قبل (إن كان 70% على الأقل من أثقل وزن لك). وبدون وزن يكون تكرارات أو وقتًا أكثر.
+▲ Going up: a new best in the last 2 weeks of training.|▲ في تحسن: رقم أفضل جديد خلال آخر أسبوعين من التدريب.
+● Not moving: none for 2 to 4 weeks.|● ثابت: لا رقم جديد منذ 2 إلى 4 أسابيع.
+■ Stalled: none for 4 weeks and at least 4 sessions.|■ متوقف: لا رقم جديد منذ 4 أسابيع و4 حصص على الأقل.
+▼ Dropping: in each of your last 3 sessions, every set was clearly below one you did before (5% less weight, or 2 fewer reps).|▼ في تراجع: في كل من آخر 3 حصص كانت كل مجموعة أقل بوضوح من مجموعة سابقة لك (وزن أقل بنسبة 5% أو تكراران أقل).
+Research has no agreed definition of a plateau, so these cut-offs are practical choices. They count from your best to your latest session. A break of 4 weeks or more starts fresh, and lifts not done for 6 weeks are hidden.|لا يوجد في الأبحاث تعريف متفق عليه لثبات المستوى، لذلك هذه الحدود اختيارات عملية. تُحسب من أفضل حصة لك إلى آخر حصة. والانقطاع 4 أسابيع أو أكثر يبدأ حسابًا جديدًا، والتمارين المتروكة منذ 6 أسابيع لا تظهر.
+Sets.|المجموعات.
+A set counts as 1 for the main muscle and ½ for helpers, e.g. bench is 1 chest, ½ triceps, ½ shoulders. Warm-ups don't count. A 2026 review of 67 studies (Pelland et al., Sports Medicine) found this half-set counting predicted results best. About 4 sets a week was enough for measurable growth, 5 to 10 gave the most growth per set, and more sets still helped but by less each time.|تُحسب المجموعة 1 للعضلة الأساسية و½ للعضلات المساعدة، فمثلًا البنش يُحسب 1 للصدر و½ للترايسبس و½ للأكتاف. ولا تُحسب مجموعات الإحماء. وجدت مراجعة علمية عام 2026 شملت 67 دراسة (بيلاند وآخرون، مجلة Sports Medicine) أن هذه الطريقة هي الأدق في توقع النتائج. كانت نحو 4 مجموعات أسبوعيًا كافية لنمو ملحوظ، ومن 5 إلى 10 أعطت أكبر نمو لكل مجموعة، والزيادة بعدها تفيد لكن بقدر أقل.
+Hold and drag to move|اضغط مطولًا واسحب للنقل
+Drag to move, let go to drop|اسحب للنقل ثم ارفع إصبعك
+Start empty workout|ابدأ حصة فارغة
+Last workout:|آخر حصة:
+Routines|الروتينات
+Cycle|الدورة
+Set up your split cycle to get a suggestion for the next workout|جهّز دورة التقسيم لتحصل على اقتراح للحصة التالية
+No routines yet.|لا توجد روتينات بعد.
+Tap New routine to pick a ready-made one or make your own.|اضغط روتين جديد لاختيار روتين جاهز أو إنشاء روتينك.
+Linked|مرتبط
+Routine options|خيارات الروتين
+No exercises|لا توجد تمارين
+Workout in progress|حصة جارية
+Resume current workout|متابعة الحصة الحالية
+Discard it and start new|تجاهلها وابدأ من جديد
+Night Workout|تدريب الليل
+Morning Workout|تدريب الصباح
+Afternoon Workout|تدريب الظهيرة
+Evening Workout|تدريب المساء
+Not found|غير موجود
+This item no longer exists.|هذا العنصر لم يعد موجودًا.
+Routine name|اسم الروتين
+Workout name|اسم الحصة
+Change start time|تغيير وقت البدء
+Edit time|تعديل الوقت
+Start a rest timer|تشغيل مؤقت الراحة
+Timer|المؤقت
+Add permanent note|إضافة ملاحظة دائمة
+Edit permanent note|تعديل الملاحظة الدائمة
+Add temporary note|إضافة ملاحظة مؤقتة
+Edit temporary note|تعديل الملاحظة المؤقتة
+Delete temporary note|حذف الملاحظة المؤقتة
+Add note for this routine|إضافة ملاحظة لهذا الروتين
+Delete note for this routine|حذف ملاحظة هذا الروتين
+Temporary note for this workout|ملاحظة مؤقتة لهذه الحصة
+Temporary note for this exercise|ملاحظة مؤقتة لهذا التمرين
+Note for this routine only|ملاحظة لهذا الروتين فقط
+No exercises yet.|لا توجد تمارين بعد.
+Add exercises|إضافة تمارين
+Discard|تجاهل
+Finish workout|إنهاء الحصة
+Finish|إنهاء
+Changes save automatically. Sets missing required values are removed when you leave.|تُحفظ التغييرات تلقائيًا. وتُحذف المجموعات الناقصة عند الخروج.
+Delete workout|حذف الحصة
+Values entered here become the starting targets when you start this routine. Changes save automatically.|القيم المدخلة هنا تصبح أهداف البداية عند بدء هذا الروتين. وتُحفظ التغييرات تلقائيًا.
+Delete routine|حذف الروتين
+Edit workout|تعديل الحصة
+Edit routine|تعديل الروتين
+Superset|سوبر سِت
+Tri-set|تراي سِت
+Giant set|جاينت سِت
+Unlink here|فك الربط هنا
+Done back to back, with rest after the last one. Pick one or more.|تُؤدى متتالية مع راحة بعد الأخير. اختر تمرينًا أو أكثر.
+Open exercise history|فتح سجل التمرين
+deleted|محذوف
+Rest timer for this exercise|مؤقت الراحة لهذا التمرين
+Link with other exercises (superset)|ربط بتمارين أخرى (سوبر سِت)
+Exercise options|خيارات التمرين
+Set|مجموعة
+Sets|المجموعات
+Previous|السابق
+Rate of perceived exertion (1-10)|درجة المجهود المبذول (1-10)
+Copy previous values|نسخ القيم السابقة
+No previous data|لا توجد بيانات سابقة
+Mark not done|إلغاء التنفيذ
+Mark set done|تم تنفيذ المجموعة
+Add set|إضافة مجموعة
+Custom|مخصص
+custom|مخصص
+All|الكل
+Add|إضافة
+Recent|الأخيرة
+All exercises|كل التمارين
+No match.|لا توجد نتائج.
+Select at least one exercise|اختر تمرينًا واحدًا على الأقل
+Edit exercise|تعديل التمرين
+New custom exercise|تمرين مخصص جديد
+e.g. Cable Y-Raise|مثال: سحب أمامي بالكابل
+Primary muscle|العضلة الأساسية
+Equipment|الأداة
+What you log|ما الذي تسجله
+Notes (optional)|ملاحظات (اختياري)
+Picture (optional)|صورة (اختياري)
+Create|إنشاء
+Enter a name|اكتب اسمًا
+Change logging type?|تغيير نوع التسجيل؟
+This exercise already has history. Old sets keep their stored numbers but will be shown using the new type.|لهذا التمرين سجل سابق. ستبقى أرقام المجموعات القديمة لكنها ستُعرض بالنوع الجديد.
+Change type|تغيير النوع
+Exercise saved|تم حفظ التمرين
+Exercise created|تم إنشاء التمرين
+Unfinished sets|مجموعات غير مكتملة
+Mark them done|اعتبارها منفذة
+Discard unchecked sets|تجاهل غير المعلّمة
+Keep working|متابعة التدريب
+No completed sets|لا توجد مجموعات منفذة
+Nothing has been checked off yet.|لم تعلّم أي مجموعة بعد.
+Discard workout|تجاهل الحصة
+Finish workout?|إنهاء الحصة؟
+No complete sets — workout discarded|لا توجد مجموعات مكتملة، تم تجاهل الحصة
+Workout complete!|اكتملت الحصة!
+Duration|المدة
+Save as routine|حفظ كروتين
+Discard workout?|تجاهل الحصة؟
+All sets logged in this workout will be lost.|ستفقد كل المجموعات المسجلة في هذه الحصة.
+Rest is over — next set!|انتهت الراحة، ابدأ المجموعة التالية!
+List|قائمة
+Calendar|التقويم
+Search workouts or exercises…|ابحث في الحصص أو التمارين…
+Log a past workout|تسجيل حصة سابقة
+Log|تسجيل
+No workouts yet.|لا توجد حصص بعد.
+Finished workouts show up here.|تظهر الحصص المنتهية هنا.
+No workouts match.|لا توجد حصص مطابقة.
+Previous month|الشهر السابق
+Next month|الشهر التالي
+Rest day.|يوم راحة.
+Log a workout|تسجيل حصة
+Workout not found.|الحصة غير موجودة.
+Add or edit workout notes|إضافة أو تعديل ملاحظات الحصة
+Note|ملاحظة
+PRs|أرقام قياسية
+Working sets|مجموعات أساسية
+Repeat|تكرار
+Copy as text|نسخ كنص
+Delete|حذف
+Edit|تعديل
+Copied|تم النسخ
+Copy failed|فشل النسخ
+Search exercises…|ابحث عن تمرين…
+All muscles|كل العضلات
+All equipment|كل الأدوات
+A–Z|أبجديًا
+Most done|الأكثر أداءً
+Create a custom exercise|إنشاء تمرين مخصص
+No exercises match.|لا توجد تمارين مطابقة.
+Create custom|إنشاء تمرين مخصص
+Session volume|حجم الحصة
+Most reps|أكثر تكرارات
+Total reps|مجموع التكرارات
+Heaviest added|أثقل وزن مضاف
+Volume|الحجم
+Longest|الأطول
+Distance|المسافة
+Pace|السرعة
+Unknown exercise|تمرين غير معروف
+Unknown|غير معروف
+Summary|الملخص
+Chart|الرسم البياني
+Sessions|الحصص
+Last done|آخر مرة
+Personal records|الأرقام القياسية
+Rep maxes|أقصى وزن لكل تكرار
+Best weight|أفضل وزن
+Date|التاريخ
+Best weight lifted for at least that many reps.|أفضل وزن رُفع لهذا العدد من التكرارات على الأقل.
+Permanent note|ملاحظة دائمة
+Permanent note & rest|الملاحظة الدائمة والراحة
+Permanent note (shown every time — seat height, grip…)|ملاحظة دائمة (تظهر كل مرة: ارتفاع المقعد، القبضة…)
+e.g. 3:00|مثال: 3:00
+Not done yet.|لم تؤدَّ بعد.
+3M|3 أشهر
+6M|6 أشهر
+1Y|سنة
+Change over period:|التغير خلال الفترة:
+Exercise|التمرين
+No data in this range.|لا توجد بيانات في هذه الفترة.
+Year|سنة
+All time|كل الوقت
+Workouts|الحصص
+Time trained|وقت التدريب
+Avg. duration|متوسط المدة
+This week|هذا الأسبوع
+Streak|أسابيع متتالية
+Best streak|أفضل تتابع
+Log some workouts to see stats.|سجّل بعض الحصص لترى الإحصائيات.
+Workouts per week|الحصص أسبوعيًا
+Sets per muscle (period)|المجموعات لكل عضلة (خلال الفترة)
+No sets in this period.|لا توجد مجموعات في هذه الفترة.
+Top exercises (sets)|أكثر التمارين (مجموعات)
+PRs in the last 30 days|الأرقام القياسية في آخر 30 يومًا
+No PRs yet in the last 30 days. Go get one.|لا أرقام قياسية في آخر 30 يومًا. اذهب وحقق واحدًا.
+Tracking|المتابعة
+Which lifts are moving, sets per muscle|أي التمارين تتحسن، والمجموعات لكل عضلة
+Suggests your next workout|يقترح حصتك التالية
+Body measurements|قياسات الجسم
+Body weight, body fat, tape measurements|وزن الجسم ونسبة الدهون والمقاسات
+Tools|الأدوات
+1RM calculator|حاسبة أقصى وزن (1RM)
+Estimate max & training percentages|تقدير أقصى وزن ونسب التدريب
+Plate calculator|حاسبة الطارات
+What to load on each side|ما تضعه على كل جانب
+Warm-up calculator|حاسبة الإحماء
+Ramp-up sets to a working weight|مجموعات تدريجية حتى وزن التمرين
+Rest timer|مؤقت الراحة
+Standalone countdown|عد تنازلي مستقل
+App|التطبيق
+Install app|تثبيت التطبيق
+Add IronLog to your home screen|أضف IronLog إلى الشاشة الرئيسية
+Settings|الإعدادات
+Language, units, timer, plates, theme|اللغة والوحدات والمؤقت والطارات والمظهر
+Backup & data|النسخ الاحتياطي والبيانات
+Export, import, CSV, reset|تصدير واستيراد وCSV وحذف
+About|عن التطبيق
+Body weight|وزن الجسم
+Body fat|نسبة الدهون
+Waist|الخصر
+Arms|الذراعان
+Hips|الأرداف
+Thighs|الفخذان
+Add entry|إضافة قياس
+Delete entry|حذف القياس
+No entries yet.|لا توجد قياسات بعد.
+Body|الجسم
+Target is lighter than the bar.|الوزن المطلوب أخف من البار.
+Starts the rest timer bar at the bottom. It keeps running across screens.|يشغّل شريط مؤقت الراحة في الأسفل، ويستمر مع التنقل بين الشاشات.
+Custom (m:ss)|مخصص (د:ثث)
+Estimates are unreliable above 30 reps.|التقديرات غير دقيقة فوق 30 تكرارًا.
+Estimated 1RM|أقصى وزن مقدّر (1RM)
+% 1RM|% من الأقصى
+Weight|الوزن
+≈ Reps|≈ تكرارات
+Each side|كل جانب
+Empty bar|بار فارغ
+Per side|لكل جانب
+Work|الأساسية
+Language|اللغة
+Units|الوحدات
+All data converts automatically|تتحول كل البيانات تلقائيًا
+Week starts on|بداية الأسبوع
+Used for streaks & weekly stats|للتتابع والإحصائيات الأسبوعية
+Saturday|السبت
+Sunday|الأحد
+Monday|الاثنين
+Off: no timer starts during workouts|مغلق: لا يعمل أي مؤقت أثناء التدريب
+Start after each set|يبدأ بعد كل مجموعة
+When you check off a set|عند تعليم المجموعة كمنفذة
+Sound|الصوت
+Vibration|الاهتزاز
+Default rest|الراحة الافتراضية
+Per-exercise rest overrides this|راحة التمرين المحددة لها الأولوية
+RPE column|عمود RPE
+Rate of perceived exertion per set|درجة المجهود المبذول لكل مجموعة
+Keep screen on|إبقاء الشاشة مضاءة
+During a workout (if the browser allows)|أثناء الحصة (إن سمح المتصفح)
+Bar weight|وزن البار
+Weight increment|مقدار زيادة الوزن
+For warm-up rounding|لتقريب أوزان الإحماء
+Available plates|الطارات المتاحة
+Comma separated, per side|مفصولة بفواصل، لكل جانب
+Appearance|المظهر
+Theme|السمة
+Dark|داكن
+Light|فاتح
+System|حسب الجهاز
+Custom exercises|تمارين مخصصة
+Body entries|قياسات الجسم
+Own pictures|صورك الخاصة
+Storage used|المساحة المستخدمة
+Your data lives only on this device, inside this browser. Clearing the browser's site data deletes it.|بياناتك محفوظة على هذا الجهاز فقط داخل هذا المتصفح. مسح بيانات الموقع من المتصفح يحذفها.
+Export a backup regularly|صدّر نسخة احتياطية بانتظام
+and keep it somewhere safe.|واحفظها في مكان آمن.
+Backup|النسخ الاحتياطي
+Export backup file (.json)|تصدير ملف نسخة احتياطية (.json)
+Everything — re-importable|كل شيء، ويمكن استيراده لاحقًا
+Share backup|مشاركة النسخة الاحتياطية
+Send to Drive, WhatsApp, email (if supported)|إرسال إلى Drive أو واتساب أو البريد (إن كان مدعومًا)
+Copy backup to clipboard|نسخ النسخة الاحتياطية إلى الحافظة
+Export all sets as CSV|تصدير كل المجموعات كملف CSV
+For Excel / Google Sheets|لبرنامج Excel أو Google Sheets
+Restore|استعادة
+Import backup file|استيراد ملف نسخة احتياطية
+Merge or replace|دمج أو استبدال
+Import from pasted text|استيراد من نص ملصوق
+Restore automatic backup|استعادة النسخة التلقائية
+Snapshot taken each time the app opens|نسخة تُحفظ عند كل فتح للتطبيق
+Danger zone|منطقة الخطر
+Delete all data|حذف كل البيانات
+Exercises in library|التمارين في المكتبة
+Workouts logged|الحصص المسجلة
+Lifetime volume|الحجم الكلي
+Using since|تستخدمه منذ
+Works fully offline. No accounts, no tracking, no network requests. YouTube links you add open outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.|يعمل بالكامل بدون إنترنت. لا حسابات ولا تتبع ولا اتصال بالشبكة. روابط YouTube التي تضيفها تُفتح خارج التطبيق. أقصى وزن مقدّر (1RM) يظهر فقط في الحاسبة، وهو متوسط معادلات Epley وBrzycki وLombardi. لا تدخل مجموعات الإحماء في الأرقام القياسية أو الحجم.
+That is not valid JSON|هذا ليس ملف JSON صالحًا
+No workouts list found — is this an IronLog backup?|لم يتم العثور على حصص. هل هذه نسخة احتياطية من IronLog؟
+Not a valid IronLog data object|هذه ليست بيانات IronLog صالحة
+Import backup|استيراد نسخة احتياطية
+Merge with current data|دمج مع البيانات الحالية
+Replace everything|استبدال كل شيء
+Replace all data?|استبدال كل البيانات؟
+Current data will be overwritten (a copy is kept as the automatic backup).|ستُستبدل البيانات الحالية (مع الاحتفاظ بنسخة منها كنسخة تلقائية).
+Replace|استبدال
+Data replaced|تم استبدال البيانات
+Installing IronLog|جارٍ تثبيت IronLog
+Installing only works when IronLog is opened from its web link, not from a file. Open the link once while online, then tap Install app again.|يعمل التثبيت فقط عند فتح IronLog من رابطه على الويب وليس من ملف. افتح الرابط مرة وأنت متصل بالإنترنت ثم اضغط تثبيت التطبيق مرة أخرى.
+In Safari: tap Share, then "Add to Home Screen".|في Safari: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».
+Your browser has not offered an install yet. Reload the page, wait a few seconds and tap Install app again.~~~~Or open the browser menu (⋮), scroll down and tap "Add to Home screen" or "Install app".|لم يعرض المتصفح التثبيت بعد. أعد تحميل الصفحة وانتظر بضع ثوانٍ ثم اضغط تثبيت التطبيق مرة أخرى.~~~~أو افتح قائمة المتصفح (⋮) وانزل ثم اضغط «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».
+Add routine|إضافة الروتين
+Added to your routines|أضيف إلى روتيناتك
+Add routines and replace my cycle|إضافة الروتينات واستبدال دورتي
+Add routines and set my cycle|إضافة الروتينات وضبط دورتي
+Add routines only|إضافة الروتينات فقط
+Routines and cycle added|أضيفت الروتينات والدورة
+Start instead|ابدأ بدلًا منه
+Remove cycle?|حذف الدورة؟
+Your routines and workouts stay.|ستبقى روتيناتك وحصصك.
+Remove|حذف
+Duplicate|تكرار نسخة
+Delete routine?|حذف الروتين؟
+Routine saved|تم حفظ الروتين
+Remove from superset|إزالة من المجموعة المرتبطة
+Move earlier in superset|تقديم داخل المجموعة المرتبطة
+Replace exercise|استبدال التمرين
+Exercise history & records|سجل التمرين وأرقامه
+Remove exercise|حذف التمرين
+Seconds or m:ss — blank for default. Saved for this exercise.|ثوانٍ أو د:ثث، واتركه فارغًا للافتراضي. يُحفظ لهذا التمرين.
+Invalid time|وقت غير صالح
+Remove exercise?|حذف التمرين؟
+A permanent workout note belongs to a routine, and this workout is not from one. Save it as a routine when you finish, then add the note there.~~~~Permanent notes on exercises work in any workout.|الملاحظة الدائمة للحصة تتبع روتينًا، وهذه الحصة ليست من روتين. احفظها كروتين بعد الانتهاء ثم أضف الملاحظة هناك.~~~~الملاحظات الدائمة على التمارين تعمل في أي حصة.
+Kept with this workout, and shown once more next time|تُحفظ مع هذه الحصة وتظهر مرة أخرى في المرة القادمة
+e.g. Shoulder felt tight, go lighter|مثال: الكتف مشدود، خفف الوزن
+e.g. Seat 4, pin 12|مثال: المقعد 4، الدبوس 12
+Normal set|مجموعة عادية
+To failure|حتى الفشل
+Duplicate set|تكرار المجموعة
+Delete set|حذف المجموعة
+Fix the highlighted value first|صحّح القيمة المميزة أولًا
+Workout start time|وقت بدء الحصة
+Invalid start time|وقت البدء غير صالح
+Timer started|بدأ المؤقت
+Enter a time like 2:30|اكتب وقتًا مثل 2:30
+Delete workout?|حذف الحصة؟
+Workout deleted|تم حذف الحصة
+When did it start?|متى بدأت؟
+Invalid date|تاريخ غير صالح
+Delete exercise?|حذف التمرين؟
+Enter a valid value|أدخل قيمة صحيحة
+Pick a date|اختر تاريخًا
+Saved|تم الحفظ
+Delete entry?|حذف القياس؟
+Backup downloaded|تم تنزيل النسخة الاحتياطية
+Sharing not supported here — use Export instead|المشاركة غير مدعومة هنا، استخدم التصدير
+CSV downloaded|تم تنزيل ملف CSV
+Paste backup|لصق النسخة الاحتياطية
+Paste the backup JSON here|الصق نص النسخة الاحتياطية هنا
+Import|استيراد
+No automatic backup yet|لا توجد نسخة تلقائية بعد
+Automatic backup is unreadable|تعذرت قراءة النسخة التلقائية
+Restore automatic backup?|استعادة النسخة التلقائية؟
+Restored|تمت الاستعادة
+Saved the raw data as a file for manual recovery|تم حفظ البيانات الخام في ملف لاستعادتها يدويًا
+Delete ALL data?|حذف كل البيانات؟
+This cannot be undone. Type DELETE to confirm.|لا يمكن التراجع عن هذا. اكتب DELETE للتأكيد.
+DELETE|DELETE
+Not deleted|لم يتم الحذف
+All data deleted|تم حذف كل البيانات
+End must be after start|يجب أن تكون النهاية بعد البداية
+Invalid time (use m:ss)|وقت غير صالح (استخدم د:ثث)
+Invalid weight|وزن غير صالح
+Invalid increment|مقدار غير صالح
+Enter at least one plate|أدخل طارة واحدة على الأقل
+Could not read the file|تعذرت قراءة الملف
+IronLog installed|تم تثبيت IronLog
+The picture could not be saved on this device|تعذر حفظ الصورة على هذا الجهاز
+That picture could not be opened. Try another one, or a screenshot of it.|تعذر فتح هذه الصورة. جرّب صورة أخرى أو لقطة شاشة لها.
+Change picture|تغيير الصورة
+Use my own picture|استخدام صورتي
+Add picture|إضافة صورة
+Remove picture|حذف الصورة
+Use the drawing|استخدام الرسم
+Picture|صورة
+Video|فيديو
+Watch on YouTube|شاهد على YouTube
+Opens YouTube, so it needs internet.|يفتح YouTube، لذلك يحتاج إلى إنترنت.
+Working muscle in orange|العضلة العاملة باللون البرتقالي
+No picture yet.|لا توجد صورة بعد.
+Change or remove link|تغيير الرابط أو حذفه
+Add YouTube link|إضافة رابط YouTube
+YouTube link|رابط YouTube
+Paste a YouTube link. Leave it empty to remove it.|الصق رابط YouTube. اتركه فارغًا لحذفه.
+That is not a YouTube video link|هذا ليس رابط فيديو على YouTube
+Picture saved|تم حفظ الصورة
+Picture removed|تم حذف الصورة
+Link saved|تم حفظ الرابط
+Link removed|تم حذف الرابط
+Working…|جارٍ التجهيز…
+IronLog|IronLog
+RPE|RPE
+W|إ
+D|د
+F|ف
+Max|الأقصى
+max|الأقصى
+to failure|حتى الفشل
+Muscle|العضلة
+Set type|نوع المجموعة
+Duration (s)|المدة (ث)
+Exercise notes|ملاحظات التمرين
+Workout notes|ملاحظات الحصة
+Push|دفع
+Pull|سحب
+Legs|أرجل
+Upper|علوي
+Lower|سفلي
+Anterior|أمامي
+Posterior|خلفي
+Anterior / Posterior|أمامي / خلفي
+Torso|جذع
+Limbs|أطراف
+Torso / Limbs|جذع / أطراف
+Arnold|أرنولد
+Arnold classic|أرنولد الكلاسيكي
+Full body|الجسم كامل
+Body part|جزء من الجسم
+Push 2|دفع 2
+Push Pull Legs|دفع سحب أرجل
+PPL|دفع سحب أرجل
+Upper Lower|علوي سفلي
+Bro split|تقسيم عضلة كل يوم
+Anterior Posterior|أمامي خلفي
+Torso Limbs|جذع أطراف
+Glutes, home and travel|المؤخرة والمنزل والسفر
+Glute focused|تركيز على المؤخرة
+Dumbbells only|دمبل فقط
+Bodyweight only|وزن الجسم فقط
+Upper Lower Push Pull Legs|علوي سفلي دفع سحب أرجل
+Upper Lower Arnold|علوي سفلي أرنولد
+Arnold split|تقسيم أرنولد
+Push Pull Legs ×2|دفع سحب أرجل ×2
+5x5 strength|5x5 للقوة
+chest focused|تركيز على الصدر
+shoulder focused|تركيز على الأكتاف
+triceps focused|تركيز على الترايسبس
+biceps focused|تركيز على البايسبس
+arms focused|تركيز على الذراعين
+heavy|أوزان ثقيلة
+Jeff Nippard|جيف نيبارد
+back width|عرض الظهر
+back thickness|سُمك الظهر
+rear delts and traps|الكتف الخلفي والترابيس
+glute focused|تركيز على المؤخرة
+quad focused|تركيز على الفخذ الأمامي
+hamstring focused|تركيز على الفخذ الخلفي
+glutes and hamstrings|المؤخرة والفخذ الخلفي
+push focused|تركيز على الدفع
+pull focused|تركيز على السحب
+leg focused|تركيز على الأرجل
+machines and cables|أجهزة وكابلات
+machines|أجهزة
+chest and shoulders|الصدر والأكتاف
+back focused|تركيز على الظهر
+dumbbells only|دمبل فقط
+30 minutes|30 دقيقة
+classic|كلاسيكي
+quads, then hamstrings|الفخذ الأمامي ثم الخلفي
+new focus each time|تركيز جديد كل مرة
+new focus each day|تركيز جديد كل يوم
+rotating focus|تركيز متناوب
+heavy, then higher reps|أوزان ثقيلة ثم تكرارات أعلى
+every other day|يوم بعد يوم
+Every other day|يوم بعد يوم
+legs in the middle|الأرجل في المنتصف
+quads and hamstrings apart|فصل الفخذ الأمامي عن الخلفي
+4 days|4 أيام
+3 days|3 أيام
+2 days|يومان
+opposite arms|ذراعان متعاكستان
+2 on, 1 off|يومان تدريب ويوم راحة
+legs, then upper body|الأرجل ثم الجزء العلوي
+arm day|يوم الذراعين
+Chest & Back|الصدر والظهر
+Arms & Shoulders|الذراعان والأكتاف
+Shoulders & Arms|الأكتاف والذراعان
+Dumbbell Push|دفع بالدمبل
+Dumbbell Pull|سحب بالدمبل
+Dumbbell Legs|أرجل بالدمبل
+Bodyweight Push|دفع بوزن الجسم
+Bodyweight Pull|سحب بوزن الجسم
+Bodyweight Legs|أرجل بوزن الجسم
+Chest Day|يوم الصدر
+Back Day|يوم الظهر
+Shoulder Day|يوم الأكتاف
+Arm Day|يوم الذراعين
+Leg Day|يوم الأرجل
+Quad Day|يوم الفخذ الأمامي
+Hamstring & Glute Day|يوم الفخذ الخلفي والمؤخرة
+Chest & Triceps|الصدر والترايسبس
+Back & Biceps|الظهر والبايسبس
+Chest & Biceps|الصدر والبايسبس
+Back & Triceps|الظهر والترايسبس
+Legs & Shoulders|الأرجل والأكتاف
+Abs & Calves|البطن والسمانة
+Bench focus|تركيز على البنش
+Shoulder focus|تركيز على الأكتاف
+Machines and cables|أجهزة وكابلات
+Extra chest work|عمل إضافي للصدر
+Extra side and front delt work|عمل إضافي للكتف الجانبي والأمامي
+Extra triceps work|عمل إضافي للترايسبس
+Low reps on the big lifts|تكرارات قليلة في الرفعات الكبيرة
+From his June 2023 push day, as published by BarBend|من يوم الدفع الخاص به في يونيو 2023 كما نشره موقع BarBend
+From his push pull legs series, as published by Fitness Volt|من سلسلة دفع سحب أرجل الخاصة به كما نشرها موقع Fitness Volt
+Vertical pull focus|تركيز على السحب العمودي
+Row focus|تركيز على التجديف
+Extra lat work|عمل إضافي لعضلات الظهر الجانبية
+Extra rowing|تجديف إضافي
+Extra biceps work|عمل إضافي للبايسبس
+Extra upper back work|عمل إضافي لأعلى الظهر
+From his back and biceps day, as published by BarBend|من يوم الظهر والبايسبس الخاص به كما نشره موقع BarBend
+Squat focus|تركيز على السكوات
+Hinge focus|تركيز على ثني الورك
+Machines only|أجهزة فقط
+Extra glute work|عمل إضافي للمؤخرة
+Extra quad work, some hamstrings|عمل إضافي للفخذ الأمامي مع بعض الخلفي
+Extra hamstring work, some quads|عمل إضافي للفخذ الخلفي مع بعض الأمامي
+Second lower day for glutes|يوم سفلي ثانٍ للمؤخرة
+From his leg day, as published by Fitness Volt|من يوم الأرجل الخاص به كما نشره موقع Fitness Volt
+Strength focus|تركيز على القوة
+Higher reps|تكرارات أعلى
+Extra chest, shoulders and triceps|عمل إضافي للصدر والأكتاف والترايسبس
+Extra back, rear delts and biceps|عمل إضافي للظهر والكتف الخلفي والبايسبس
+Easy to set up|سهل التجهيز
+Extra quad work|عمل إضافي للفخذ الأمامي
+Extra hamstring work|عمل إضافي للفخذ الخلفي
+Front of the body: quads, chest, shoulders, triceps|مقدمة الجسم: الفخذ الأمامي والصدر والأكتاف والترايسبس
+Back of the body: hamstrings, back, rear delts, biceps|خلفية الجسم: الفخذ الخلفي والظهر والكتف الخلفي والبايسبس
+Second front day|يوم أمامي ثانٍ
+Second back day|يوم خلفي ثانٍ
+Quads first, then chest and shoulders|الفخذ الأمامي أولًا ثم الصدر والأكتاف
+Hamstrings first, then back|الفخذ الخلفي أولًا ثم الظهر
+Upper body first, then quads|الجزء العلوي أولًا ثم الفخذ الأمامي
+Back first, then hamstrings|الظهر أولًا ثم الفخذ الخلفي
+Chest, back and shoulders|الصدر والظهر والأكتاف
+Legs and arms, squat focus|الأرجل والذراعان مع تركيز على السكوات
+Legs and arms, hinge focus|الأرجل والذراعان مع تركيز على ثني الورك
+Shorter version|نسخة أقصر
+High volume, as published by StrengthLog|حجم تدريب عالٍ كما نشره موقع StrengthLog
+Squat and bench|سكوات وبنش
+Hinge and press|ثني الورك وضغط
+Machines and dumbbells|أجهزة ودمبل
+Home or hotel gym|للمنزل أو صالة الفندق
+Few exercises, done quickly|تمارين قليلة تنتهي بسرعة
+Extra back and biceps|عمل إضافي للظهر والبايسبس
+Extra quads and hamstrings|عمل إضافي للفخذ الأمامي والخلفي
+Squat, bench, row|سكوات وبنش وتجديف
+Squat, press, deadlift|سكوات وضغط كتف ورفعة ميتة
+Dumbbells and a bench|دمبل وبنش
+No weights|بدون أوزان
+Needs a pull-up bar|يحتاج إلى بار عقلة
+3 days, then rest|3 أيام ثم راحة
+6 days, then rest|6 أيام ثم راحة
+6 days: chest, width, quads, then shoulders, thickness, hamstrings|6 أيام: صدر وعرض الظهر وفخذ أمامي، ثم أكتاف وسُمك الظهر وفخذ خلفي
+3 days, then rest. Each day changes focus every round|3 أيام ثم راحة. يتغير تركيز كل يوم في كل دورة
+4 days a week, upper days switch from push to pull focus|4 أيام أسبوعيًا، والأيام العلوية تتناوب بين الدفع والسحب
+3 or 4 days a week|3 أو 4 أيام أسبوعيًا
+Arnold day changes each round|يتغير يوم أرنولد في كل دورة
+5 days: one body part a day|5 أيام: جزء واحد من الجسم كل يوم
+5 days with a rest after legs|5 أيام مع راحة بعد الأرجل
+Two body parts on upper days|جزءان من الجسم في الأيام العلوية
+Everything once in 3 days|كل شيء مرة واحدة في 3 أيام
+Fresh arms: chest with biceps, back with triceps|ذراعان غير مرهقتين: الصدر مع البايسبس والظهر مع الترايسبس
+4 days a week: front of the body, then back|4 أيام أسبوعيًا: مقدمة الجسم ثم خلفيته
+More often: 4 or 5 days a week|بتكرار أعلى: 4 أو 5 أيام أسبوعيًا
+4 days: quads and hamstrings first, then chest and back|4 أيام: الفخذ الأمامي والخلفي أولًا ثم الصدر والظهر
+4 days a week: trunk, then arms and legs|4 أيام أسبوعيًا: الجذع ثم الذراعان والأرجل
+3 long days, then rest|3 أيام طويلة ثم راحة
+3 days a week: push, legs, pull|3 أيام أسبوعيًا: دفع وأرجل وسحب
+For busy weeks|للأسابيع المزدحمة
+3 days a week, two workouts taking turns|3 أيام أسبوعيًا بحصتين متناوبتين
+3 days, then rest. Needs a pull-up bar|3 أيام ثم راحة. يحتاج إلى بار عقلة`.split('\n').forEach(l => { const [k, v] = l.replace(/~~/g, '\n').split('|'); AR[k] = v; });
+const AREX = {};
+`Bench Press|ضغط بنش بالبار
+Incline Bench Press|ضغط بنش مائل بالبار
+Decline Bench Press|ضغط بنش مائل لأسفل بالبار
+Paused Bench Press|ضغط بنش بالبار مع توقف
+Floor Press|ضغط صدر على الأرض بالبار
+Dumbbell Bench Press|ضغط بنش بالدمبل
+Incline Dumbbell Press|ضغط مائل بالدمبل
+Decline Dumbbell Press|ضغط مائل لأسفل بالدمبل
+Dumbbell Fly|تفتيح بالدمبل
+Incline Dumbbell Fly|تفتيح مائل بالدمبل
+Dumbbell Pullover|بول أوفر بالدمبل
+Squeeze Press|ضغط صدر بضم الدمبل
+Smith Machine Bench Press|ضغط بنش على جهاز سميث
+Smith Machine Incline Press|ضغط مائل على جهاز سميث
+Chest Press Machine|ضغط صدر على الجهاز
+Incline Chest Press Machine|ضغط صدر مائل على الجهاز
+Decline Chest Press Machine|ضغط صدر مائل لأسفل على الجهاز
+Pec Deck|تفتيح على جهاز الفراشة
+Cable Crossover|تفتيح كروس أوفر بالكابل
+Low-to-High Cable Fly|تفتيح بالكابل من أسفل لأعلى
+High-to-Low Cable Fly|تفتيح بالكابل من أعلى لأسفل
+Cable Chest Press|ضغط صدر بالكابل
+Cable Press-Around|ضغط ملتف بالكابل
+Larsen Press|ضغط لارسن بالبار
+Close-Grip Incline Bench Press|ضغط بنش مائل بقبضة ضيقة
+Landmine Press|ضغط لاندماين
+Svend Press|ضغط سفند بالطارة
+Push-Up|ضغط أرضي
+Weighted Push-Up|ضغط أرضي بوزن
+Incline Push-Up|ضغط أرضي واليدان على مرتفع
+Decline Push-Up|ضغط أرضي والقدمان على مرتفع
+Chest Dip|متوازي للصدر
+Weighted Chest Dip|متوازي للصدر بوزن
+Assisted Dip|متوازي بمساعدة الجهاز
+Deadlift|رفعة ميتة
+Sumo Deadlift|رفعة ميتة سومو
+Deficit Deadlift|رفعة ميتة من فوق مرتفع
+Paused Deadlift|رفعة ميتة مع توقف
+Rack Pull|سحب من الراك
+Trap Bar Deadlift|رفعة ميتة بالتراب بار
+Barbell Row|تجديف بالبار
+Pendlay Row|تجديف بندلاي
+Yates Row|تجديف ييتس
+T-Bar Row|تجديف تي بار
+Seal Row|تجديف منبطح على البنش
+Meadows Row|تجديف ميدوز
+Dumbbell Row|تجديف بالدمبل
+Chest-Supported Dumbbell Row|تجديف بالدمبل مع سند الصدر
+Kroc Row|تجديف كروك بالدمبل
+Seated Cable Row|تجديف جالس بالكابل
+Wide-Grip Seated Cable Row|تجديف جالس بالكابل بقبضة واسعة
+Single-Arm Cable Row|تجديف بالكابل بذراع واحدة
+Lat Pulldown|سحب أمامي بالكابل
+Close-Grip Lat Pulldown|سحب أمامي بقبضة ضيقة
+Wide-Grip Lat Pulldown|سحب أمامي بقبضة واسعة
+Reverse-Grip Lat Pulldown|سحب أمامي بقبضة معكوسة
+Single-Arm Lat Pulldown|سحب أمامي بذراع واحدة
+Straight-Arm Pulldown|سحب بذراعين مفرودتين
+Machine Row|تجديف على الجهاز
+Chest-Supported T-Bar Row Machine|تجديف تي بار على الجهاز مع سند الصدر
+Machine Lat Pulldown|سحب أمامي على الجهاز
+Machine Pullover|بول أوفر على الجهاز
+Smith Machine Row|تجديف على جهاز سميث
+Pull-Up|عقلة
+Weighted Pull-Up|عقلة بوزن
+Assisted Pull-Up|عقلة بمساعدة الجهاز
+Chin-Up|عقلة بقبضة معكوسة
+Weighted Chin-Up|عقلة بقبضة معكوسة بوزن
+Assisted Chin-Up|عقلة بقبضة معكوسة بمساعدة الجهاز
+Neutral-Grip Pull-Up|عقلة بقبضة متوازية
+Muscle-Up|ماسل أب
+Inverted Row|عقلة أفقية
+Back Extension|تمديد الظهر
+Weighted Back Extension|تمديد الظهر بوزن
+Reverse Hyperextension|تمديد عكسي للظهر
+Superman|سوبرمان
+Jefferson Curl|جيفرسون كيرل
+Overhead Press|ضغط كتف بالبار واقفًا
+Push Press|ضغط كتف بدفع الساقين
+Seated Barbell Press|ضغط كتف بالبار جالسًا
+Behind-the-Neck Press|ضغط كتف خلف الرقبة
+Z Press|ضغط زد جالسًا على الأرض
+Dumbbell Shoulder Press|ضغط كتف بالدمبل واقفًا
+Seated Dumbbell Press|ضغط كتف بالدمبل جالسًا
+Arnold Press|ضغط أرنولد
+Smith Machine Shoulder Press|ضغط كتف على جهاز سميث
+Machine Shoulder Press|ضغط كتف على الجهاز
+Landmine Shoulder Press|ضغط كتف لاندماين
+Kettlebell Press|ضغط كتف بالكيتلبل
+Lateral Raise|رفرفة جانبية بالدمبل
+Seated Lateral Raise|رفرفة جانبية جالسًا
+Lean-Away Lateral Raise|رفرفة جانبية مع ميل الجسم
+Cable Lateral Raise|رفرفة جانبية بالكابل
+Machine Lateral Raise|رفرفة جانبية على الجهاز
+Front Raise|رفع أمامي بالدمبل
+Cable Front Raise|رفع أمامي بالكابل
+Plate Front Raise|رفع أمامي بالطارة
+Rear Delt Fly|رفرفة خلفية بالدمبل
+Reverse Pec Deck|رفرفة خلفية على جهاز الفراشة
+Cable Rear Delt Fly|رفرفة خلفية بالكابل
+Cable Y-Raise|رفع حرف واي بالكابل
+Face Pull|سحب للوجه بالكابل
+Upright Row|سحب عمودي بالبار
+Cable Upright Row|سحب عمودي بالكابل
+Pike Push-Up|ضغط بايك
+Handstand Push-Up|ضغط الوقوف على اليدين
+Handstand Hold|ثبات الوقوف على اليدين
+Band Pull-Apart|فتح حبل المقاومة
+External Rotation|دوران خارجي للكتف
+Barbell Shrug|هز أكتاف بالبار
+Dumbbell Shrug|هز أكتاف بالدمبل
+Trap Bar Shrug|هز أكتاف بالتراب بار
+Smith Machine Shrug|هز أكتاف على جهاز سميث
+Cable Shrug|هز أكتاف بالكابل
+Machine Shrug|هز أكتاف على الجهاز
+Barbell Curl|كيرل بايسبس بالبار
+EZ Bar Curl|كيرل بايسبس بالبار المتعرج
+Dumbbell Curl|كيرل بايسبس بالدمبل
+Alternating Dumbbell Curl|كيرل بالدمبل بالتبادل
+Hammer Curl|هامر كيرل بالدمبل
+Cross-Body Hammer Curl|هامر كيرل عبر الجسم
+Incline Dumbbell Curl|كيرل مائل بالدمبل
+Concentration Curl|كيرل تركيز
+Preacher Curl|كيرل على اللاري
+Dumbbell Preacher Curl|كيرل بالدمبل على اللاري
+Machine Preacher Curl|كيرل لاري على الجهاز
+Machine Bicep Curl|كيرل بايسبس على الجهاز
+Spider Curl|سبايدر كيرل
+Drag Curl|دراج كيرل بالبار
+Zottman Curl|زوتمان كيرل
+Cable Curl|كيرل بالكابل
+Rope Hammer Curl|هامر كيرل بالحبل
+Bayesian Cable Curl|كيرل بايزيان بالكابل
+Overhead Cable Curl|كيرل بالكابل فوق الرأس
+Band Curl|كيرل بحبل المقاومة
+Triceps Pushdown|دفع ترايسبس لأسفل بالكابل
+Rope Pushdown|دفع ترايسبس لأسفل بالحبل
+Reverse-Grip Pushdown|دفع ترايسبس بقبضة معكوسة
+Single-Arm Cable Pushdown|دفع ترايسبس بذراع واحدة
+Overhead Cable Triceps Extension|تمديد ترايسبس فوق الرأس بالكابل
+Skull Crusher|تمديد ترايسبس مستلقيًا بالبار المتعرج
+Dumbbell Skull Crusher|تمديد ترايسبس مستلقيًا بالدمبل
+Overhead Dumbbell Triceps Extension|تمديد ترايسبس فوق الرأس بالدمبل
+Dumbbell Kickback|كيك باك ترايسبس بالدمبل
+Close-Grip Bench Press|ضغط بنش بقبضة ضيقة
+Cross-Body Cable Triceps Extension|تمديد ترايسبس بالكابل عبر الجسم
+JM Press|ضغط جي إم
+Tate Press|ضغط تيت بالدمبل
+Machine Triceps Extension|تمديد ترايسبس على الجهاز
+Machine Dip|متوازي على الجهاز
+Triceps Dip|متوازي للترايسبس
+Weighted Triceps Dip|متوازي للترايسبس بوزن
+Bench Dip|غطس على البنش
+Diamond Push-Up|ضغط أرضي ماسي
+Reverse Curl|كيرل عكسي
+Wrist Curl|ثني الرسغ بالبار
+Reverse Wrist Curl|ثني الرسغ العكسي
+Dumbbell Wrist Curl|ثني الرسغ بالدمبل
+Wrist Roller|لف الرسغ بالعصا
+Farmer's Walk|مشية المزارع
+Farmer's Hold|حمل المزارع ثباتًا
+Plate Pinch|مسك الطارات بالأصابع
+Dead Hang|تعلق ثابت
+Gripper|قبضة اليد
+Crunch|طحن البطن
+Cable Crunch|طحن البطن بالكابل
+Machine Crunch|طحن البطن على الجهاز
+Sit-Up|جلوس من الرقود
+Decline Sit-Up|جلوس من الرقود على بنش مائل
+Weighted Decline Sit-Up|جلوس من الرقود على بنش مائل بوزن
+Hanging Leg Raise|رفع الساقين من التعلق
+Hanging Knee Raise|رفع الركبتين من التعلق
+Captain's Chair Leg Raise|رفع الساقين على كرسي البطن
+Lying Leg Raise|رفع الساقين مستلقيًا
+Toes-to-Bar|لمس البار بالقدمين
+Ab Wheel Rollout|عجلة البطن
+Russian Twist|لف روسي
+Bicycle Crunch|طحن الدراجة
+Mountain Climber|متسلق الجبال
+Dead Bug|ديد بج
+V-Up|طحن حرف في
+Dragon Flag|علم التنين
+Plank|بلانك
+Side Plank|بلانك جانبي
+Weighted Plank|بلانك بوزن
+Hollow Body Hold|ثبات الجسم المقعر
+L-Sit|ثبات حرف إل
+Pallof Press|ضغط بالوف بالكابل
+Cable Woodchop|تقطيع الخشب بالكابل
+Suitcase Carry|حمل الحقيبة
+Back Squat|سكوات خلفي بالبار
+Low-Bar Squat|سكوات بالبار المنخفض
+Front Squat|سكوات أمامي بالبار
+Pause Squat|سكوات مع توقف
+Box Squat|سكوات على الصندوق
+Safety Bar Squat|سكوات ببار الأمان
+Zercher Squat|سكوات زيرشر
+Overhead Squat|سكوات والبار فوق الرأس
+Goblet Squat|سكوات جوبلت بالدمبل
+Smith Machine Squat|سكوات على جهاز سميث
+Hack Squat|هاك سكوات
+Pendulum Squat|سكوات البندول
+Belt Squat|سكوات بالحزام
+V-Squat|في سكوات
+Leg Press|ضغط الأرجل
+Single-Leg Leg Press|ضغط الأرجل برجل واحدة
+Leg Extension|تمديد الأرجل
+Single-Leg Extension|تمديد رجل واحدة
+Bulgarian Split Squat|سكوات بلغاري بالدمبل
+Barbell Bulgarian Split Squat|سكوات بلغاري بالبار
+Split Squat|سكوات منقسم بالدمبل
+Walking Lunge|طعن بالمشي
+Barbell Lunge|طعن بالبار
+Reverse Lunge|طعن خلفي بالدمبل
+Smith Machine Lunge|طعن على جهاز سميث
+Step-Up|صعود الصندوق
+Sissy Squat|سيسي سكوات
+Bodyweight Squat|سكوات بوزن الجسم
+Pistol Squat|سكوات برجل واحدة
+Jump Squat|سكوات مع القفز
+Box Jump|القفز على الصندوق
+Wall Sit|جلوس على الحائط
+Romanian Deadlift|رفعة رومانية بالبار
+Dumbbell Romanian Deadlift|رفعة رومانية بالدمبل
+Stiff-Leg Deadlift|رفعة ميتة بساقين مفرودتين
+Single-Leg Romanian Deadlift|رفعة رومانية برجل واحدة
+Good Morning|جود مورنينج بالبار
+Lying Leg Curl|ثني الأرجل مستلقيًا
+Seated Leg Curl|ثني الأرجل جالسًا
+Standing Leg Curl|ثني الأرجل واقفًا
+Nordic Curl|نورديك كيرل
+Glute-Ham Raise|رفع المؤخرة والفخذ الخلفي
+Stability Ball Leg Curl|ثني الأرجل على الكرة
+Kettlebell Swing|مرجحة الكيتلبل
+Hip Thrust|هيب ثرست بالبار
+Machine Hip Thrust|هيب ثرست على الجهاز
+Smith Machine Hip Thrust|هيب ثرست على جهاز سميث
+Glute Bridge|جسر المؤخرة بالبار
+Bodyweight Glute Bridge|جسر المؤخرة بوزن الجسم
+Single-Leg Hip Thrust|هيب ثرست برجل واحدة
+Cable Kickback|كيك باك للمؤخرة بالكابل
+Glute Kickback Machine|كيك باك للمؤخرة على الجهاز
+Cable Pull-Through|سحب بين الساقين بالكابل
+Frog Pump|ضخ الضفدع للمؤخرة
+Hip Abduction Machine|فتح الفخذين على الجهاز
+Cable Hip Abduction|فتح الفخذ بالكابل
+Banded Lateral Walk|مشي جانبي بحبل المقاومة
+Hip Adduction Machine|ضم الفخذين على الجهاز
+Cable Hip Adduction|ضم الفخذ بالكابل
+Copenhagen Plank|بلانك كوبنهاجن
+Standing Calf Raise|رفع السمانة واقفًا
+Seated Calf Raise|رفع السمانة جالسًا
+Leg Press Calf Raise|رفع السمانة على جهاز ضغط الأرجل
+Smith Machine Calf Raise|رفع السمانة على جهاز سميث
+Donkey Calf Raise|رفع السمانة منحنيًا
+Single-Leg Calf Raise|رفع السمانة برجل واحدة
+Bodyweight Calf Raise|رفع السمانة بوزن الجسم
+Tibialis Raise|رفع مقدمة القدم
+Neck Curl|ثني الرقبة
+Neck Extension|تمديد الرقبة
+Power Clean|باور كلين
+Hang Clean|هانج كلين
+Clean and Jerk|كلين آند جيرك
+Snatch|خطف
+Hang Snatch|خطف من التعليق
+Push Jerk|بوش جيرك
+Thruster|ثرستر
+Clean and Press|كلين آند برس
+Dumbbell Snatch|خطف بالدمبل
+Man Maker|مان ميكر
+Kettlebell Snatch|خطف بالكيتلبل
+Kettlebell Clean|كلين بالكيتلبل
+Turkish Get-Up|النهوض التركي
+Burpee|بيربي
+Sled Push|دفع الزلاجة
+Sled Pull|سحب الزلاجة
+Battle Ropes|حبال المعركة
+Medicine Ball Slam|ضرب الكرة الطبية بالأرض
+Wall Ball|رمي الكرة على الحائط
+Tire Flip|قلب الإطار
+Stretching|إطالة
+Foam Rolling|تدليك بالفوم رولر
+Running|جري
+Treadmill|جهاز المشي
+Incline Walk|مشي مائل على الجهاز
+Walking|مشي
+Hiking|هايكنج
+Sprints|جري سريع
+Cycling|ركوب الدراجة
+Stationary Bike|دراجة ثابتة
+Assault Bike|دراجة هوائية بالذراعين
+Rowing Machine|جهاز التجديف
+Ski Erg|جهاز التزلج
+Elliptical|جهاز الإليبتيكال
+Swimming|سباحة
+Stair Climber|جهاز صعود السلم
+Jump Rope|نط الحبل
+HIIT|تمرين متقطع عالي الشدة`.split('\n').forEach(l => { const [k, v] = l.split('|'); AREX[k] = v; });
+
 /* ---------------- metrics & records ---------------- */
-function e1rm(w, r) { if (!isNum(w) || !isNum(r) || r < 1 || w <= 0 || r > 30) return 0; return r === 1 ? w : w * (1 + r / 30); }
 const isWorking = s => s.done && s.k !== 'w';
 function setVol(type, s) { return (type === 'wr' || type === 'wbw') && isNum(s.w) && isNum(s.r) ? s.w * s.r : 0; }
 function workoutStats(w) {
@@ -813,7 +2579,6 @@ function workoutStats(w) {
 }
 const REC = {
   maxW:   {label: 'Heaviest weight', better: 1, fmt: (v, t) => (t === 'wbw' ? '+' : '') + fmtW(v)},
-  maxE1:  {label: 'Best est. 1RM', better: 1, fmt: v => fmtW(v)},
   maxSetVol: {label: 'Best set volume', better: 1, fmt: v => fmtBig(wToDisp(v)) + ' ' + S().unit},
   maxSessVol: {label: 'Best session volume', better: 1, fmt: v => fmtBig(wToDisp(v)) + ' ' + S().unit},
   maxR:   {label: 'Most reps (one set)', better: 1, fmt: v => v + ' reps'},
@@ -823,7 +2588,7 @@ const REC = {
   maxD:   {label: 'Longest distance', better: 1, fmt: (v, t) => t === 'wd' ? fmtNum(v, 1) + ' m' : fmtD(v)},
   bestPace: {label: 'Best pace', better: -1, fmt: v => fmtPace(v)}
 };
-const REC_BY_TYPE = {wr: ['maxE1','maxW','maxSetVol','maxSessVol','maxR'], bw: ['maxR','maxSessReps'], wbw: ['maxW','maxR','maxSessVol'], abw: ['minA','maxR'],
+const REC_BY_TYPE = {wr: ['maxW','maxSetVol','maxSessVol','maxR'], bw: ['maxR','maxSessReps'], wbw: ['maxW','maxR','maxSessVol'], abw: ['minA','maxR'],
   time: ['maxT'], dist: ['maxD','maxT','bestPace'], wt: ['maxW','maxT'], wd: ['maxW','maxD']};
 function recUpdate(rec, key, v, ts) {
   if (!isNum(v)) return;
@@ -839,7 +2604,7 @@ function recordsFrom(pairs, type) {
       any = true;
       const ts = w.start;
       if (['wr','wbw','wt','wd'].includes(type) && isNum(s.w) && (type !== 'wr' || s.w > 0)) recUpdate(rec, 'maxW', s.w, ts);
-      if (type === 'wr') { recUpdate(rec, 'maxE1', e1rm(s.w, s.r) || null, ts); recUpdate(rec, 'maxSetVol', setVol(type, s) || null, ts); }
+      if (type === 'wr') recUpdate(rec, 'maxSetVol', setVol(type, s) || null, ts);
       if (['wr','bw','wbw','abw'].includes(type) && isNum(s.r)) recUpdate(rec, 'maxR', s.r, ts);
       if (type === 'abw' && isNum(s.w) && isNum(s.r) && s.r > 0) recUpdate(rec, 'minA', s.w, ts);
       if (['time','dist','wt'].includes(type) && isNum(s.t) && s.t > 0) recUpdate(rec, 'maxT', s.t, ts);
@@ -1056,7 +2821,7 @@ const IC = {
 function render(resetScroll) {
   const y = window.scrollY;
   const v = viewFor();
-  $('#top').innerHTML = `${v.back ? `<button class="hbtn" data-a="back" title="Back">‹ Back</button>` : ''}<h1>${esc(v.title)}</h1>${v.actions || ''}`;
+  $('#top').innerHTML = `${v.back ? `<button class="hbtn" data-a="back" title="Go back">‹ Back</button>` : ''}<h1>${esc(v.title)}</h1>${v.actions || ''}`;
   $('#main').innerHTML = (loadError ? `<div class="warnbox">${esc(loadError)}</div>` : '') + (!storageOK ? `<div class="warnbox">Storage is unavailable or full — data may not be saved. Export a backup from More → Data.</div>` : '') + v.body;
   const tabs = [['workout','Workout','dumbbell'],['history','History','hist'],['exercises','Exercises','list'],['stats','Stats','chart'],['more','More','more']];
   $('#tabs').innerHTML = tabs.map(([k, l, i]) => `<button class="${state.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}" title="${l}">${IC[i]}<span>${l}</span></button>`).join('');
@@ -1116,7 +2881,7 @@ function renderBanner() {
 function noteLine(kind, text, {label = '', act = '', cls = ''} = {}) {
   if (!text || !text.trim()) return '';
   const tag = act ? 'button' : 'div';
-  return `<${tag} class="sticky ${kind === 'temp' ? 'tmp' : ''} ${cls}" title="${kind === 'temp' ? 'Temporary note' : 'Permanent note (shows every time)'}${act ? ' — tap to edit' : ''}" ${act}>${kind === 'temp' ? '📝' : '📌'} ${label ? `<b>${esc(label)}:</b> ` : ''}${esc(text.trim())}</${tag}>`;
+  return `<${tag} class="sticky ${kind === 'temp' ? 'tmp' : ''} ${cls}" title="${kind === 'temp' ? 'Temporary note' : 'Permanent note (shows every time)'}${act ? ' — tap to edit' : ''}" ${act}>${kind === 'temp' ? '📝' : '📌'} ${label ? `<b>${esc(label)}:</b> ` : ''}<span class="nt">${esc(noteT(text.trim()))}</span></${tag}>`;
 }
 function noteRows(t) { return Math.min(8, Math.max(1, String(t || '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 42)), 0))); }
 function exNote(exId) { return (DB.exPrefs[exId] || {}).note || ''; }
@@ -1373,40 +3138,41 @@ function cycleDayForm(d) {
 }
 
 /* ----- Progress -----
-   Compares each session's best set (est. 1RM, or reps/time where there is no weight) with the best so far.
-   A new best must beat the old one by 1%. A break of 4+ weeks starts a fresh baseline. */
+   Compares what was really lifted (weight and reps) with what was lifted before; nothing is estimated.
+   A break of 4+ weeks starts a fresh baseline. */
 const TREND = {up: ['▲', 'Going up', 'ok'], flat: ['●', 'Not moving', 'pr'], stall: ['■', 'Stalled', 'bad'], down: ['▼', 'Dropping', 'bad'], new: ['·', 'Too early', '']};
-function bodyWeightAt(ts) {
-  const b = DB.body.filter(x => x.type === 'weight').sort((a, c) => a.ts - c.ts);
-  if (!b.length) return 75;
-  return (b.filter(x => x.ts <= ts).pop() || b[0]).v;
-}
-function trendScore(type, s, ts) {
+/* What is compared: [weight, reps, time or distance], only numbers really lifted. */
+function trendSet(type, s) {
+  if (!setComplete(type, s)) return null;
   switch (type) {
-    case 'wr': return e1rm(s.w, s.r) || null;
-    case 'wbw': return e1rm(bodyWeightAt(ts) + (s.w || 0), s.r) || null;
-    case 'abw': return e1rm(bodyWeightAt(ts) - (s.w || 0), s.r) || null;
-    case 'bw': return s.r || null;
-    case 'time': return s.t || null;
-    case 'wt': return (s.w || 1) * (s.t || 0) || null;
-    case 'wd': return (s.w || 1) * (s.d || 0) || null;
+    case 'wr': case 'wbw': return [s.w, s.r];
+    case 'abw': return [-s.w, s.r];
+    case 'bw': return [0, s.r];
+    case 'time': return [0, s.t];
+    case 'wt': return [s.w, s.t];
+    case 'wd': return [s.w, s.d];
   }
   return null;
 }
 function trendOf(pts) {
   let seg = pts;
   for (let i = pts.length - 1; i > 0; i--) if (pts[i].x - pts[i - 1].x > 28 * DAY) { seg = pts.slice(i); break; }
-  const n = seg.length, last = seg[n - 1];
-  let bi = 0;
-  for (let i = 1; i < n; i++) if (seg[i].y > seg[bi].y * 1.01) bi = i;
+  const n = seg.length, last = seg[n - 1], covers = (a, b) => a[0] >= b[0] && a[1] >= b[1];
+  const heavier = (a, b) => a[0] >= b[0] + (b[0] > 0 ? b[0] * 0.05 : 2.5), more = (a, b) => a[1] >= Math.max(b[1] + 2, b[1] * 1.05);
+  const below = i => { const old = seg.slice(0, n - 3).flatMap(p => p.sets); return seg[i].sets.every(s => old.some(o => covers(o, s) && (heavier(o, s) || more(o, s)))); };
+  let bi = 0, past = [];
+  for (let i = 0; i < n; i++) {
+    const top = Math.max(...past.map(p => p[0]));
+    if (i && seg[i].sets.some(s => s[0] > top || (!past.some(p => covers(p, s)) && (top <= 0 || s[0] >= top * 0.7) && past.some(p => covers(s, p))))) bi = i;
+    past = past.concat(seg[i].sets);
+  }
   const since = n - 1 - bi, days = Math.round((startOfDay(last.x) - startOfDay(seg[bi].x)) / DAY), best = seg[bi];
-  const avg3 = seg.slice(-3).reduce((a, p) => a + p.y, 0) / Math.min(3, n);
-  const st = n < 3 || (!bi && days < 14) ? 'new' : since >= 3 && days >= 14 && avg3 <= best.y * 0.95 ? 'down' : bi && (days < 14 || since <= 1) ? 'up' : days >= 28 && since >= 4 ? 'stall' : 'flat';
-  return {st, days, best, last, n, drop: Math.round((1 - avg3 / best.y) * 100)};
+  const st = n < 3 || (!bi && days < 14) ? 'new' : since >= 3 && days >= 14 && below(n - 1) && below(n - 2) && below(n - 3) ? 'down' : bi && (days < 14 || since <= 1) ? 'up' : days >= 28 && since >= 4 ? 'stall' : 'flat';
+  return {st, days, best, last, n};
 }
 function trendText(t) {
   const span = t.days >= 14 ? `${Math.floor(t.days / 7)} weeks` : `${t.days} days`;
-  return t.st === 'new' ? (t.n < 3 ? `${3 - t.n} more session${t.n === 2 ? '' : 's'} needed` : 'Needs two weeks of sessions') : t.st === 'up' ? `Last new best ${relDays(t.best.x).toLowerCase()}` : t.st === 'down' ? `Last 3 sessions about ${t.drop}% below your best` : `No new best in ${span} of training`;
+  return t.st === 'new' ? (t.n < 3 ? `${3 - t.n} more session${t.n === 2 ? '' : 's'} needed` : 'Needs two weeks of sessions') : t.st === 'up' ? `Last new best ${relDays(t.best.x).toLowerCase()}` : t.st === 'down' ? 'Last 3 sessions all below your best' : `No new best in ${span} of training`;
 }
 function liftTrends(only) {
   const m = new Map();
@@ -1416,12 +3182,11 @@ function liftTrends(only) {
       if (only && we.exId !== only) continue;
       const ex = exOf(we);
       if (ex.muscle === 'Cardio' || ex.missing || ['b_stretching', 'b_foam-rolling'].includes(ex.id)) continue;
-      let y = 0;
-      for (const s of we.sets) if (isWorking(s)) y = Math.max(y, trendScore(ex.type, s, w.start) || 0);
-      if (!y) continue;
+      const sets = we.sets.filter(isWorking).map(s => trendSet(ex.type, s)).filter(Boolean);
+      if (!sets.length) continue;
       if (!m.has(ex.id)) m.set(ex.id, {ex, pts: []});
       const pts = m.get(ex.id).pts, l = pts[pts.length - 1];
-      if (l && startOfDay(l.x) === startOfDay(w.start)) l.y = Math.max(l.y, y); else pts.push({x: w.start, y});
+      if (l && startOfDay(l.x) === startOfDay(w.start)) l.sets = l.sets.concat(sets); else pts.push({x: w.start, sets});
     }
   }
   const rank = ['down', 'stall', 'flat', 'up', 'new'], out = [];
@@ -1464,7 +3229,7 @@ function weeklySets() {
   return VOL_MUSCLES.map(k => ({m: k, n: round(m[k] / (days / 7), 1)}));
 }
 const trendBadge = st => `<span class="badge ${TREND[st][2]}">${TREND[st][0]} ${TREND[st][1]}</span>`;
-const trendRow = t => `<div class="li tap" data-a="openEx" data-id="${esc(t.ex.id)}"><div class="grow"><b>${esc(t.ex.name)}</b><div class="muted tiny">${esc(trendText(t))}</div></div>${trendBadge(t.st)}</div>`;
+const trendRow = t => `<div class="li tap" data-a="openEx" data-id="${esc(t.ex.id)}"><div class="grow"><b>${exN(t.ex)}</b><div class="muted tiny">${esc(trendText(t))}</div></div>${trendBadge(t.st)}</div>`;
 function progressCard() {
   const all = liftTrends(), judged = all.filter(t => t.st !== 'new');
   if (!all.length) return '';
@@ -1484,8 +3249,8 @@ function progressView() {
       <p class="muted tiny" style="margin-bottom:0">Average of the last 4 weeks. Red is under ${LOW_SETS} sets.</p></div>`;
   } else h += '<div class="card muted small">Shows after a week of workouts.</div>';
   h += `<details class="card"><summary><b>How this is worked out</b></summary><div class="muted small" style="line-height:1.55">
-    <p><b>Lifts.</b> Each session's best set is turned into an estimated 1RM (reps or time if there is no weight). Beating your best by at least 1% counts as a new best.</p>
-    <p>▲ Going up: a new best in the last 2 weeks of training.<br>● Not moving: none for 2 to 4 weeks.<br>■ Stalled: none for 4 weeks and at least 4 sessions.<br>▼ Dropping: your last 3 sessions average 5% or more below your best.</p>
+    <p><b>Lifts.</b> Only what you really lifted is compared, no estimates. A new best is more weight than ever, or more reps than ever at a weight you have used before (if it is at least 70% of your heaviest). Without weight, it is more reps or time.</p>
+    <p>▲ Going up: a new best in the last 2 weeks of training.<br>● Not moving: none for 2 to 4 weeks.<br>■ Stalled: none for 4 weeks and at least 4 sessions.<br>▼ Dropping: in each of your last 3 sessions, every set was clearly below one you did before (5% less weight, or 2 fewer reps).</p>
     <p>Research has no agreed definition of a plateau, so these cut-offs are practical choices. They count from your best to your latest session. A break of 4 weeks or more starts fresh, and lifts not done for 6 weeks are hidden.</p>
     <p><b>Sets.</b> A set counts as 1 for the main muscle and ½ for helpers, e.g. bench is 1 chest, ½ triceps, ½ shoulders. Warm-ups don't count. A 2026 review of 67 studies (Pelland et al., Sports Medicine) found this half-set counting predicted results best. About 4 sets a week was enough for measurable growth, 5 to 10 gave the most growth per set, and more sets still helped but by less each time.</p></div></details>`;
   return {title: 'Progress', back: true, body: h};
@@ -1499,7 +3264,7 @@ function dragUnits(kind) {
     const ed = currentEditor(); if (!ed) return null;
     const units = [];
     for (const we of ed.w.ex) { const l = units[units.length - 1]; if (we.ss && l && l.items[0].ss === we.ss) l.items.push(we); else units.push({items: [we]}); }
-    units.forEach(u => { u.label = u.items.map(we => exOf(we).name).join(' + '); });
+    units.forEach(u => { u.label = u.items.map(we => exT(exOf(we))).join(' + '); });
     return {units, apply: us => { ed.w.ex = us.flatMap(u => u.items); }};
   }
   const key = kind === 'tpl' ? 'templates' : 'cycle';
@@ -1599,10 +3364,10 @@ function startView() {
   for (const t of DB.templates) {
     const last = lastWorkoutNote(t.id);
     const pn = noteLine('perm', t.notes, {act: `data-a="note" data-k="wp" data-id="${t.id}"`}), ln = last ? noteLine('temp', last.text, {label: lastLabel(last)}) : '';
-    const names = t.ex.map((we, i) => `${we.sets.length}× ${esc(exOf(we).name)}${linkedNext(t, i) || linkedPrev(t, i) ? ` <span class="lki" title="Linked">${IC.link}</span>` : ''}`);
+    const names = t.ex.map((we, i) => `${we.sets.length}× ${exN(exOf(we))}${linkedNext(t, i) || linkedPrev(t, i) ? ` <span class="lki" title="Linked">${IC.link}</span>` : ''}`);
     h += `<div class="card" data-key="${t.id}"><div class="row" data-hold="tpl" data-id="${t.id}">${DB.templates.length > 1 ? grip('tpl', t.id) : ''}<b class="grow" style="font-size:16px">${esc(t.name)}</b>
       <button class="btn sm" data-a="tplMenu" data-id="${t.id}" title="Routine options">⋯</button></div>
-      <div class="muted small mt" style="line-height:1.55">${names.length ? names.slice(0, 8).join('<br>') + (names.length > 8 ? `<br>+${names.length - 8} more` : '') : 'No exercises'}</div>
+      <div class="muted small mt" style="line-height:1.55">${names.length ? names.slice(0, 8).map(x => `<div>${x}</div>`).join('') + (names.length > 8 ? `<div>+${names.length - 8} more</div>` : '') : 'No exercises'}</div>
       ${pn || ln ? `<div class="mt">${pn}${ln}</div>` : ''}
       <button class="btn pri block mt" data-a="startTpl" data-id="${t.id}">Start</button></div>`;
   }
@@ -1637,13 +3402,13 @@ function editorView() {
   if (!ed) return {title: 'Not found', back: true, body: '<div class="empty">This item no longer exists.</div>'};
   const {mode, w} = ed;
   const isT = mode === 'template';
-  let h = `<input class="title-in" data-in="wname" value="${esc(w.name)}" placeholder="${isT ? 'Routine name' : 'Workout name'}" maxlength="80">`;
+  let h = `<input class="title-in" data-in="wname" value="${esc(isAr() && arOf(w.name) || w.name)}" placeholder="${isT ? 'Routine name' : 'Workout name'}" maxlength="80">`;
   if (mode === 'active') {
     h += `<div class="row mt small muted"><span>Started ${fmtTime(w.start)}</span><span>·</span><b data-tick="elapsed" data-start="${w.start}" style="color:var(--tx)">${fmtDur((Date.now() - w.start) / 1000)}</b><span class="grow"></span>
       <button class="btn sm" data-a="editStart" title="Change start time">Edit time</button>${S().timer ? '<button class="btn sm" data-a="manualTimer" title="Start a rest timer">⏱ Timer</button>' : ''}</div>`;
   } else if (mode === 'history') {
-    h += `<div class="row mt"><div class="field grow" style="margin:0"><label>Start</label><input type="datetime-local" data-in="wstart" value="${toLocalInput(w.start)}"></div>
-      <div class="field grow" style="margin:0"><label>End</label><input type="datetime-local" data-in="wend" value="${w.end ? toLocalInput(w.end) : ''}"></div></div>`;
+    h += `<div class="row mt"><div class="field grow" style="margin:0"><label>Start time</label><input type="datetime-local" data-in="wstart" value="${toLocalInput(w.start)}"></div>
+      <div class="field grow" style="margin:0"><label>End time</label><input type="datetime-local" data-in="wend" value="${w.end ? toLocalInput(w.end) : ''}"></div></div>`;
   }
   if (!isT) {
     const tpl = tplOf(w), last = mode === 'active' ? lastWorkoutNote(w.tplId, w) : null;
@@ -1692,7 +3457,7 @@ function linkForm(w, we) {
     const sel = w.ex.filter(x => x !== we && we.ss && x.ss === we.ss).map(x => x.id);
     const sheet = openModal(`<h3>Link with ${esc(exOf(we).name)}</h3><p class="muted small" style="margin-top:0">Done back to back, with rest after the last one. Pick one or more.</p>
       <div id="lk-list"></div><div class="btns mt"><button class="btn" data-x="c">Cancel</button><button class="btn pri" data-x="ok">Save</button></div>`, {onClose: () => { if (!done) { done = true; res(null); } }});
-    const draw = () => { $('#lk-list', sheet).innerHTML = w.ex.filter(x => x !== we).map(x => `<button class="pk-item ${sel.includes(x.id) ? 'sel' : ''}" data-x="t" data-id="${x.id}"><span class="box">${sel.includes(x.id) ? '✓' : ''}</span><span class="grow"><b>${esc(exOf(x).name)}</b></span></button>`).join(''); };
+    const draw = () => { $('#lk-list', sheet).innerHTML = w.ex.filter(x => x !== we).map(x => `<button class="pk-item ${sel.includes(x.id) ? 'sel' : ''}" data-x="t" data-id="${x.id}"><span class="box">${sel.includes(x.id) ? '✓' : ''}</span><span class="grow"><b>${exN(exOf(x))}</b></span></button>`).join(''); };
     draw();
     sheet.addEventListener('click', e => {
       const b = e.target.closest('[data-x]');
@@ -1724,7 +3489,7 @@ function exCard(we, i, w, mode, ssLetters) {
   if (showChk) cols.push('40px');
   const grid = `style="grid-template-columns:${cols.join(' ')}"`;
   let h = `<div class="excard ${we.ss ? 'ss' : ''} ${linkedNext(w, i) ? 'lk' : ''}" data-we="${we.id}" data-key="${we.id}"><div class="exh" data-hold="ex" data-id="${we.id}">${w.ex.length > 1 ? grip('ex', we.id) : ''}
-    <button class="nm" data-a="openEx" data-id="${esc(we.exId)}" title="Open exercise history">${esc(ex.name)}${ex.missing ? ' <span class="badge">deleted</span>' : ''}</button>
+    <button class="nm" data-a="openEx" data-id="${esc(we.exId)}" title="Open exercise history">${exN(ex)}${ex.missing ? ' <span class="badge">deleted</span>' : ''}</button>
     ${we.ss ? `<span class="badge ac" title="${groupName(w, i)} ${ssLetters[we.ss]}">${ssLetters[we.ss]}${w.ex.slice(0, i + 1).filter(x => x.ss === we.ss).length}</span>` : ''}
     ${S().timer && (we.rest != null || (pref && pref.rest != null)) ? `<span class="badge" title="Rest timer for this exercise">⏱ ${fmtDur(we.rest != null ? we.rest : pref.rest)}</span>` : ''}
     ${w.ex.length > 1 ? `<button class="lnk ${we.ss ? 'on' : ''}" data-a="link" data-we="${we.id}" title="Link with other exercises (superset)" aria-label="Link with other exercises (superset)">${IC.link}</button>` : ''}
@@ -1735,7 +3500,7 @@ function exCard(we, i, w, mode, ssLetters) {
     if (twe) h += noteLine('perm', twe.notes, {label: 'This routine'});
     if (last) h += noteLine('temp', last.text, {label: lastLabel(last)});
   }
-  if (we.notes || we._shownotes) h += `<textarea class="exnotes" data-in="exnotes" data-we="${we.id}" placeholder="${mode === 'template' ? '📌 Note for this routine only' : '📝 Temporary note for this exercise'}" rows="${noteRows(we.notes)}">${esc(we.notes)}</textarea>`;
+  if (we.notes || we._shownotes) h += `<textarea class="exnotes" data-in="exnotes" data-we="${we.id}" placeholder="${mode === 'template' ? '📌 Note for this routine only' : '📝 Temporary note for this exercise'}" rows="${noteRows(we.notes)}">${esc(noteT(we.notes))}</textarea>`;
   h += `<div class="sets"><div class="srow hdr" ${grid}><span>Set</span><span>Previous</span>${fields.map(f => `<span title="${esc(fieldHint(type, f))}">${esc(fieldLabel(type, f))}</span>`).join('')}${showRpe ? '<span title="Rate of perceived exertion (1-10)">RPE</span>' : ''}${showChk ? '<span>✓</span>' : ''}</div>`;
   let num = 0;
   we.sets.forEach((s, j) => {
@@ -1798,11 +3563,9 @@ function openPicker({multi = true, title = 'Add exercises'} = {}) {
       {cls: 'full', onClose: () => { if (!done) { done = true; res(null); } }});
     const listEl = $('.pk-list', sheet), addBtn = $('[data-pk="add"]', sheet), qEl = $('[data-pk-q]', sheet);
     const item = e => `<button class="pk-item ${sel.includes(e.id) ? 'sel' : ''}" data-pk="tog" data-id="${esc(e.id)}"><span class="box">${sel.includes(e.id) ? (multi ? sel.indexOf(e.id) + 1 : '✓') : ''}</span>
-      <span class="grow"><b>${esc(e.name)}</b>${e.custom ? ' <span class="badge ac">custom</span>' : ''}<br><span class="muted tiny">${esc(e.muscle)} · ${esc(e.equip)}${e.type !== 'wr' ? ' · ' + esc(TYPES[e.type].label) : ''}</span></span></button>`;
+      <span class="grow"><b>${exN(e)}</b>${e.custom ? ' <span class="badge ac">custom</span>' : ''}<div class="muted tiny">${esc(e.muscle)} · ${esc(e.equip)}${e.type !== 'wr' ? ' · ' + esc(TYPES[e.type].label) : ''}</div></span></button>`;
     const draw = () => {
-      const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const list = allExercises().filter(e => (!mus || e.muscle === mus) && terms.every(t => (e.name + ' ' + e.muscle + ' ' + e.equip).toLowerCase().includes(t)))
-        .sort((a, b) => a.name.localeCompare(b.name));
+      const list = searchEx(allExercises().filter(e => !mus || e.muscle === mus).sort((a, b) => exT(a).localeCompare(exT(b))), q);
       let h = '';
       if (!q && !mus && recentIds.length) h += `<div class="sec">Recent</div>` + recentIds.map(id => item(exById(id))).join('') + `<div class="sec">All exercises</div>`;
       h += list.map(item).join('') || `<div class="empty">No match. <button class="btn sm" data-pk="new">Create “${esc(q)}”</button></div>`;
@@ -1838,17 +3601,23 @@ function customExerciseForm(existing, presetName) {
     const e = existing || {name: presetName || '', muscle: 'Chest', equip: 'Barbell', type: 'wr', notes: ''};
     const sheet = openModal(`<h3>${existing ? 'Edit exercise' : 'New custom exercise'}</h3>
       <div class="field"><label>Name</label><input id="cx-name" value="${esc(e.name)}" maxlength="80" placeholder="e.g. Cable Y-Raise"></div>
-      <div class="row"><div class="field grow"><label>Primary muscle</label><select id="cx-mus">${MUSCLES.map(m => `<option ${m === e.muscle ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
-      <div class="field grow"><label>Equipment</label><select id="cx-eq">${EQUIP.map(m => `<option ${m === e.equip ? 'selected' : ''}>${m}</option>`).join('')}</select></div></div>
+      <div class="row"><div class="field grow"><label>Primary muscle</label><select id="cx-mus">${MUSCLES.map(m => `<option value="${m}" ${m === e.muscle ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+      <div class="field grow"><label>Equipment</label><select id="cx-eq">${EQUIP.map(m => `<option value="${m}" ${m === e.equip ? 'selected' : ''}>${m}</option>`).join('')}</select></div></div>
       <div class="field"><label>What you log</label><select id="cx-type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${k === e.type ? 'selected' : ''}>${esc(t.label)}</option>`).join('')}</select></div>
+      <div class="field"><label>Picture (optional)</label><div id="cx-pic"></div></div>
       <div class="field"><label>Notes (optional)</label><textarea id="cx-notes" rows="2">${esc(e.notes || '')}</textarea></div>
       <div class="btns"><button class="btn" data-x="c">Cancel</button><button class="btn pri" data-x="ok">${existing ? 'Save' : 'Create'}</button></div>`,
       {onClose: () => { if (!done) { done = true; res(null); } }});
+    let pic = (existing && PICS[existing.id]) || null;
+    const drawPic = () => { $('#cx-pic', sheet).innerHTML = `${pic ? `<img class="mypic mb" style="max-height:140px" src="${esc(pic)}" alt="">` : ''}<div class="btns"><label class="btn sm">📷 ${pic ? 'Change picture' : 'Add picture'}<input type="file" accept="image/*" style="display:none"></label>${pic ? '<button class="btn sm danger" data-x="nopic">Remove picture</button>' : ''}</div>`; };
+    drawPic();
+    sheet.addEventListener('change', async ev => { const f = ev.target.type === 'file' && ev.target.files[0]; if (!f) return; const p = await readPic(f); if (p) pic = p; drawPic(); });
     setTimeout(() => $('#cx-name', sheet).focus(), 50);
     sheet.addEventListener('click', async ev => {
       const b = ev.target.closest('[data-x]');
       if (!b) return;
       if (b.dataset.x === 'c') { done = true; closeModal(); return res(null); }
+      if (b.dataset.x === 'nopic') { pic = null; return drawPic(); }
       const name = $('#cx-name', sheet).value.trim().replace(/\s+/g, ' ');
       if (!name) return toast('Enter a name', true);
       const clash = allExercises().find(x => x.name.toLowerCase() === name.toLowerCase() && (!existing || x.id !== existing.id));
@@ -1864,6 +3633,7 @@ function customExerciseForm(existing, presetName) {
       else { ex = Object.assign({id: 'c_' + uid(), custom: true, archived: false}, data); DB.custom.push(ex); }
       rebuildExMap();
       save();
+      if (pic !== (PICS[ex.id] || null)) await setPic(ex.id, pic);
       done = true;
       closeModal();
       toast(existing ? 'Exercise saved' : 'Exercise created');
@@ -1919,7 +3689,7 @@ function showSummary(w) {
   const n = DB.workouts.length;
   openModal(`<div style="text-align:center"><div style="font-size:44px">🏆</div><h3>Workout complete!</h3><p class="muted small">That's workout #${n}. ${esc(w.name)} · ${fmtDate(w.start)}</p></div>
     <div class="stat-grid mt"><div class="stat"><b>${fmtDurLong(st.dur)}</b><span>Duration</span></div><div class="stat"><b>${fmtBig(wToDisp(st.vol))}</b><span>Volume (${S().unit})</span></div><div class="stat"><b>${st.sets}</b><span>Sets</span></div></div>
-    ${prs.length ? `<div class="sec">New personal records (${prs.length})</div>${prs.map(p => `<div class="kv"><span>🏅 ${esc(p.name)}<br><span class="muted tiny">${REC[p.key].label}</span></span><b>${esc(REC[p.key].fmt(p.v, p.type))}</b></div>`).join('')}` : ''}
+    ${prs.length ? `<div class="sec">New personal records (${prs.length})</div>${prs.map(p => `<div class="kv"><span>🏅 ${exN(exOf(p))}<div class="muted tiny">${REC[p.key].label}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type))}</b></div>`).join('')}` : ''}
     <div class="btns mt2"><button class="btn" data-a="saveAsTpl" data-id="${w.id}">Save as routine</button><button class="btn pri" data-a="closeModal">Done</button></div>`);
 }
 async function discardActive(skipConfirm) {
@@ -2001,8 +3771,8 @@ window.addEventListener('pagehide', saveNow);
 /* ----- History ----- */
 function workoutMatches(w, q) {
   if (!q) return true;
-  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hay = (w.name + ' ' + w.notes + ' ' + w.ex.map(we => exOf(we).name + ' ' + we.notes).join(' ')).toLowerCase();
+  const terms = plain(q).split(' ').filter(Boolean);
+  const hay = plain(w.name + ' ' + (arOf(w.name) || '') + ' ' + w.notes + ' ' + w.ex.map(we => exOf(we).name + ' ' + (exOf(we).builtin ? AREX[exOf(we).name] || '' : '') + ' ' + we.notes).join(' '));
   return terms.every(t => hay.includes(t));
 }
 function workoutCard(w) {
@@ -2010,8 +3780,8 @@ function workoutCard(w) {
   const lines = w.ex.slice(0, 5).map(we => {
     const ex = exOf(we), done = we.sets.filter(isWorking);
     let best = '';
-    if (ex.type === 'wr' && done.length) { const b = done.reduce((a, s) => e1rm(s.w, s.r) > e1rm(a.w, a.r) ? s : a); best = fmtSetShort('wr', b); }
-    return `<div class="row small"><span class="grow muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${we.sets.length} × ${esc(ex.name)}</span><span class="muted">${esc(best)}</span></div>${noteLine('temp', we.notes, {cls: 'clamp'})}`;
+    if (ex.type === 'wr' && done.length) { const b = done.reduce((a, s) => s.w > a.w || (s.w === a.w && s.r > a.r) ? s : a); best = fmtSetShort('wr', b); }
+    return `<div class="row small"><span class="grow muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${we.sets.length} × ${exN(ex)}</span><span class="muted">${esc(best)}</span></div>${noteLine('temp', we.notes, {cls: 'clamp'})}`;
   }).join('') + (w.ex.length > 5 ? `<div class="muted tiny">+${w.ex.length - 5} more</div>` : '') + w.ex.slice(5).map(we => noteLine('temp', we.notes, {label: exOf(we).name, cls: 'clamp'})).join('');
   return `<div class="card tap" data-a="openW" data-id="${w.id}"><div class="row"><b class="grow">${esc(w.name)}</b><span class="muted tiny">${relDays(w.start)}</span></div>
     <div class="muted tiny mb">${fmtDate(w.start)} · ${fmtTime(w.start)}</div>
@@ -2030,8 +3800,8 @@ function historyList() {
   if (!list.length) return `<div class="empty">No workouts match.</div>`;
   let h = '', lastM = '';
   for (const w of list.slice(0, state.histLimit)) {
-    const m = new Date(w.start).toLocaleDateString(undefined, {month: 'long', year: 'numeric'});
-    if (m !== lastM) { const cnt = list.filter(x => new Date(x.start).toLocaleDateString(undefined, {month: 'long', year: 'numeric'}) === m).length; h += `<div class="sec">${esc(m)} · ${cnt}</div>`; lastM = m; }
+    const m = new Date(w.start).toLocaleDateString(LOC(), {month: 'long', year: 'numeric'});
+    if (m !== lastM) { const cnt = list.filter(x => new Date(x.start).toLocaleDateString(LOC(), {month: 'long', year: 'numeric'}) === m).length; h += `<div class="sec">${esc(m)} · ${cnt}</div>`; lastM = m; }
     h += workoutCard(w);
   }
   if (list.length > state.histLimit) h += `<button class="btn block" data-a="histMore">Show more (${list.length - state.histLimit} left)</button>`;
@@ -2044,7 +3814,7 @@ function calendarHTML() {
   const byDay = new Map();
   for (const w of DB.workouts) { const k = startOfDay(w.start); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(w); }
   const names = [];
-  for (let i = 0; i < 7; i++) names.push(new Date(addDays(first, i)).toLocaleDateString(undefined, {weekday: 'narrow'}));
+  for (let i = 0; i < 7; i++) names.push(new Date(addDays(first, i)).toLocaleDateString(LOC(), {weekday: 'narrow'}));
   let monthCount = 0;
   let cells = '';
   const today = startOfDay(Date.now());
@@ -2055,7 +3825,7 @@ function calendarHTML() {
     if (has && dd.getMonth() === m0.getMonth()) monthCount += has.length;
     cells += `<button class="${dd.getMonth() !== m0.getMonth() ? 'out' : ''} ${has ? 'has' : ''} ${d === today ? 'today' : ''} ${d === state.calDay ? 'sel' : ''}" data-a="calDay" data-d="${d}">${dd.getDate()}</button>`;
   }
-  let h = `<div class="row mb"><button class="btn sm" data-a="calNav" data-n="-1" title="Previous month">‹</button><b class="grow" style="text-align:center">${m0.toLocaleDateString(undefined, {month: 'long', year: 'numeric'})} · ${monthCount} workout${monthCount === 1 ? '' : 's'}</b><button class="btn sm" data-a="calNav" data-n="1" title="Next month">›</button></div>
+  let h = `<div class="row mb"><button class="btn sm" data-a="calNav" data-n="-1" title="Previous month">‹</button><b class="grow" style="text-align:center">${m0.toLocaleDateString(LOC(), {month: 'long', year: 'numeric'})} · ${monthCount} workout${monthCount === 1 ? '' : 's'}</b><button class="btn sm" data-a="calNav" data-n="1" title="Next month">›</button></div>
     <div class="cal">${names.map(n => `<div class="dn">${n}</div>`).join('')}${cells}</div>`;
   if (state.calDay != null) {
     const ws = byDay.get(state.calDay) || [];
@@ -2077,10 +3847,10 @@ function workoutDetailView(id) {
   for (const we of w.ex) {
     const ex = exOf(we), i = w.ex.indexOf(we);
     let num = 0;
-    h += `<div class="card ${linkedNext(w, i) ? 'lk' : ''}"><div class="row"><button class="nm grow" data-a="openEx" data-id="${esc(we.exId)}" style="font-weight:700;color:var(--ac);font-size:16px;text-align:left">${esc(ex.name)}</button><button class="btn sm" data-a="noteAdd" data-id="${w.id}" data-we="${we.id}" title="Add or edit notes for ${esc(ex.name)}" aria-label="Notes for ${esc(ex.name)}">📝</button></div>
+    h += `<div class="card ${linkedNext(w, i) ? 'lk' : ''}"><div class="row"><button class="nm grow" data-a="openEx" data-id="${esc(we.exId)}" style="font-weight:700;color:var(--ac);font-size:16px;text-align:start">${exN(ex)}</button><button class="btn sm" data-a="noteAdd" data-id="${w.id}" data-we="${we.id}" title="Add or edit notes for ${esc(ex.name)}" aria-label="Notes for ${esc(ex.name)}">📝</button></div>
       ${(prMap.get(we.exId) || []).map(p => `<span class="badge pr" style="margin:4px 4px 0 0">🏅 ${REC[p.key].label}</span>`).join('')}
       <div class="mt"></div>${noteLine('perm', exNote(we.exId), {act: `data-a="note" data-k="exp" data-id="${esc(we.exId)}"`})}${noteLine('temp', we.notes, {act: `data-a="note" data-k="ext" data-id="${w.id}" data-we="${we.id}"`})}<div>
-      ${we.sets.map(s => `<div class="setline"><span class="n" style="${s.k === 'w' ? 'color:var(--warn)' : s.k === 'd' ? 'color:var(--pur)' : s.k === 'f' ? 'color:var(--bad)' : ''}">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(ex.type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span>${ex.type === 'wr' && e1rm(s.w, s.r) ? `<span class="muted small">1RM ${fmtW(e1rm(s.w, s.r))}</span>` : ''}</div>`).join('')}</div></div>${chain(w, i)}`;
+      ${we.sets.map(s => `<div class="setline"><span class="n" style="${s.k === 'w' ? 'color:var(--warn)' : s.k === 'd' ? 'color:var(--pur)' : s.k === 'f' ? 'color:var(--bad)' : ''}">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(ex.type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span></div>`).join('')}</div></div>${chain(w, i)}`;
   }
   h += `<div class="btns mt"><button class="btn" data-a="repeatW" data-id="${w.id}">↻ Repeat</button><button class="btn" data-a="saveAsTpl" data-id="${w.id}">Save as routine</button></div>
     <div class="btns mt"><button class="btn" data-a="copyW" data-id="${w.id}">Copy as text</button><button class="btn danger" data-a="delWorkout" data-id="${w.id}">Delete</button></div>`;
@@ -2088,14 +3858,14 @@ function workoutDetailView(id) {
 }
 function workoutText(w) {
   const st = workoutStats(w);
-  let t = `${w.name}\n${fmtDate(w.start)} ${fmtTime(w.start)} · ${fmtDurLong(st.dur)} · ${fmtBig(wToDisp(st.vol))} ${S().unit}\n`;
+  let t = `${T(w.name)}\n${fmtDate(w.start)} ${fmtTime(w.start)} · ${T(fmtDurLong(st.dur))} · ${T(fmtBig(wToDisp(st.vol)) + ' ' + S().unit)}\n`;
   if (w.notes) t += w.notes + '\n';
   for (const we of w.ex) {
     const ex = exOf(we);
-    t += `\n${ex.name}\n`;
+    t += `\n${exT(ex)}\n`;
     let n = 0;
-    for (const s of we.sets) t += `  ${s.k === 'n' ? ++n : s.k.toUpperCase()}. ${fmtSet(ex.type, s)}${s.rpe ? ' @' + fmtNum(s.rpe, 1) : ''}\n`;
-    if (we.notes) t += `  Note: ${we.notes}\n`;
+    for (const s of we.sets) t += `  ${s.k === 'n' ? ++n : s.k.toUpperCase()}. ${T(fmtSet(ex.type, s))}${s.rpe ? ' @' + fmtNum(s.rpe, 1) : ''}\n`;
+    if (we.notes) t += `  ${T('Note')}: ${we.notes}\n`;
   }
   return t;
 }
@@ -2111,24 +3881,24 @@ async function copyText(t) {
 /* ----- Exercises ----- */
 function exercisesView() {
   const h = `<input data-in="exq" placeholder="Search exercises…" value="${esc(state.exQ)}" autocomplete="off">
-    <div class="row mt"><select data-in="exmus" class="grow"><option value="">All muscles</option>${MUSCLES.map(m => `<option ${m === state.exMuscle ? 'selected' : ''}>${m}</option>`).join('')}</select>
-    <select data-in="exeq" class="grow"><option value="">All equipment</option>${EQUIP.map(m => `<option ${m === state.exEquip ? 'selected' : ''}>${m}</option>`).join('')}</select>
+    <div class="row mt"><select data-in="exmus" class="grow"><option value="">All muscles</option>${MUSCLES.map(m => `<option value="${m}" ${m === state.exMuscle ? 'selected' : ''}>${m}</option>`).join('')}</select>
+    <select data-in="exeq" class="grow"><option value="">All equipment</option>${EQUIP.map(m => `<option value="${m}" ${m === state.exEquip ? 'selected' : ''}>${m}</option>`).join('')}</select>
     <select data-in="exsort" class="grow"><option value="name" ${state.exSort === 'name' ? 'selected' : ''}>A–Z</option><option value="used" ${state.exSort === 'used' ? 'selected' : ''}>Most done</option><option value="recent" ${state.exSort === 'recent' ? 'selected' : ''}>Recent</option></select></div>
     <div id="exlist" class="mt">${exerciseList()}</div>`;
   return {title: 'Exercises', body: h, actions: `<button class="hbtn" data-a="newCustom" title="Create a custom exercise">＋ Custom</button>`};
 }
 function exerciseList() {
   const {count, last} = usageCounts();
-  const terms = state.exQ.toLowerCase().split(/\s+/).filter(Boolean);
-  let list = allExercises().filter(e => (!state.exMuscle || e.muscle === state.exMuscle) && (!state.exEquip || e.equip === state.exEquip) && terms.every(t => (e.name + ' ' + e.muscle + ' ' + e.equip).toLowerCase().includes(t)));
-  if (state.exSort === 'used') list.sort((a, b) => (count.get(b.id) || 0) - (count.get(a.id) || 0) || a.name.localeCompare(b.name));
-  else if (state.exSort === 'recent') list.sort((a, b) => (last.get(b.id) || 0) - (last.get(a.id) || 0) || a.name.localeCompare(b.name));
-  else list.sort((a, b) => a.name.localeCompare(b.name));
+  let list = allExercises().filter(e => (!state.exMuscle || e.muscle === state.exMuscle) && (!state.exEquip || e.equip === state.exEquip));
+  if (state.exSort === 'used') list.sort((a, b) => (count.get(b.id) || 0) - (count.get(a.id) || 0) || exT(a).localeCompare(exT(b)));
+  else if (state.exSort === 'recent') list.sort((a, b) => (last.get(b.id) || 0) - (last.get(a.id) || 0) || exT(a).localeCompare(exT(b)));
+  else list.sort((a, b) => exT(a).localeCompare(exT(b)));
+  list = searchEx(list, state.exQ);
   if (!list.length) return `<div class="empty">No exercises match. <button class="btn sm" data-a="newCustom">Create custom</button></div>`;
-  return `<div class="muted tiny mb">${list.length} exercises</div><div class="list">${list.map(e => `<div class="li tap" data-a="openEx" data-id="${esc(e.id)}"><div class="grow"><b>${esc(e.name)}</b>${e.custom ? ' <span class="badge ac">custom</span>' : ''}<div class="muted tiny">${esc(e.muscle)} · ${esc(e.equip)}</div></div>${count.get(e.id) ? `<span class="badge">${count.get(e.id)}×</span>` : ''}<span class="chev">›</span></div>`).join('')}</div>`;
+  return `<div class="muted tiny mb">${list.length} exercises</div><div class="list">${list.map(e => `<div class="li tap" data-a="openEx" data-id="${esc(e.id)}"><div class="grow"><b>${exN(e)}</b>${e.custom ? ' <span class="badge ac">custom</span>' : ''}<div class="muted tiny">${esc(e.muscle)} · ${esc(e.equip)}</div></div>${count.get(e.id) ? `<span class="badge">${count.get(e.id)}×</span>` : ''}<span class="chev">›</span></div>`).join('')}</div>`;
 }
 const CHART_METRICS = {
-  wr: [['e1','Est. 1RM'],['mw','Heaviest weight'],['vol','Session volume'],['mr','Most reps']],
+  wr: [['mw','Heaviest weight'],['vol','Session volume'],['mr','Most reps']],
   bw: [['mr','Most reps'],['tr','Total reps']], wbw: [['mw','Heaviest added'],['mr','Most reps'],['vol','Volume']],
   abw: [['ma','Least assistance'],['mr','Most reps']], time: [['mt','Longest']], dist: [['md','Distance'],['mt','Duration'],['pace','Pace']],
   wt: [['mw','Heaviest weight'],['mt','Longest']], wd: [['mw','Heaviest weight'],['md','Distance']]
@@ -2138,7 +3908,6 @@ function sessionMetric(type, sets, m) {
   if (!ws.length) return null;
   const mx = arr => { const a = arr.filter(isNum); return a.length ? Math.max(...a) : null; };
   switch (m) {
-    case 'e1': return mx(ws.map(s => e1rm(s.w, s.r) || null));
     case 'mw': return mx(ws.map(s => s.w));
     case 'vol': return ws.reduce((a, s) => a + setVol(type, s), 0) || null;
     case 'mr': return mx(ws.map(s => s.r));
@@ -2151,7 +3920,7 @@ function sessionMetric(type, sets, m) {
   return null;
 }
 function metricFmt(type, m, v) {
-  if (['e1','mw','ma'].includes(m)) return fmtNum(wToDisp(v), 1);
+  if (['mw','ma'].includes(m)) return fmtNum(wToDisp(v), 1);
   if (m === 'vol') return fmtBig(wToDisp(v));
   if (m === 'mt') return fmtDur(v);
   if (m === 'md') return type === 'wd' ? fmtNum(v, 0) + 'm' : fmtNum(dToDisp(v), 2);
@@ -2164,11 +3933,12 @@ function exDetailView(tv) {
   const pairs = exPairs(ex.id);
   const tab = tv.tab || 'summary';
   const pref = DB.exPrefs[ex.id] || {rest: null, note: ''}, lastN = lastExNote(ex.id);
-  let h = `<h2>${esc(ex.name)}</h2><p class="muted small">${esc(ex.muscle)} · ${esc(ex.equip)} · ${esc(TYPES[type].label)}${ex.custom ? ' · <span class="badge ac">custom</span>' : ''}</p>
-    ${ex.notes ? `<p class="small" style="white-space:pre-wrap">${esc(ex.notes)}</p>` : ''}
+  let h = `<h2>${exN(ex)}</h2><p class="muted small">${esc(ex.muscle)} · ${esc(ex.equip)} · ${esc(TYPES[type].label)}${ex.custom ? ' · <span class="badge ac">custom</span>' : ''}</p>
+    ${ex.notes ? `<p class="small" style="white-space:pre-wrap"><span class="nt">${esc(ex.notes)}</span></p>` : ''}
     ${noteLine('perm', pref.note, {act: `data-a="note" data-k="exp" data-id="${esc(ex.id)}"`})}${lastN ? noteLine('temp', lastN.text, {label: lastLabel(lastN)}) : ''}
     <div class="seg">${[['summary','Summary'],['history','History'],['chart','Chart']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="exTab" data-t="${k}">${l}</button>`).join('')}</div>`;
   if (tab === 'summary') {
+    if (!ex.missing) h += mediaCard(ex, tv);
     const rec = recordsFrom(pairs, type);
     const totalSets = pairs.reduce((a, p) => a + p.we.sets.filter(isWorking).length, 0);
     h += `<div class="stat-grid"><div class="stat"><b>${pairs.length}</b><span>Sessions</span></div><div class="stat"><b>${totalSets}</b><span>Working sets</span></div><div class="stat"><b>${pairs.length ? relDays(pairs[0].w.start) : '—'}</b><span>Last done</span></div></div>`;
@@ -2178,7 +3948,7 @@ function exDetailView(tv) {
     if (type === 'wr' && pairs.length) {
       const rm = {};
       for (const {w, we} of pairs) for (const s of we.sets) if (isWorking(s) && isNum(s.w) && isNum(s.r) && s.r >= 1 && s.r <= 15) for (let r = 1; r <= s.r; r++) if (!rm[r] || s.w > rm[r].w) rm[r] = {w: s.w, ts: w.start, exact: r === s.r};
-      h += `<div class="sec">Rep maxes</div><div class="card"><table class="t"><tr><th>Reps</th><th>Best weight</th><th>Date</th></tr>${[1,2,3,4,5,6,8,10,12,15].filter(r => rm[r]).map(r => `<tr><td>${r}RM</td><td><b>${fmtW(rm[r].w)}</b></td><td class="muted small">${fmtShortDate(rm[r].ts)}</td></tr>`).join('')}</table>
+      h += `<div class="sec">Rep maxes</div><div class="card"><table class="t"><tr><th>Reps</th><th>Best weight</th><th>Date</th></tr>${[1,2,3,4,5,6,8,10,12,15].filter(r => rm[r]).map(r => `<tr><td>${r} ${r === 1 ? 'rep' : 'reps'}</td><td><b>${fmtW(rm[r].w)}</b></td><td class="muted small">${fmtShortDate(rm[r].ts)}</td></tr>`).join('')}</table>
         <p class="muted tiny">Best weight lifted for at least that many reps.</p></div>`;
     }
     h += `<div class="sec">Permanent note${S().timer ? ' & rest' : ''}</div><div class="card"><div class="field"><label>📌 Permanent note (shown every time — seat height, grip…)</label><textarea data-in="exnote" data-id="${esc(ex.id)}" rows="${Math.max(2, noteRows(pref.note))}">${esc(pref.note)}</textarea></div>
@@ -2189,7 +3959,7 @@ function exDetailView(tv) {
     for (const {w, we} of pairs.slice(0, 200)) {
       let num = 0;
       h += `<div class="card tap" data-a="openW" data-id="${w.id}"><div class="row"><b class="grow">${fmtDate(w.start)}</b><span class="muted tiny">${esc(w.name)}</span></div><div class="mt">
-        ${we.sets.map(s => `<div class="setline"><span class="n">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span>${type === 'wr' && e1rm(s.w, s.r) ? `<span class="muted small">${fmtW(e1rm(s.w, s.r))}</span>` : ''}</div>`).join('')}
+        ${we.sets.map(s => `<div class="setline"><span class="n">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span></div>`).join('')}
         ${noteLine('temp', we.notes)}</div></div>`;
     }
   } else {
@@ -2274,7 +4044,7 @@ function statsView() {
   for (let i = 11; i >= 0; i--) {
     const s = startOfWeek(addDays(thisWeek, -7 * i)), e = startOfWeek(addDays(s, 7));
     const wws = DB.workouts.filter(w => w.start >= s && w.start < e);
-    weeks.push({label: fmtShortDate(s).replace(/\s.*/, '') + '/' + (new Date(s).getMonth() + 1), n: wws.length, vol: wws.reduce((a, w) => a + workoutStats(w).vol, 0)});
+    weeks.push({label: new Date(s).getDate() + '/' + (new Date(s).getMonth() + 1), n: wws.length, vol: wws.reduce((a, w) => a + workoutStats(w).vol, 0)});
   }
   let h = `<div class="chips mb">${[['7','7 days'],['30','30 days'],['90','90 days'],['365','Year'],['all','All time']].map(([k, l]) => `<button class="chip ${k === p ? 'on' : ''}" data-a="statsP" data-p="${k}">${l}</button>`).join('')}</div>
     <div class="stat-grid"><div class="stat"><b>${ws.length}</b><span>Workouts</span></div><div class="stat"><b>${fmtDurLong(dur)}</b><span>Time trained</span></div><div class="stat"><b>${compactNum(wToDisp(vol))}</b><span>Volume (${S().unit})</span></div>
@@ -2287,10 +4057,10 @@ function statsView() {
   const mmax = mlist.length ? mlist[0][1] : 1;
   h += `<div class="sec">Sets per muscle (period)</div><div class="card">${mlist.length ? mlist.map(([m, n]) => `<div class="hbar"><span class="lb">${esc(m)}</span><span class="tr"><i style="width:${n / mmax * 100}%"></i></span><span class="vl">${n}</span></div>`).join('') : '<div class="muted small">No sets in this period.</div>'}</div>`;
   const elist = [...exs.entries()].filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  if (elist.length) h += `<div class="sec">Top exercises (sets)</div><div class="list">${elist.map(([id, n]) => `<div class="li tap" data-a="openEx" data-id="${esc(id)}"><span class="grow">${esc((exById(id) || {name: 'Unknown'}).name)}</span><span class="badge">${n} sets</span><span class="chev">›</span></div>`).join('')}</div>`;
+  if (elist.length) h += `<div class="sec">Top exercises (sets)</div><div class="list">${elist.map(([id, n]) => `<div class="li tap" data-a="openEx" data-id="${esc(id)}"><span class="grow">${exN(exById(id) || {name: T('Unknown')})}</span><span class="badge">${n} sets</span><span class="chev">›</span></div>`).join('')}</div>`;
   const prs = [];
   for (const w of DB.workouts.filter(w => w.start >= Date.now() - 30 * DAY).slice(0, 20)) for (const pr of workoutPRs(w)) prs.push(Object.assign({ts: w.start, wid: w.id}, pr));
-  h += `<div class="sec">PRs in the last 30 days</div>${prs.length ? `<div class="list">${prs.slice(0, 25).map(p => `<div class="li tap" data-a="openW" data-id="${p.wid}"><span class="grow">🏅 <b>${esc(p.name)}</b><div class="muted tiny">${REC[p.key].label} · ${fmtShortDate(p.ts)}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type))}</b></div>`).join('')}</div>` : `<div class="card muted small">No PRs yet in the last 30 days. Go get one.</div>`}`;
+  h += `<div class="sec">PRs in the last 30 days</div>${prs.length ? `<div class="list">${prs.slice(0, 25).map(p => `<div class="li tap" data-a="openW" data-id="${p.wid}"><span class="grow">🏅 <b>${exN(exOf(p))}</b><div class="muted tiny">${REC[p.key].label} · ${fmtShortDate(p.ts)}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type))}</b></div>`).join('')}</div>` : `<div class="card muted small">No PRs yet in the last 30 days. Go get one.</div>`}`;
   return {title: 'Stats', body: h};
 }
 
@@ -2299,7 +4069,7 @@ function moreView() {
   const item = (a, icon, l, sub, extra = '') => `<div class="li tap" data-a="${a}" ${extra}><span style="font-size:20px;width:28px;text-align:center">${icon}</span><div class="grow"><b>${l}</b>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div><span class="chev">›</span></div>`;
   const h = `<div class="sec">Tracking</div><div class="list">${item('go', '📈', 'Progress', 'Which lifts are moving, sets per muscle', 'data-v="progress"')}${item('go', '🔁', 'Split cycle', 'Suggests your next workout', 'data-v="cycle"')}${item('go', '⚖️', 'Body measurements', 'Body weight, body fat, tape measurements', 'data-v="body"')}</div>
     <div class="sec">Tools</div><div class="list">${item('go', '🧮', '1RM calculator', 'Estimate max & training percentages', 'data-v="tool" data-t="1rm"')}${item('go', '🏋️', 'Plate calculator', 'What to load on each side', 'data-v="tool" data-t="plates"')}${item('go', '🔥', 'Warm-up calculator', 'Ramp-up sets to a working weight', 'data-v="tool" data-t="warmup"')}${item('go', '⏱️', 'Rest timer', 'Standalone countdown', 'data-v="tool" data-t="timer"')}</div>
-    <div class="sec">App</div><div class="list">${isInstalled() ? '' : item('install', '📲', 'Install app', 'Add IronLog to your home screen')}${item('go', '⚙️', 'Settings', 'Units, timer, plates, theme', 'data-v="settings"')}${item('go', '💾', 'Backup & data', 'Export, import, CSV, reset', 'data-v="data"')}${item('go', 'ℹ️', 'About', 'IronLog v' + APP_VERSION, 'data-v="about"')}</div>`;
+    <div class="sec">App</div><div class="list">${isInstalled() ? '' : item('install', '📲', 'Install app', 'Add IronLog to your home screen')}${item('go', '⚙️', 'Settings', 'Language, units, timer, plates, theme', 'data-v="settings"')}${item('go', '💾', 'Backup & data', 'Export, import, CSV, reset', 'data-v="data"')}${item('go', 'ℹ️', 'About', 'IronLog v' + APP_VERSION, 'data-v="about"')}</div>`;
   return {title: 'More', body: h};
 }
 const BODY_TYPES = {weight: ['Body weight', 'w'], bf: ['Body fat', 'pct'], waist: ['Waist', 'len'], chest: ['Chest', 'len'], shoulders: ['Shoulders', 'len'], arms: ['Arms', 'len'],
@@ -2398,7 +4168,7 @@ function settingsView() {
   const s = S(), u = s.unit;
   const sel = (k, opts) => `<select data-in="sets" data-k="${k}" style="width:auto">${opts.map(([v, l]) => `<option value="${v}" ${String(s[k]) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const row = (l, sub, ctl) => `<div class="li"><div class="grow"><b>${l}</b>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${ctl}</div>`;
-  const h = `<div class="sec">Units</div><div class="list">${row('Weight', 'All data converts automatically', sel('unit', [['kg', 'kg'], ['lb', 'lb']]))}${row('Distance', '', sel('dist', [['km', 'km'], ['mi', 'miles']]))}${row('Body measurements', '', sel('len', [['cm', 'cm'], ['in', 'inches']]))}${row('Week starts on', 'Used for streaks & weekly stats', sel('weekStart', [[6, 'Saturday'], [0, 'Sunday'], [1, 'Monday']]))}</div>
+  const h = `<div class="list">${row('Language', '', sel('lang', [['en', 'English'], ['ar', 'العربية']]))}</div><div class="sec">Units</div><div class="list">${row('Weight', 'All data converts automatically', sel('unit', [['kg', 'kg'], ['lb', 'lb']]))}${row('Distance', '', sel('dist', [['km', 'km'], ['mi', 'miles']]))}${row('Body measurements', '', sel('len', [['cm', 'cm'], ['in', 'inches']]))}${row('Week starts on', 'Used for streaks & weekly stats', sel('weekStart', [[6, 'Saturday'], [0, 'Sunday'], [1, 'Monday']]))}</div>
     <div class="sec">Rest timer</div><div class="list">${row('Rest timer', s.timer ? '' : 'Off: no timer starts during workouts', sw('timer', s.timer))}${s.timer ? row('Start after each set', 'When you check off a set', sw('autoRest', s.autoRest)) + row('Sound', '', sw('sound', s.sound)) + row('Vibration', '', sw('vibrate', s.vibrate)) + row('Default rest', 'Per-exercise rest overrides this', `<input data-in="setrest" value="${fmtDur(s.rest)}" style="width:80px;text-align:center" inputmode="text">`) : ''}</div>
     <div class="sec">Workout</div><div class="list">${row('RPE column', 'Rate of perceived exertion per set', sw('rpe', s.rpe))}${row('Keep screen on', 'During a workout (if the browser allows)', sw('wake', s.wake))}</div>
     <div class="sec">Barbell & plates (${u})</div><div class="list">${row('Bar weight', '', `<input data-in="setbar" value="${fmtNum(s.bar[u])}" style="width:80px;text-align:center" inputmode="decimal">`)}
@@ -2413,7 +4183,7 @@ function dataView() {
   let corrupt = [];
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(STORE_KEY + '.corrupt.')) corrupt.push(k); } } catch (e) {}
   const h = `<div class="card"><div class="kv"><span>Workouts</span><b>${DB.workouts.length}</b></div><div class="kv"><span>Routines</span><b>${DB.templates.length}</b></div><div class="kv"><span>Custom exercises</span><b>${DB.custom.length}</b></div>
-    <div class="kv"><span>Body entries</span><b>${DB.body.length}</b></div><div class="kv"><span>Storage used</span><b>${fmtNum(size / 1024, 0)} KB of ~5000 KB</b></div></div>
+    <div class="kv"><span>Body entries</span><b>${DB.body.length}</b></div><div class="kv"><span>Own pictures</span><b>${Object.keys(PICS).length}</b></div><div class="kv"><span>Storage used</span><b>${fmtNum(size / 1024, 0)} KB of ~5000 KB</b></div></div>
     <p class="muted small">Your data lives only on this device, inside this browser. Clearing the browser's site data deletes it. <b>Export a backup regularly</b> and keep it somewhere safe.</p>
     <div class="sec">Backup</div><div class="list">
     <div class="li tap" data-a="exportJSON"><span class="grow"><b>Export backup file (.json)</b><div class="muted tiny">Everything — re-importable</div></span><span class="chev">›</span></div>
@@ -2433,7 +4203,7 @@ function aboutView() {
   const h = `<div style="text-align:center;padding:20px 0"><div style="font-size:54px">🏋️</div><h2>IronLog</h2><p class="muted">Version ${APP_VERSION} · data schema ${SCHEMA}</p></div>
     <div class="card"><div class="kv"><span>Exercises in library</span><b>${BUILTIN.length} + ${DB.custom.filter(c => !c.archived).length} custom</b></div><div class="kv"><span>Workouts logged</span><b>${DB.workouts.length}</b></div>
     <div class="kv"><span>Lifetime volume</span><b>${fmtBig(wToDisp(total))} ${S().unit}</b></div><div class="kv"><span>Using since</span><b>${fmtDate(DB.created)}</b></div></div>
-    <p class="muted small">Works fully offline. No accounts, no tracking, no network requests. Estimated 1RM uses the Epley formula (calculator averages Epley, Brzycki and Lombardi). Warm-up sets are excluded from records and volume.</p>`;
+    <p class="muted small">Works fully offline. No accounts, no tracking, no network requests. YouTube links you add open outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.</p>`;
   return {title: 'About', back: true, body: h};
 }
 function download(name, text, mime) {
@@ -2445,15 +4215,15 @@ function download(name, text, mime) {
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
 }
 const stamp = () => toDateInput(Date.now());
-function backupText() { saveNow(); return JSON.stringify(Object.assign({app: 'IronLog', exported: new Date().toISOString(), appVersion: APP_VERSION}, DB)); }
+function backupText() { saveNow(); return JSON.stringify(Object.assign({app: 'IronLog', exported: new Date().toISOString(), appVersion: APP_VERSION}, DB, Object.keys(PICS).length ? {pics: PICS} : {})); }
 function csvText() {
   const q = v => { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const rows = [['Date', 'Time', 'Workout', 'Exercise', 'Muscle', 'Set', 'Set type', `Weight (${S().unit})`, 'Reps', `Distance (${S().dist}; m for carries)`, 'Duration (s)', 'RPE', 'Est. 1RM', 'Exercise notes', 'Workout notes']];
+  const rows = [['Date', 'Time', 'Workout', 'Exercise', 'Muscle', 'Set', 'Set type', `Weight (${S().unit})`, 'Reps', `Distance (${S().dist}; m for carries)`, 'Duration (s)', 'RPE', 'Exercise notes', 'Workout notes'].map(T)];
   for (const w of DB.workouts.slice().reverse()) for (const we of w.ex) {
     const ex = exOf(we); let n = 0;
-    for (const s of we.sets) rows.push([toDateInput(w.start), fmtTime(w.start), w.name, ex.name, ex.muscle, s.k === 'n' ? ++n : s.k.toUpperCase(), KIND[s.k],
+    for (const s of we.sets) rows.push([toDateInput(w.start), fmtTime(w.start), T(w.name), exT(ex), T(ex.muscle), s.k === 'n' ? ++n : s.k.toUpperCase(), T(KIND[s.k]),
       s.w != null ? fmtNum(wToDisp(s.w)) : '', nz(s.r, ''), s.d != null ? (ex.type === 'wd' ? fmtNum(s.d, 1) : fmtNum(dToDisp(s.d), 3)) : '', nz(s.t, ''), nz(s.rpe, ''),
-      ex.type === 'wr' && e1rm(s.w, s.r) ? fmtNum(wToDisp(e1rm(s.w, s.r)), 1) : '', we.notes, w.notes]);
+      we.notes, w.notes]);
   }
   return '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
 }
@@ -2481,6 +4251,7 @@ async function importData(text) {
     toast(`Merged ${n} new item${n === 1 ? '' : 's'}`);
   }
   rebuildExMap(); applyTheme(); saveNow(); render();
+  if (obj.pics && typeof obj.pics === 'object') for (const [k, v] of Object.entries(obj.pics)) if (isPic(v) && (r === 'replace' || !PICS[k]) && !(await setPic(k, v))) return;
   if (r === 'replace') toast('Data replaced');
 }
 
@@ -2506,10 +4277,10 @@ const A = {
   startEmpty: () => beginWorkout({id: uid(), name: '', start: Date.now(), end: null, notes: '', ex: []}),
   startTpl: el => { const t = DB.templates.find(x => x.id === el.dataset.id); if (t) beginWorkout(newWorkoutFrom(t)); },
   newTpl: () => pushView({v: 'presets'}),
-  presetG: el => { topView().g = el.dataset.g; render(); const c = $('.chip.on[data-a=presetG]'), r = c.parentNode; r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.offsetWidth) / 2; },
+  presetG: el => { topView().g = el.dataset.g; render(); const c = $('.chip.on[data-a=presetG]'), r = c.parentNode; const x = c.getBoundingClientRect(), y = r.getBoundingClientRect(); r.scrollLeft += x.left + x.width / 2 - y.left - y.width / 2; },
   preset: el => {
     const p = PRESETS[el.dataset.n], have = presetTpl(p);
-    openModal(`<h3>${esc(p.name)}</h3>${p.sub ? `<p class="muted small" style="margin-top:0">${esc(p.sub)}</p>` : ''}${p.ex.map(x => `<div class="kv"><span>${esc(x.name)}</span><b style="white-space:nowrap">${x.sets} × ${esc(x.reps)}</b></div>`).join('')}
+    openModal(`<h3>${esc(p.name)}</h3>${p.sub ? `<p class="muted small" style="margin-top:0">${esc(p.sub)}</p>` : ''}${p.ex.map(x => `<div class="kv"><span>${exN(presetEx(x.name))}</span><b style="white-space:nowrap">${x.sets} × ${esc(x.reps)}</b></div>`).join('')}
       <div class="btns mt2"><button class="btn" data-a="closeModal">Close</button>${have ? '' : `<button class="btn pri" data-a="presetAdd" data-n="${el.dataset.n}">Add routine</button>`}</div>`);
   },
   presetAdd: el => { addPreset(PRESETS[el.dataset.n]); save(); closeModal(); render(); toast('Added to your routines'); },
@@ -2748,13 +4519,26 @@ const A = {
   exTab: el => { topView().tab = el.dataset.t; render(); },
   exMetric: el => { topView().metric = el.dataset.m; render(); },
   exRange: el => { topView().range = el.dataset.r; render(); },
+  exMedia: el => { topView().media = el.dataset.m; render(); },
+  exPicDel: async () => { if (await setPic(topView().id, null)) toast('Picture removed'); render(); },
+  exYt: async () => {
+    const tv = topView(), old = (DB.exPrefs[tv.id] || {}).yt || '';
+    const v = await askInput('YouTube link', {label: 'Paste a YouTube link. Leave it empty to remove it.', value: old, placeholder: 'https://youtu.be/…', inputmode: 'url'});
+    if (v == null) return;
+    const yt = ytUrl(v);
+    if (v.trim() && !yt) return toast('That is not a YouTube video link', true);
+    DB.exPrefs[tv.id] = Object.assign({rest: null, note: ''}, DB.exPrefs[tv.id], {yt});
+    tv.media = yt ? 'yt' : 'pic';
+    save(); render();
+    if (yt !== old) toast(yt ? 'Link saved' : 'Link removed');
+  },
   newCustom: async () => { const ex = await customExerciseForm(null, state.exQ); if (ex) render(); },
   editCustom: async el => { const ex = DB.custom.find(x => x.id === el.dataset.id); if (ex && await customExerciseForm(ex)) render(); },
   delCustom: async el => {
     const ex = DB.custom.find(x => x.id === el.dataset.id); if (!ex) return;
     const used = exPairs(ex.id).length || DB.templates.some(t => t.ex.some(we => we.exId === ex.id)) || (DB.active && DB.active.ex.some(we => we.exId === ex.id));
     if (!(await confirmDlg('Delete exercise?', used ? `${ex.name} is used in your history or routines. It will be hidden from lists, but past workouts keep it.` : `${ex.name} will be deleted.`, 'Delete', true))) return;
-    if (used) ex.archived = true; else DB.custom = DB.custom.filter(x => x !== ex);
+    if (used) ex.archived = true; else { DB.custom = DB.custom.filter(x => x !== ex); if (PICS[ex.id]) setPic(ex.id, null); }
     rebuildExMap(); save(); goBack();
   },
   statsP: el => { state.statsPeriod = el.dataset.p; render(); },
@@ -2800,7 +4584,9 @@ const A = {
     if (v == null) return;
     if (v.trim() !== 'DELETE') return toast('Not deleted', true);
     try { localStorage.setItem(BACKUP_KEY, JSON.stringify(DB)); } catch (e) {}
-    DB = defaultDB(); rebuildExMap(); applyTheme(); saveNow(); loadError = null; setTab('workout'); toast('All data deleted');
+    const lang = S().lang;
+    DB = defaultDB(); S().lang = lang; rebuildExMap(); applyTheme(); saveNow(); loadError = null; setTab('workout');
+    for (const k of Object.keys(PICS)) await setPic(k, null); toast('All data deleted');
   }
 };
 function fixSupersets(w) {
@@ -2857,6 +4643,12 @@ const INH = {
   exeq: (el, c) => { if (!c) return; state.exEquip = el.value; $('#exlist').innerHTML = exerciseList(); },
   exsort: (el, c) => { if (!c) return; state.exSort = el.value; $('#exlist').innerHTML = exerciseList(); },
   exnote: el => { const id = el.dataset.id; DB.exPrefs[id] = Object.assign({rest: null, note: ''}, DB.exPrefs[id], {note: el.value}); save(); },
+  expic: async (el, commit) => {
+    const f = commit && el.files && el.files[0], id = el.dataset.id; if (!f) return;
+    const p = await readPic(f), tv = topView();
+    if (p && await setPic(id, p)) { if (tv) tv.media = 'pic'; toast('Picture saved'); }
+    render();
+  },
   exrest: (el, commit) => {
     if (!commit) return;
     const id = el.dataset.id, v = el.value.trim();
@@ -2867,14 +4659,14 @@ const INH = {
     el.value = sec != null ? fmtDur(sec) : '';
     save(); toast('Saved');
   },
-  sets: (el, c) => { if (!c) return; const k = el.dataset.k; S()[k] = k === 'weekStart' ? Number(el.value) : el.value; if (k === 'theme') applyTheme(); save(); render(); },
+  sets: (el, c) => { if (!c) return; const k = el.dataset.k; S()[k] = k === 'weekStart' ? Number(el.value) : el.value; if (k === 'theme' || k === 'lang') applyTheme(); save(); render(); },
   setb: (el, c) => { if (!c) return; S()[el.dataset.k] = el.checked; save(); if (el.dataset.k === 'wake') wakeLock(el.checked); if (el.dataset.k === 'timer') { if (!el.checked) DB.timer = null; save(); render(); } },
   setrest: (el, c) => { if (!c) return; const s = parseDur(el.value, 's'); if (s == null || s > 3600) { el.value = fmtDur(S().rest); return toast('Invalid time', true); } S().rest = s; el.value = fmtDur(s); save(); toast('Saved'); },
   setbar: (el, c) => { if (!c) return; const n = parseNum(el.value); if (n == null || n < 0 || n > 200) { el.value = fmtNum(S().bar[S().unit]); return toast('Invalid weight', true); } S().bar[S().unit] = n; save(); toast('Saved'); },
   setinc: (el, c) => { if (!c) return; const n = parseNum(el.value); if (n == null || n <= 0 || n > 50) { el.value = fmtNum(S().inc[S().unit]); return toast('Invalid increment', true); } S().inc[S().unit] = n; save(); toast('Saved'); },
   setplates: (el, c) => {
     if (!c) return;
-    const arr = el.value.split(/[,;\s]+/).map(parseNum).filter(n => n != null && n > 0 && n < 200);
+    const arr = el.value.split(/[,;،؛\s]+/).map(parseNum).filter(n => n != null && n > 0 && n < 200);
     if (!arr.length) { el.value = S().plates[S().unit].map(p => fmtNum(p)).join(', '); return toast('Enter at least one plate', true); }
     S().plates[S().unit] = [...new Set(arr)].sort((a, b) => b - a);
     el.value = S().plates[S().unit].map(p => fmtNum(p)).join(', '); save(); toast('Saved');
@@ -2913,6 +4705,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('focusin', e => { const el = e.target; if (el.matches && el.matches('.srow input')) setTimeout(() => { try { el.select(); } catch (x) {} }, 0); });
 function applyTheme() {
+  applyLang();
   const t = S().theme;
   const dark = t === 'auto' ? !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) : t !== 'light';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -2952,6 +4745,7 @@ applyTheme();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if (DB.active) wakeLock(true);
 render(true);
+loadPics();
 /* offline cache when served over http(s); opening the file directly still works without it */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>

@@ -2,6 +2,13 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.18.0
+- **No estimated PRs:** records, trophies, charts, history and progress use only weights and reps really lifted. The estimate stays in the 1RM calculator.
+- **Arabic:** Settings → Language. Covers the whole app, right to left; exercises show the Arabic name with the English name small underneath.
+- **Smarter exercise search:** any word order, other common names, typos, English and Arabic.
+- **Pictures:** a drawing for every built-in exercise, saved in the app. Own pictures can be added to any exercise and are included in the backup file.
+- **YouTube link** per exercise, with a switch between picture and video. The video opens in YouTube and needs internet.
+
 ## Done in 4.17.0
 - **Custom button hidden on iPhone:** dialogs now fit the visible part of the screen, below the status bar and above the keyboard.
 - **Older devices:** no longer needs recent browser features.

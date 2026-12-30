@@ -1,5 +1,5 @@
 /* IronLog offline cache. Bump CACHE when any listed file changes. */
-const CACHE = 'ironlog-v4.17.1';
+const CACHE = 'ironlog-v4.18.0';
 const FILES = ['./', './index.html', './IronLog.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
