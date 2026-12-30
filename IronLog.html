@@ -205,6 +205,7 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
 .fig .fm{stroke:var(--ac)}.fig circle.fm{fill:var(--ac);stroke:none}
 .fig .fl{stroke:var(--tx3);opacity:.55}.fig .fp{stroke:#4a5468}.fig .fd{stroke:#5a6272}.fig .fe{fill:#5a6272}.fig .fw{fill:#39414f;stroke:#6b7383;stroke-width:2}
 .fig .fc{stroke:var(--tx3)}.fig .fb{stroke:var(--blue)}.fig .fr{stroke:#5a6272;stroke-width:4}.fig .fa{stroke:var(--tx3);stroke-width:2.5}
+.pho .mypic{width:100%;object-fit:contain}.pho .mypic[src$=png]{background:#fff}.pho .alt,.pho.bad .mypic,.pho.bad p{display:none}.pho.bad .alt{display:block}
 .mypic{display:block;max-width:100%;max-height:320px;margin:0 auto;border-radius:10px}
 /* Arabic: right to left, exercise names with the English small underneath */
 .en{display:block;font-size:11px;font-weight:500;color:var(--tx2);direction:ltr;text-align:right;line-height:1.3}
@@ -237,7 +238,7 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.18.0';
+const APP_VERSION = '4.19.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1393,14 +1394,177 @@ function ytUrl(s) {
   const t = /[?&](?:t|start)=(\d+)/.exec(m[2]);
   return 'https://youtu.be/' + m[1] + (t ? '?t=' + t[1] : '');
 }
+/* ---------------- exercise pictures ----------------
+   Files in pics/, saved for offline use by sw.js. Line: file (.png unless given), then the exercises it is used for if not the same name.
+   PHOBY has the author, licence and source of each photo; everything else is by Everkinetic. Same list in pics/CREDITS.md. */
+const PHO = {};
+`alternating-dumbbell-curl
+arnold-press
+back-extension|back-extension,weighted-back-extension
+back-squat|back-squat,low-bar-squat,pause-squat
+band-curl
+barbell-bulgarian-split-squat
+barbell-curl
+barbell-lunge
+barbell-row
+barbell-shrug
+bench-dip
+bench-press|bench-press,paused-bench-press
+bicycle-crunch
+bodyweight-glute-bridge
+box-jump.jpg
+box-squat
+burpee.jpg
+cable-crossover|cable-crossover,high-to-low-cable-fly
+cable-curl
+cable-front-raise
+cable-hip-adduction
+cable-kickback
+cable-rear-delt-fly
+cable-shrug
+cable-upright-row
+chest-dip|chest-dip,weighted-chest-dip
+chest-press-machine
+chin-up|chin-up,weighted-chin-up
+close-grip-bench-press
+close-grip-lat-pulldown
+concentration-curl
+cross-body-hammer-curl
+crunch
+deadlift|deadlift,paused-deadlift
+decline-bench-press
+decline-chest-press-machine
+decline-dumbbell-press
+decline-push-up
+decline-sit-up|decline-sit-up,weighted-decline-sit-up
+diamond-push-up
+donkey-calf-raise
+drag-curl
+dumbbell-bench-press
+dumbbell-curl
+dumbbell-fly
+dumbbell-kickback
+dumbbell-preacher-curl
+dumbbell-pullover
+dumbbell-romanian-deadlift
+dumbbell-row|dumbbell-row,kroc-row
+dumbbell-shoulder-press|dumbbell-shoulder-press,seated-dumbbell-press
+dumbbell-shrug
+dumbbell-skull-crusher
+dumbbell-wrist-curl.jpg
+ez-bar-curl
+front-raise
+front-squat
+good-morning
+hack-squat
+hammer-curl
+handstand-push-up.jpg
+hip-abduction-machine
+hip-adduction-machine
+incline-bench-press
+incline-chest-press-machine
+incline-dumbbell-curl
+incline-dumbbell-fly
+incline-dumbbell-press
+inverted-row
+jm-press
+kettlebell-swing.jpg
+l-sit.jpg
+lat-pulldown|lat-pulldown,wide-grip-lat-pulldown
+lateral-raise
+leg-extension
+leg-press-calf-raise
+leg-press
+lying-leg-curl
+lying-leg-raise
+machine-bicep-curl
+machine-dip
+machine-preacher-curl
+machine-shoulder-press
+machine-triceps-extension
+muscle-up.jpg
+neutral-grip-pull-up
+overhead-cable-curl
+overhead-dumbbell-triceps-extension
+overhead-press.jpg
+overhead-squat
+pec-deck
+pistol-squat.jpg
+plank.jpg
+preacher-curl
+pull-up|pull-up,weighted-pull-up
+push-up
+rear-delt-fly
+reverse-grip-lat-pulldown
+reverse-grip-pushdown
+reverse-lunge
+romanian-deadlift
+rope-hammer-curl
+rope-pushdown
+seated-barbell-press
+seated-cable-row
+seated-calf-raise
+seated-leg-curl
+side-plank
+single-arm-cable-pushdown
+sissy-squat
+sit-up.jpg
+skull-crusher
+sled-pull.jpg
+smith-machine-bench-press
+smith-machine-incline-press
+smith-machine-shrug
+smith-machine-squat
+spider-curl
+standing-calf-raise
+standing-leg-curl
+step-up
+straight-arm-pulldown
+superman
+t-bar-row
+tate-press
+thruster.jpg
+triceps-dip|triceps-dip,weighted-triceps-dip
+triceps-pushdown
+turkish-get-up.jpg
+upright-row
+walking-lunge
+yates-row
+zercher-squat
+zottman-curl`.split('\n').forEach(l => { const [f, ids] = l.split('|'), file = /\./.test(f) ? f : f + '.png'; (ids || f.replace(/\.\w+$/, '')).split(',').forEach(x => { PHO['b_' + x] = file; }); });
+const PHOBY = {
+  "overhead-press.jpg":["Nenad Stojkovic","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Attractive_sporty_woman_doing_overhead_press_in_gym_with_barbell.jpg"],
+  "thruster.jpg":["Brad Greenlee","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2008_CrossFit_Games_-_Thrusters.jpg"],
+  "burpee.jpg":["Taco fleur","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:CrossFit_Burpee_5_Thrust.jpg"],
+  "box-jump.jpg":["Rose Physical Therapy Group from United States","CC BY 2.0","https://commons.wikimedia.org/wiki/File:District_Crossfit_Class_Warfare-47_(14973829717).jpg"],
+  "dumbbell-wrist-curl.jpg":["BruceBlaus","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Exercise_Wrist_Curls.png"],
+  "l-sit.jpg":["Anthony Topper","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Annie_Thorisdottir_does_an_l-sit.jpg"],
+  "handstand-push-up.jpg":["U.S. Air Force photo by Senior Airman Stephanie Rubi","Public domain","https://commons.wikimedia.org/wiki/File:Handstand_pushup.jpg"],
+  "pistol-squat.jpg":["Jgcastor","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Pistol-squat.jpg"],
+  "plank.jpg":["Jaykayfit","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Plank.jpg"],
+  "sit-up.jpg":["Mahdi Mousavi","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sit-up_by_Saman_Sarabi_(down).jpg"],
+  "sled-pull.jpg":["U.S. Army photo by Sean Kimmons","Public domain","https://commons.wikimedia.org/wiki/File:Army_Combat_Fitness_Test_sled_drag.jpg"],
+  "turkish-get-up.jpg":["robertwilson009","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Turkish_Get_Up.jpg"],
+  "muscle-up.jpg":["WILLIAM ISMAEL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:MUSCLE_UP.jpg"],
+  "kettlebell-swing.jpg":["Taco fleur","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kettlebell_swing_with_arms_fully_extended.jpg"]
+};
+const EVERK = ['Everkinetic', 'CC BY-SA 4.0', 'https://github.com/everkinetic/data'];
+const licUrl = l => { const m = /^CC BY(-SA)? ([\d.]+)/.exec(l); return m ? `https://creativecommons.org/licenses/by${m[1] ? '-sa' : ''}/${m[2]}/` : /^CC0/.test(l) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
+const phoCredit = f => { const [by, lic, page] = PHOBY[f] || EVERK, u = licUrl(lic), a = (h, t) => `<a class="nt" href="${esc(h)}" target="_blank" rel="noopener" style="color:inherit"><bdi>${esc(t)}</bdi></a>`; return a(page, by) + ' · ' + (u ? a(u, lic) : 'Public domain'); };
+/* if the picture file can't be loaded (e.g. IronLog.html copied on its own) the drawing is shown instead */
+const phoFig = (ex, f, fig) => `<div class="pho"><img class="mypic" src="pics/${f}" alt="${esc(ex.name)}" onerror="this.parentNode.classList.add('bad')"><p class="muted tiny" style="text-align:center;margin:6px 0 0"><span>Picture:</span> ${phoCredit(f)}</p><div class="alt">${fig}</div></div>`;
+
+/* a YouTube search for any exercise, custom ones by their own name */
+const ytFind = ex => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(isAr() ? 'شرح تمرين ' + ex.name : ex.name + ' exercise how to');
 function mediaCard(ex, tv) {
   const own = PICS[ex.id], fig = own ? '' : ex.builtin ? FIG(ex) : '', yt = (DB.exPrefs[ex.id] || {}).yt || '';
   const vid = yt && (tv.media ? tv.media === 'yt' : !own && !fig);
   const picBtn = `<label class="btn sm">📷 ${own ? 'Change picture' : ex.builtin ? 'Use my own picture' : 'Add picture'}<input type="file" accept="image/*" data-in="expic" data-id="${esc(ex.id)}" style="display:none"></label>`;
   return `<div class="card">${yt ? `<div class="seg">${[['pic', 'Picture'], ['yt', 'Video']].map(([k, l]) => `<button class="${(k === 'yt') === !!vid ? 'on' : ''}" data-a="exMedia" data-m="${k}">${l}</button>`).join('')}</div>` : ''}
     ${vid ? `<a class="btn block" href="${esc(yt)}" target="_blank" rel="noopener" style="padding:26px 14px;color:inherit;text-decoration:none">▶ Watch on YouTube</a><p class="muted tiny" style="text-align:center;margin:6px 0 0">Opens YouTube, so it needs internet.</p>`
-      : own ? `<img class="mypic" src="${esc(own)}" alt="${esc(ex.name)}">` : fig ? fig + `<p class="muted tiny" style="text-align:center;margin:6px 0 0">Working muscle in orange</p>` : '<div class="empty" style="padding:14px 10px">No picture yet.</div>'}
-    <div class="btns mt">${vid ? '<button class="btn sm" data-a="exYt">Change or remove link</button>' : picBtn + (own ? `<button class="btn sm danger" data-a="exPicDel">${ex.builtin ? 'Use the drawing' : 'Remove picture'}</button>` : '') + (yt ? '' : '<button class="btn sm" data-a="exYt">▶ Add YouTube link</button>')}</div></div>`;
+      : own ? `<img class="mypic" src="${esc(own)}" alt="${esc(ex.name)}">` : fig && PHO[ex.id] ? phoFig(ex, PHO[ex.id], fig) : fig ? fig + `<p class="muted tiny" style="text-align:center;margin:6px 0 0">Working muscle in orange</p>` : '<div class="empty" style="padding:14px 10px">No picture yet.</div>'}
+    <div class="btns mt">${vid ? '<button class="btn sm" data-a="exYt">Change or remove link</button>' : picBtn + (own ? `<button class="btn sm danger" data-a="exPicDel">${PHO[ex.id] ? 'Use the app\'s picture' : ex.builtin ? 'Use the drawing' : 'Remove picture'}</button>` : '') + (yt ? '' : '<button class="btn sm" data-a="exYt">Add YouTube link</button>')}</div>
+    ${yt ? '' : `<a class="btn block mt" href="${esc(ytFind(ex))}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">▶ Find on YouTube</a><p class="muted tiny" style="text-align:center;margin:6px 0 0">Opens YouTube, so it needs internet.</p>`}</div>`;
 }
 
 /* ---------------- Arabic ----------------
@@ -1979,7 +2143,7 @@ Exercises in library|التمارين في المكتبة
 Workouts logged|الحصص المسجلة
 Lifetime volume|الحجم الكلي
 Using since|تستخدمه منذ
-Works fully offline. No accounts, no tracking, no network requests. YouTube links you add open outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.|يعمل بالكامل بدون إنترنت. لا حسابات ولا تتبع ولا اتصال بالشبكة. روابط YouTube التي تضيفها تُفتح خارج التطبيق. أقصى وزن مقدّر (1RM) يظهر فقط في الحاسبة، وهو متوسط معادلات Epley وBrzycki وLombardi. لا تدخل مجموعات الإحماء في الأرقام القياسية أو الحجم.
+Works fully offline. No accounts, no tracking, no network requests. YouTube opens outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.|يعمل بالكامل بدون إنترنت. لا حسابات ولا تتبع ولا اتصال بالشبكة. يُفتح YouTube خارج التطبيق. أقصى وزن مقدّر (1RM) يظهر فقط في الحاسبة، وهو متوسط معادلات Epley وBrzycki وLombardi. لا تدخل مجموعات الإحماء في الأرقام القياسية أو الحجم.
 That is not valid JSON|هذا ليس ملف JSON صالحًا
 No workouts list found — is this an IronLog backup?|لم يتم العثور على حصص. هل هذه نسخة احتياطية من IronLog؟
 Not a valid IronLog data object|هذه ليست بيانات IronLog صالحة
@@ -2067,9 +2231,16 @@ Use my own picture|استخدام صورتي
 Add picture|إضافة صورة
 Remove picture|حذف الصورة
 Use the drawing|استخدام الرسم
+Use the app's picture|استخدام صورة التطبيق
+Picture:|الصورة:
+Public domain|ملكية عامة
+Exercise pictures|صور التمارين
+Pictures were cropped and made smaller.|تم قص الصور وتصغيرها.
+Start and finish pictures|صور البداية والنهاية
 Picture|صورة
 Video|فيديو
 Watch on YouTube|شاهد على YouTube
+Find on YouTube|ابحث على YouTube
 Opens YouTube, so it needs internet.|يفتح YouTube، لذلك يحتاج إلى إنترنت.
 Working muscle in orange|العضلة العاملة باللون البرتقالي
 No picture yet.|لا توجد صورة بعد.
@@ -4203,7 +4374,8 @@ function aboutView() {
   const h = `<div style="text-align:center;padding:20px 0"><div style="font-size:54px">🏋️</div><h2>IronLog</h2><p class="muted">Version ${APP_VERSION} · data schema ${SCHEMA}</p></div>
     <div class="card"><div class="kv"><span>Exercises in library</span><b>${BUILTIN.length} + ${DB.custom.filter(c => !c.archived).length} custom</b></div><div class="kv"><span>Workouts logged</span><b>${DB.workouts.length}</b></div>
     <div class="kv"><span>Lifetime volume</span><b>${fmtBig(wToDisp(total))} ${S().unit}</b></div><div class="kv"><span>Using since</span><b>${fmtDate(DB.created)}</b></div></div>
-    <p class="muted small">Works fully offline. No accounts, no tracking, no network requests. YouTube links you add open outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.</p>`;
+    <p class="muted small">Works fully offline. No accounts, no tracking, no network requests. YouTube opens outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.</p>
+    <div class="card"><h3>Exercise pictures</h3><div class="kv"><span>Start and finish pictures</span><span class="small">${phoCredit('')}</span></div>${Object.keys(PHOBY).map(f => { const ids = Object.keys(PHO).filter(k => PHO[k] === f); return `<div class="kv"><span>${ids.map(k => esc(EXMAP.get(k).name)).join(', ')}</span><span class="small" style="text-align:end">${phoCredit(f)}</span></div>`; }).join('')}<p class="muted tiny">Pictures were cropped and made smaller.</p></div>`;
   return {title: 'About', back: true, body: h};
 }
 function download(name, text, mime) {

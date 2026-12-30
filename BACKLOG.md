@@ -2,6 +2,10 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.19.0
+- **Find on YouTube:** a button on every exercise without a saved link, custom ones included. Searches by the exercise's name; needs internet.
+- **Real pictures:** 148 built-in exercises show a freely licensed picture, most with start and finish positions. Saved for offline use; sources in About and pics/CREDITS.md. The other 150 keep the app's drawing.
+
 ## Done in 4.18.0
 - **No estimated PRs:** records, trophies, charts, history and progress use only weights and reps really lifted. The estimate stays in the 1RM calculator.
 - **Arabic:** Settings → Language. Covers the whole app, right to left; exercises show the Arabic name with the English name small underneath.
