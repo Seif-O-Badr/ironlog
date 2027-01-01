@@ -117,6 +117,12 @@ html[data-theme=light] .sticky{color:#8a5a00}html[data-theme=light] .sticky.tmp{
 .srow.done{background:rgba(47,191,113,.13)}
 .srow.hdr{font-size:11px;color:var(--tx3);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-bottom:0}
 .srow.hdr>*{text-align:center}
+.ub{display:flex;align-items:center;justify-content:center;min-width:0;padding:4px 0;font:inherit;color:inherit;text-transform:none}
+.ub i{font-style:normal;padding:5px 4px;border:1px solid var(--line);background:var(--card2);line-height:1.2}.ub em{font-style:normal;margin-inline-end:2px}
+.ub i:first-of-type{border-start-start-radius:7px;border-end-start-radius:7px}.ub i:last-of-type{border-start-end-radius:7px;border-end-end-radius:7px}
+.ub i.on{background:var(--ac);border-color:var(--ac);color:#111}
+@media (max-width:400px){.ub i{padding:5px 2px}html[dir=rtl] .ub{font-size:10px}html[dir=rtl] .ub i{padding:5px 1px}.ub em{margin-inline-end:1px}}
+@media (max-width:340px){html[dir=rtl] .ub{font-size:8.5px}html[dir=rtl] .ub i{padding:6px 0}}
 .srow input{padding:7px 4px;text-align:center;border-radius:8px;font-weight:600;min-width:0}
 .srow.done input{background:transparent;border-color:transparent}
 .sk{height:32px;border-radius:8px;background:var(--card2);font-weight:700;font-size:13px}
@@ -238,7 +244,7 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.19.0';
+const APP_VERSION = '4.20.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1151,7 +1157,7 @@ function normalizeDB(d) {
   n.cycle = (Array.isArray(d.cycle) ? d.cycle : []).filter(x => x && typeof x === 'object').map(x => ({id: String(x.id || uid()), name: x.rest ? 'Rest' : String(x.name || 'Training day').slice(0, 80), rest: !!x.rest, tpls: !x.rest && Array.isArray(x.tpls) ? x.tpls.map(String) : []}));
   n.body = (Array.isArray(d.body) ? d.body : []).filter(b => b && isNum(b.ts) && isNum(b.v) && typeof b.type === 'string').map(b => ({id: String(b.id || uid()), ts: b.ts, type: b.type, v: b.v}));
   n.exPrefs = {};
-  if (d.exPrefs && typeof d.exPrefs === 'object') for (const [k, v] of Object.entries(d.exPrefs)) if (v && typeof v === 'object') n.exPrefs[k] = {rest: isNum(v.rest) ? v.rest : null, note: String(v.note || ''), yt: ytUrl(v.yt)};
+  if (d.exPrefs && typeof d.exPrefs === 'object') for (const [k, v] of Object.entries(d.exPrefs)) if (v && typeof v === 'object') n.exPrefs[k] = {rest: isNum(v.rest) ? v.rest : null, note: String(v.note || ''), yt: ytUrl(v.yt), unit: ['kg','lb'].includes(v.unit) ? v.unit : null};
   n.active = d.active && typeof d.active === 'object' ? normWorkout(d.active, false) : null;
   n.timer = d.timer && isNum(d.timer.end) && isNum(d.timer.total) ? {end: d.timer.end, total: d.timer.total, fired: !!d.timer.fired} : null;
   n.created = isNum(d.created) ? d.created : Date.now();
@@ -1184,9 +1190,11 @@ function saveNow() {
 const S = () => DB.settings;
 
 /* ---------------- units ---------------- */
-const wToDisp = kg => kg == null ? null : (S().unit === 'lb' ? kg * LB : kg);
-const wFromDisp = v => v == null ? null : (S().unit === 'lb' ? v / LB : v);
-const fmtW = (kg, unit = true) => kg == null ? '—' : fmtNum(wToDisp(kg), 2) + (unit ? ' ' + S().unit : '');
+/* kg or lb for one exercise: its own choice, or the one in Settings. Weights are always saved in kg. */
+const unitOf = exId => (DB.exPrefs[exId] || {}).unit || S().unit;
+const wToDisp = (kg, u = S().unit) => kg == null ? null : (u === 'lb' ? kg * LB : kg);
+const wFromDisp = (v, u = S().unit) => v == null ? null : (u === 'lb' ? v / LB : v);
+const fmtW = (kg, u = S().unit) => kg == null ? '—' : fmtNum(wToDisp(kg, u), 2) + ' ' + u;
 const dToDisp = m => m == null ? null : (S().dist === 'mi' ? m / 1000 / MI : m / 1000);
 const dFromDisp = v => v == null ? null : (S().dist === 'mi' ? v * MI * 1000 : v * 1000);
 const fmtD = m => m == null ? '—' : fmtNum(dToDisp(m), 2) + ' ' + S().dist;
@@ -1199,8 +1207,7 @@ function fmtPace(secPerM) {
 }
 
 /* ---------------- set fields ---------------- */
-function fieldLabel(type, f) {
-  const u = S().unit;
+function fieldLabel(type, f, u = S().unit) {
   if (f === 'w') return type === 'wbw' ? '+' + u : type === 'abw' ? '−' + u : u;
   if (f === 'r') return 'Reps';
   if (f === 't') return type === 'dist' ? 'Time' : 'Time';
@@ -1211,19 +1218,19 @@ function fieldHint(type, f) {
   if (f === 't') return type === 'dist' ? 'min or h:mm:ss' : 'sec or m:ss';
   return '';
 }
-function parseField(type, f, str) {
+function parseField(type, f, str, u) {
   str = String(str == null ? '' : str).trim();
   if (str === '') return {ok: true, v: null};
-  if (f === 'w') { const n = parseNum(str); return n != null && n >= 0 && n < 100000 ? {ok: true, v: wFromDisp(n)} : {ok: false}; }
+  if (f === 'w') { const n = parseNum(str); return n != null && n >= 0 && n < 100000 ? {ok: true, v: wFromDisp(n, u)} : {ok: false}; }
   if (f === 'r') { const n = parseNum(str); return n != null && n >= 0 && n < 100000 && Number.isInteger(n) ? {ok: true, v: n} : {ok: false}; }
   if (f === 't') { const n = parseDur(str, type === 'dist' ? 'm' : 's'); return n != null && n < 360000 ? {ok: true, v: n} : {ok: false}; }
   if (f === 'd') { const n = parseNum(str); return n != null && n >= 0 && n < 1e7 ? {ok: true, v: type === 'wd' ? n : dFromDisp(n)} : {ok: false}; }
   if (f === 'rpe') { const n = parseNum(str); return n != null && n >= 1 && n <= 10 ? {ok: true, v: n} : {ok: false}; }
   return {ok: false};
 }
-function fmtField(type, f, v) {
+function fmtField(type, f, v, u) {
   if (v == null) return '';
-  if (f === 'w') return fmtNum(wToDisp(v), 2);
+  if (f === 'w') return fmtNum(wToDisp(v, u), 2);
   if (f === 'r') return String(v);
   if (f === 't') return fmtDur(v);
   if (f === 'd') return type === 'wd' ? fmtNum(v, 1) : fmtNum(dToDisp(v), 3);
@@ -1241,30 +1248,30 @@ function setComplete(type, s) {
   });
 }
 function setHasAny(type, s) { return TYPES[type].f.some(f => isNum(s[f])); }
-function fmtSet(type, s) {
-  const w = s.w, u = S().unit;
+function fmtSet(type, s, u = S().unit) {
+  const w = s.w;
   switch (type) {
-    case 'wr': return `${fmtNum(wToDisp(w))} ${u} × ${nz(s.r, '?')}`;
+    case 'wr': return `${fmtNum(wToDisp(w, u))} ${u} × ${nz(s.r, '?')}`;
     case 'bw': return `${nz(s.r, '?')} reps`;
-    case 'wbw': return `+${fmtNum(wToDisp(w || 0))} ${u} × ${nz(s.r, '?')}`;
-    case 'abw': return `−${fmtNum(wToDisp(w || 0))} ${u} × ${nz(s.r, '?')}`;
+    case 'wbw': return `+${fmtNum(wToDisp(w || 0, u))} ${u} × ${nz(s.r, '?')}`;
+    case 'abw': return `−${fmtNum(wToDisp(w || 0, u))} ${u} × ${nz(s.r, '?')}`;
     case 'time': return fmtDur(s.t);
     case 'dist': return `${fmtD(s.d)} in ${fmtDur(s.t)}`;
-    case 'wt': return `${fmtNum(wToDisp(w))} ${u} × ${fmtDur(s.t)}`;
-    case 'wd': return `${fmtNum(wToDisp(w))} ${u} × ${fmtNum(s.d, 1)} m`;
+    case 'wt': return `${fmtNum(wToDisp(w, u))} ${u} × ${fmtDur(s.t)}`;
+    case 'wd': return `${fmtNum(wToDisp(w, u))} ${u} × ${fmtNum(s.d, 1)} m`;
   }
   return '';
 }
-function fmtSetShort(type, s) {
+function fmtSetShort(type, s, u) {
   switch (type) {
-    case 'wr': return `${fmtNum(wToDisp(s.w))}×${nz(s.r, '?')}`;
+    case 'wr': return `${fmtNum(wToDisp(s.w, u))}×${nz(s.r, '?')}`;
     case 'bw': return `×${nz(s.r, '?')}`;
-    case 'wbw': return `+${fmtNum(wToDisp(s.w || 0))}×${nz(s.r, '?')}`;
-    case 'abw': return `−${fmtNum(wToDisp(s.w || 0))}×${nz(s.r, '?')}`;
+    case 'wbw': return `+${fmtNum(wToDisp(s.w || 0, u))}×${nz(s.r, '?')}`;
+    case 'abw': return `−${fmtNum(wToDisp(s.w || 0, u))}×${nz(s.r, '?')}`;
     case 'time': return fmtDur(s.t);
     case 'dist': return `${fmtNum(dToDisp(s.d), 2)}/${fmtDur(s.t)}`;
-    case 'wt': return `${fmtNum(wToDisp(s.w))}×${fmtDur(s.t)}`;
-    case 'wd': return `${fmtNum(wToDisp(s.w))}×${fmtNum(s.d, 0)}m`;
+    case 'wt': return `${fmtNum(wToDisp(s.w, u))}×${fmtDur(s.t)}`;
+    case 'wd': return `${fmtNum(wToDisp(s.w, u))}×${fmtNum(s.d, 0)}m`;
   }
   return '';
 }
@@ -1920,6 +1927,7 @@ deleted|محذوف
 Rest timer for this exercise|مؤقت الراحة لهذا التمرين
 Link with other exercises (superset)|ربط بتمارين أخرى (سوبر سِت)
 Exercise options|خيارات التمرين
+Switch this exercise between kg and lb|بدّل هذا التمرين بين الكيلوجرام والرطل
 Set|مجموعة
 Sets|المجموعات
 Previous|السابق
@@ -2089,7 +2097,7 @@ Per side|لكل جانب
 Work|الأساسية
 Language|اللغة
 Units|الوحدات
-All data converts automatically|تتحول كل البيانات تلقائيًا
+All data converts automatically. To switch one exercise only, tap kg lb above its weights.|تتحول كل البيانات تلقائيًا. لتغيير تمرين واحد فقط، اضغط على كجم رطل فوق أوزانه.
 Week starts on|بداية الأسبوع
 Used for streaks & weekly stats|للتتابع والإحصائيات الأسبوعية
 Saturday|السبت
@@ -2749,12 +2757,12 @@ function workoutStats(w) {
   return {sets, reps, vol, dur: w.end && w.start ? (w.end - w.start) / 1000 : null};
 }
 const REC = {
-  maxW:   {label: 'Heaviest weight', better: 1, fmt: (v, t) => (t === 'wbw' ? '+' : '') + fmtW(v)},
-  maxSetVol: {label: 'Best set volume', better: 1, fmt: v => fmtBig(wToDisp(v)) + ' ' + S().unit},
-  maxSessVol: {label: 'Best session volume', better: 1, fmt: v => fmtBig(wToDisp(v)) + ' ' + S().unit},
+  maxW:   {label: 'Heaviest weight', better: 1, fmt: (v, t, u) => (t === 'wbw' ? '+' : '') + fmtW(v, u)},
+  maxSetVol: {label: 'Best set volume', better: 1, fmt: (v, t, u) => fmtBig(wToDisp(v, u)) + ' ' + u},
+  maxSessVol: {label: 'Best session volume', better: 1, fmt: (v, t, u) => fmtBig(wToDisp(v, u)) + ' ' + u},
   maxR:   {label: 'Most reps (one set)', better: 1, fmt: v => v + ' reps'},
   maxSessReps: {label: 'Most reps (session)', better: 1, fmt: v => v + ' reps'},
-  minA:   {label: 'Least assistance', better: -1, fmt: v => '−' + fmtW(v)},
+  minA:   {label: 'Least assistance', better: -1, fmt: (v, t, u) => '−' + fmtW(v, u)},
   maxT:   {label: 'Longest duration', better: 1, fmt: v => fmtDur(v)},
   maxD:   {label: 'Longest distance', better: 1, fmt: (v, t) => t === 'wd' ? fmtNum(v, 1) + ' m' : fmtD(v)},
   bestPace: {label: 'Best pace', better: -1, fmt: v => fmtPace(v)}
@@ -3649,12 +3657,14 @@ function linkWith(w, we, ids) {
   }
   fixSupersets(w);
 }
+/* kg | lb switch above the weights of one exercise; the + or − is for added or assisting weight */
+const unitBtn = (type, we, u) => `<button class="ub" data-a="exUnit" data-we="${we.id}" title="Switch this exercise between kg and lb" aria-label="Switch this exercise between kg and lb">${type === 'wbw' ? '<em>+</em>' : type === 'abw' ? '<em>−</em>' : ''}<i class="${u === 'kg' ? 'on' : ''}">kg</i><i class="${u === 'lb' ? 'on' : ''}">lb</i></button>`;
 function exCard(we, i, w, mode, ssLetters) {
   const ex = exOf(we), type = ex.type, fields = TYPES[type].f;
   const showChk = mode !== 'history' && mode !== 'template';
   const showRpe = S().rpe && mode !== 'template';
   const prev = prevSetsFor(we.exId, mode === 'template' ? null : w);
-  const pref = DB.exPrefs[we.exId];
+  const pref = DB.exPrefs[we.exId], u = unitOf(we.exId);
   const cols = ['38px', 'minmax(0,1fr)', ...fields.map(() => 'minmax(0,1fr)')];
   if (showRpe) cols.push('44px');
   if (showChk) cols.push('40px');
@@ -3672,15 +3682,15 @@ function exCard(we, i, w, mode, ssLetters) {
     if (last) h += noteLine('temp', last.text, {label: lastLabel(last)});
   }
   if (we.notes || we._shownotes) h += `<textarea class="exnotes" data-in="exnotes" data-we="${we.id}" placeholder="${mode === 'template' ? '📌 Note for this routine only' : '📝 Temporary note for this exercise'}" rows="${noteRows(we.notes)}">${esc(noteT(we.notes))}</textarea>`;
-  h += `<div class="sets"><div class="srow hdr" ${grid}><span>Set</span><span>Previous</span>${fields.map(f => `<span title="${esc(fieldHint(type, f))}">${esc(fieldLabel(type, f))}</span>`).join('')}${showRpe ? '<span title="Rate of perceived exertion (1-10)">RPE</span>' : ''}${showChk ? '<span>✓</span>' : ''}</div>`;
+  h += `<div class="sets"><div class="srow hdr" ${grid}><span>Set</span><span>Previous</span>${fields.map(f => f === 'w' ? unitBtn(type, we, u) : `<span title="${esc(fieldHint(type, f))}">${esc(fieldLabel(type, f))}</span>`).join('')}${showRpe ? '<span title="Rate of perceived exertion (1-10)">RPE</span>' : ''}${showChk ? '<span>✓</span>' : ''}</div>`;
   let num = 0;
   we.sets.forEach((s, j) => {
     const label = s.k === 'n' ? String(++num) : s.k.toUpperCase();
     const p = prev && prev[j];
     h += `<div class="srow ${s.done && showChk ? 'done' : ''}" ${grid} data-s="${s.id}">
       <button class="sk k-${s.k}" data-a="setMenu" data-we="${we.id}" data-s="${s.id}" title="${KIND[s.k]} — tap for options">${label}</button>
-      <button class="pv" data-a="usePrev" data-we="${we.id}" data-s="${s.id}" title="${p ? 'Copy previous values' : 'No previous data'}">${p ? esc(fmtSetShort(type, p)) : '—'}</button>
-      ${fields.map(f => `<input data-in="sf" data-f="${f}" data-we="${we.id}" data-s="${s.id}" value="${esc(fmtField(type, f, s[f]))}" placeholder="${p ? esc(fmtField(type, f, p[f])) : ''}" inputmode="${f === 'r' ? 'numeric' : f === 't' ? 'text' : 'decimal'}" autocomplete="off" enterkeyhint="next">`).join('')}
+      <button class="pv" data-a="usePrev" data-we="${we.id}" data-s="${s.id}" title="${p ? 'Copy previous values' : 'No previous data'}">${p ? esc(fmtSetShort(type, p, u)) : '—'}</button>
+      ${fields.map(f => `<input data-in="sf" data-f="${f}" data-we="${we.id}" data-s="${s.id}" value="${esc(fmtField(type, f, s[f], u))}" placeholder="${p ? esc(fmtField(type, f, p[f], u)) : ''}" inputmode="${f === 'r' ? 'numeric' : f === 't' ? 'text' : 'decimal'}" autocomplete="off" enterkeyhint="next">`).join('')}
       ${showRpe ? `<input data-in="sf" data-f="rpe" data-we="${we.id}" data-s="${s.id}" value="${esc(fmtField(type, 'rpe', s.rpe))}" placeholder="${p && p.rpe ? fmtNum(p.rpe, 1) : ''}" inputmode="decimal" autocomplete="off">` : ''}
       ${showChk ? `<button class="chk" data-a="toggleDone" data-we="${we.id}" data-s="${s.id}" title="${s.done ? 'Mark not done' : 'Mark set done'}">✓</button>` : ''}
     </div>`;
@@ -3860,7 +3870,7 @@ function showSummary(w) {
   const n = DB.workouts.length;
   openModal(`<div style="text-align:center"><div style="font-size:44px">🏆</div><h3>Workout complete!</h3><p class="muted small">That's workout #${n}. ${esc(w.name)} · ${fmtDate(w.start)}</p></div>
     <div class="stat-grid mt"><div class="stat"><b>${fmtDurLong(st.dur)}</b><span>Duration</span></div><div class="stat"><b>${fmtBig(wToDisp(st.vol))}</b><span>Volume (${S().unit})</span></div><div class="stat"><b>${st.sets}</b><span>Sets</span></div></div>
-    ${prs.length ? `<div class="sec">New personal records (${prs.length})</div>${prs.map(p => `<div class="kv"><span>🏅 ${exN(exOf(p))}<div class="muted tiny">${REC[p.key].label}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type))}</b></div>`).join('')}` : ''}
+    ${prs.length ? `<div class="sec">New personal records (${prs.length})</div>${prs.map(p => `<div class="kv"><span>🏅 ${exN(exOf(p))}<div class="muted tiny">${REC[p.key].label}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type, unitOf(p.exId)))}</b></div>`).join('')}` : ''}
     <div class="btns mt2"><button class="btn" data-a="saveAsTpl" data-id="${w.id}">Save as routine</button><button class="btn pri" data-a="closeModal">Done</button></div>`);
 }
 async function discardActive(skipConfirm) {
@@ -3951,7 +3961,7 @@ function workoutCard(w) {
   const lines = w.ex.slice(0, 5).map(we => {
     const ex = exOf(we), done = we.sets.filter(isWorking);
     let best = '';
-    if (ex.type === 'wr' && done.length) { const b = done.reduce((a, s) => s.w > a.w || (s.w === a.w && s.r > a.r) ? s : a); best = fmtSetShort('wr', b); }
+    if (ex.type === 'wr' && done.length) { const b = done.reduce((a, s) => s.w > a.w || (s.w === a.w && s.r > a.r) ? s : a); const u = unitOf(ex.id); best = u === S().unit ? fmtSetShort('wr', b, u) : fmtSet('wr', b, u); }
     return `<div class="row small"><span class="grow muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${we.sets.length} × ${exN(ex)}</span><span class="muted">${esc(best)}</span></div>${noteLine('temp', we.notes, {cls: 'clamp'})}`;
   }).join('') + (w.ex.length > 5 ? `<div class="muted tiny">+${w.ex.length - 5} more</div>` : '') + w.ex.slice(5).map(we => noteLine('temp', we.notes, {label: exOf(we).name, cls: 'clamp'})).join('');
   return `<div class="card tap" data-a="openW" data-id="${w.id}"><div class="row"><b class="grow">${esc(w.name)}</b><span class="muted tiny">${relDays(w.start)}</span></div>
@@ -4021,7 +4031,7 @@ function workoutDetailView(id) {
     h += `<div class="card ${linkedNext(w, i) ? 'lk' : ''}"><div class="row"><button class="nm grow" data-a="openEx" data-id="${esc(we.exId)}" style="font-weight:700;color:var(--ac);font-size:16px;text-align:start">${exN(ex)}</button><button class="btn sm" data-a="noteAdd" data-id="${w.id}" data-we="${we.id}" title="Add or edit notes for ${esc(ex.name)}" aria-label="Notes for ${esc(ex.name)}">📝</button></div>
       ${(prMap.get(we.exId) || []).map(p => `<span class="badge pr" style="margin:4px 4px 0 0">🏅 ${REC[p.key].label}</span>`).join('')}
       <div class="mt"></div>${noteLine('perm', exNote(we.exId), {act: `data-a="note" data-k="exp" data-id="${esc(we.exId)}"`})}${noteLine('temp', we.notes, {act: `data-a="note" data-k="ext" data-id="${w.id}" data-we="${we.id}"`})}<div>
-      ${we.sets.map(s => `<div class="setline"><span class="n" style="${s.k === 'w' ? 'color:var(--warn)' : s.k === 'd' ? 'color:var(--pur)' : s.k === 'f' ? 'color:var(--bad)' : ''}">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(ex.type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span></div>`).join('')}</div></div>${chain(w, i)}`;
+      ${we.sets.map(s => `<div class="setline"><span class="n" style="${s.k === 'w' ? 'color:var(--warn)' : s.k === 'd' ? 'color:var(--pur)' : s.k === 'f' ? 'color:var(--bad)' : ''}">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(ex.type, s, unitOf(ex.id)))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span></div>`).join('')}</div></div>${chain(w, i)}`;
   }
   h += `<div class="btns mt"><button class="btn" data-a="repeatW" data-id="${w.id}">↻ Repeat</button><button class="btn" data-a="saveAsTpl" data-id="${w.id}">Save as routine</button></div>
     <div class="btns mt"><button class="btn" data-a="copyW" data-id="${w.id}">Copy as text</button><button class="btn danger" data-a="delWorkout" data-id="${w.id}">Delete</button></div>`;
@@ -4035,7 +4045,7 @@ function workoutText(w) {
     const ex = exOf(we);
     t += `\n${exT(ex)}\n`;
     let n = 0;
-    for (const s of we.sets) t += `  ${s.k === 'n' ? ++n : s.k.toUpperCase()}. ${T(fmtSet(ex.type, s))}${s.rpe ? ' @' + fmtNum(s.rpe, 1) : ''}\n`;
+    for (const s of we.sets) t += `  ${s.k === 'n' ? ++n : s.k.toUpperCase()}. ${T(fmtSet(ex.type, s, unitOf(ex.id)))}${s.rpe ? ' @' + fmtNum(s.rpe, 1) : ''}\n`;
     if (we.notes) t += `  ${T('Note')}: ${we.notes}\n`;
   }
   return t;
@@ -4090,9 +4100,9 @@ function sessionMetric(type, sets, m) {
   }
   return null;
 }
-function metricFmt(type, m, v) {
-  if (['mw','ma'].includes(m)) return fmtNum(wToDisp(v), 1);
-  if (m === 'vol') return fmtBig(wToDisp(v));
+function metricFmt(type, m, v, u) {
+  if (['mw','ma'].includes(m)) return fmtNum(wToDisp(v, u), 1);
+  if (m === 'vol') return fmtBig(wToDisp(v, u));
   if (m === 'mt') return fmtDur(v);
   if (m === 'md') return type === 'wd' ? fmtNum(v, 0) + 'm' : fmtNum(dToDisp(v), 2);
   if (m === 'pace') return fmtPace(v).split(' ')[0];
@@ -4115,11 +4125,11 @@ function exDetailView(tv) {
     h += `<div class="stat-grid"><div class="stat"><b>${pairs.length}</b><span>Sessions</span></div><div class="stat"><b>${totalSets}</b><span>Working sets</span></div><div class="stat"><b>${pairs.length ? relDays(pairs[0].w.start) : '—'}</b><span>Last done</span></div></div>`;
     const tr = liftTrends(ex.id)[0];
     if (tr) h += `<div class="card row"><span class="grow small">${esc(trendText(tr))}</span>${trendBadge(tr.st)}</div>`;
-    h += `<div class="sec">Personal records</div><div class="card">${REC_BY_TYPE[type].map(k => `<div class="kv"><span>${REC[k].label}</span><b>${rec[k] ? esc(REC[k].fmt(rec[k].v, type)) + ` <span class="muted tiny">${fmtShortDate(rec[k].ts)}</span>` : '—'}</b></div>`).join('')}</div>`;
+    h += `<div class="sec">Personal records</div><div class="card">${REC_BY_TYPE[type].map(k => `<div class="kv"><span>${REC[k].label}</span><b>${rec[k] ? esc(REC[k].fmt(rec[k].v, type, unitOf(ex.id))) + ` <span class="muted tiny">${fmtShortDate(rec[k].ts)}</span>` : '—'}</b></div>`).join('')}</div>`;
     if (type === 'wr' && pairs.length) {
       const rm = {};
       for (const {w, we} of pairs) for (const s of we.sets) if (isWorking(s) && isNum(s.w) && isNum(s.r) && s.r >= 1 && s.r <= 15) for (let r = 1; r <= s.r; r++) if (!rm[r] || s.w > rm[r].w) rm[r] = {w: s.w, ts: w.start, exact: r === s.r};
-      h += `<div class="sec">Rep maxes</div><div class="card"><table class="t"><tr><th>Reps</th><th>Best weight</th><th>Date</th></tr>${[1,2,3,4,5,6,8,10,12,15].filter(r => rm[r]).map(r => `<tr><td>${r} ${r === 1 ? 'rep' : 'reps'}</td><td><b>${fmtW(rm[r].w)}</b></td><td class="muted small">${fmtShortDate(rm[r].ts)}</td></tr>`).join('')}</table>
+      h += `<div class="sec">Rep maxes</div><div class="card"><table class="t"><tr><th>Reps</th><th>Best weight</th><th>Date</th></tr>${[1,2,3,4,5,6,8,10,12,15].filter(r => rm[r]).map(r => `<tr><td>${r} ${r === 1 ? 'rep' : 'reps'}</td><td><b>${fmtW(rm[r].w, unitOf(ex.id))}</b></td><td class="muted small">${fmtShortDate(rm[r].ts)}</td></tr>`).join('')}</table>
         <p class="muted tiny">Best weight lifted for at least that many reps.</p></div>`;
     }
     h += `<div class="sec">Permanent note${S().timer ? ' & rest' : ''}</div><div class="card"><div class="field"><label>📌 Permanent note (shown every time — seat height, grip…)</label><textarea data-in="exnote" data-id="${esc(ex.id)}" rows="${Math.max(2, noteRows(pref.note))}">${esc(pref.note)}</textarea></div>
@@ -4130,7 +4140,7 @@ function exDetailView(tv) {
     for (const {w, we} of pairs.slice(0, 200)) {
       let num = 0;
       h += `<div class="card tap" data-a="openW" data-id="${w.id}"><div class="row"><b class="grow">${fmtDate(w.start)}</b><span class="muted tiny">${esc(w.name)}</span></div><div class="mt">
-        ${we.sets.map(s => `<div class="setline"><span class="n">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(type, s))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span></div>`).join('')}
+        ${we.sets.map(s => `<div class="setline"><span class="n">${s.k === 'n' ? ++num : s.k.toUpperCase()}</span><span class="grow">${esc(fmtSet(type, s, unitOf(ex.id)))}${s.rpe ? ` <span class="muted">@${fmtNum(s.rpe, 1)}</span>` : ''}</span></div>`).join('')}
         ${noteLine('temp', we.notes)}</div></div>`;
     }
   } else {
@@ -4145,12 +4155,12 @@ function exDetailView(tv) {
     for (const p of pts) { const l = merged[merged.length - 1]; if (l && startOfDay(l.x) === startOfDay(p.x)) l.y = m === 'ma' || m === 'pace' ? Math.min(l.y, p.y) : Math.max(l.y, p.y); else merged.push(Object.assign({}, p)); }
     h += `<div class="chips mb">${metrics.map(([k, l]) => `<button class="chip ${k === m ? 'on' : ''}" data-a="exMetric" data-m="${k}">${l}</button>`).join('')}</div>
       <div class="chips mb">${[['90','3M'],['180','6M'],['365','1Y'],['all','All']].map(([k, l]) => `<button class="chip ${k === range ? 'on' : ''}" data-a="exRange" data-r="${k}">${l}</button>`).join('')}</div>
-      <div class="card">${lineChart(merged, v => metricFmt(type, m, v), m === 'ma' || m === 'pace')}</div>`;
+      <div class="card">${['mw','ma','vol'].includes(m) && merged.length ? `<div class="muted tiny">${m === 'vol' ? 'Volume' : 'Weight'} (${unitOf(ex.id)})</div>` : ''}${lineChart(merged, v => metricFmt(type, m, v, unitOf(ex.id)), m === 'ma' || m === 'pace')}</div>`;
     if (merged.length >= 2) {
       const a = merged[0].y, b = merged[merged.length - 1].y;
       const lowerBetter = m === 'ma' || m === 'pace';
       const diff = b - a, good = lowerBetter ? diff < 0 : diff > 0;
-      h += `<p class="small" style="text-align:center">Change over period: <b style="color:${diff === 0 ? 'var(--tx2)' : good ? 'var(--ok)' : 'var(--bad)'}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${metricFmt(type, m, Math.abs(diff))}</b>${a ? ` (${diff > 0 ? '+' : ''}${fmtNum(diff / a * 100, 1)}%)` : ''}</p>`;
+      h += `<p class="small" style="text-align:center">Change over period: <b style="color:${diff === 0 ? 'var(--tx2)' : good ? 'var(--ok)' : 'var(--bad)'}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${metricFmt(type, m, Math.abs(diff), unitOf(ex.id))}</b>${a ? ` (${diff > 0 ? '+' : ''}${fmtNum(diff / a * 100, 1)}%)` : ''}</p>`;
     }
   }
   return {title: 'Exercise', back: true, body: h};
@@ -4231,7 +4241,7 @@ function statsView() {
   if (elist.length) h += `<div class="sec">Top exercises (sets)</div><div class="list">${elist.map(([id, n]) => `<div class="li tap" data-a="openEx" data-id="${esc(id)}"><span class="grow">${exN(exById(id) || {name: T('Unknown')})}</span><span class="badge">${n} sets</span><span class="chev">›</span></div>`).join('')}</div>`;
   const prs = [];
   for (const w of DB.workouts.filter(w => w.start >= Date.now() - 30 * DAY).slice(0, 20)) for (const pr of workoutPRs(w)) prs.push(Object.assign({ts: w.start, wid: w.id}, pr));
-  h += `<div class="sec">PRs in the last 30 days</div>${prs.length ? `<div class="list">${prs.slice(0, 25).map(p => `<div class="li tap" data-a="openW" data-id="${p.wid}"><span class="grow">🏅 <b>${exN(exOf(p))}</b><div class="muted tiny">${REC[p.key].label} · ${fmtShortDate(p.ts)}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type))}</b></div>`).join('')}</div>` : `<div class="card muted small">No PRs yet in the last 30 days. Go get one.</div>`}`;
+  h += `<div class="sec">PRs in the last 30 days</div>${prs.length ? `<div class="list">${prs.slice(0, 25).map(p => `<div class="li tap" data-a="openW" data-id="${p.wid}"><span class="grow">🏅 <b>${exN(exOf(p))}</b><div class="muted tiny">${REC[p.key].label} · ${fmtShortDate(p.ts)}</div></span><b>${esc(REC[p.key].fmt(p.v, p.type, unitOf(p.exId)))}</b></div>`).join('')}</div>` : `<div class="card muted small">No PRs yet in the last 30 days. Go get one.</div>`}`;
   return {title: 'Stats', body: h};
 }
 
@@ -4339,7 +4349,7 @@ function settingsView() {
   const s = S(), u = s.unit;
   const sel = (k, opts) => `<select data-in="sets" data-k="${k}" style="width:auto">${opts.map(([v, l]) => `<option value="${v}" ${String(s[k]) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const row = (l, sub, ctl) => `<div class="li"><div class="grow"><b>${l}</b>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${ctl}</div>`;
-  const h = `<div class="list">${row('Language', '', sel('lang', [['en', 'English'], ['ar', 'العربية']]))}</div><div class="sec">Units</div><div class="list">${row('Weight', 'All data converts automatically', sel('unit', [['kg', 'kg'], ['lb', 'lb']]))}${row('Distance', '', sel('dist', [['km', 'km'], ['mi', 'miles']]))}${row('Body measurements', '', sel('len', [['cm', 'cm'], ['in', 'inches']]))}${row('Week starts on', 'Used for streaks & weekly stats', sel('weekStart', [[6, 'Saturday'], [0, 'Sunday'], [1, 'Monday']]))}</div>
+  const h = `<div class="list">${row('Language', '', sel('lang', [['en', 'English'], ['ar', 'العربية']]))}</div><div class="sec">Units</div><div class="list">${row('Weight', 'All data converts automatically. To switch one exercise only, tap kg lb above its weights.', sel('unit', [['kg', 'kg'], ['lb', 'lb']]))}${row('Distance', '', sel('dist', [['km', 'km'], ['mi', 'miles']]))}${row('Body measurements', '', sel('len', [['cm', 'cm'], ['in', 'inches']]))}${row('Week starts on', 'Used for streaks & weekly stats', sel('weekStart', [[6, 'Saturday'], [0, 'Sunday'], [1, 'Monday']]))}</div>
     <div class="sec">Rest timer</div><div class="list">${row('Rest timer', s.timer ? '' : 'Off: no timer starts during workouts', sw('timer', s.timer))}${s.timer ? row('Start after each set', 'When you check off a set', sw('autoRest', s.autoRest)) + row('Sound', '', sw('sound', s.sound)) + row('Vibration', '', sw('vibrate', s.vibrate)) + row('Default rest', 'Per-exercise rest overrides this', `<input data-in="setrest" value="${fmtDur(s.rest)}" style="width:80px;text-align:center" inputmode="text">`) : ''}</div>
     <div class="sec">Workout</div><div class="list">${row('RPE column', 'Rate of perceived exertion per set', sw('rpe', s.rpe))}${row('Keep screen on', 'During a workout (if the browser allows)', sw('wake', s.wake))}</div>
     <div class="sec">Barbell & plates (${u})</div><div class="list">${row('Bar weight', '', `<input data-in="setbar" value="${fmtNum(s.bar[u])}" style="width:80px;text-align:center" inputmode="decimal">`)}
@@ -4608,6 +4618,12 @@ const A = {
     else s.k = r;
     save(); render();
   },
+  exUnit: el => {
+    const r0 = findWE(el.dataset.we); if (!r0) return;
+    const id = r0.we.exId, u = unitOf(id) === 'kg' ? 'lb' : 'kg';
+    DB.exPrefs[id] = Object.assign({rest: null, note: ''}, DB.exPrefs[id], {unit: u === S().unit ? null : u});
+    save(); render();
+  },
   addSet: el => {
     const r0 = findWE(el.dataset.we); if (!r0) return;
     const {ed, we} = r0;
@@ -4633,7 +4649,7 @@ const A = {
     fillFromPrev(we, s, ed.w);
     if (!setComplete(type, s)) {
       const miss = TYPES[type].f.find(f => !isNum(s[f]) || (f === 'r' && s[f] < 1) || (f === 't' && s[f] < 1) || (f === 'd' && s[f] <= 0));
-      toast(`Enter ${fieldLabel(type, miss) === S().unit ? 'weight' : fieldLabel(type, miss).toLowerCase()} first`, true);
+      toast(`Enter ${miss === 'w' ? 'weight' : fieldLabel(type, miss).toLowerCase()} first`, true);
       const inp = row && row.querySelector(`input[data-f="${miss}"]`);
       if (inp) inp.focus();
       return;
@@ -4804,9 +4820,9 @@ const INH = {
   sf: (el, commit) => {
     const r = findSet(el.dataset.we, el.dataset.s); if (!r) return;
     const f = el.dataset.f, type = exOf(r.we).type;
-    const p = parseField(type, f, el.value);
+    const u = unitOf(r.we.exId), p = parseField(type, f, el.value, u);
     el.classList.toggle('bad', !p.ok);
-    if (p.ok) { r.s[f] = p.v; save(); if (commit) el.value = fmtField(type, f, p.v); }
+    if (p.ok) { r.s[f] = p.v; save(); if (commit) el.value = fmtField(type, f, p.v, u); }
     if (p.ok && r.s.done && f !== 'rpe' && !setComplete(type, r.s) && commit) { r.s.done = false; save(); render(); }
   },
   histq: el => { state.histQ = el.value; state.histLimit = 40; const l = $('#histlist'); if (l) l.innerHTML = historyList(); },
