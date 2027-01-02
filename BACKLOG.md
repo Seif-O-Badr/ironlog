@@ -2,6 +2,9 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.21.0
+- **Finish choices:** unchecked sets can be marked done in two ways: only the ones filled in, or all of them, with the grey numbers from last time.
+
 ## Done in 4.20.3
 - **Finishing with unchecked sets:** Finish offers "Mark them done" again when the boxes only show the last workout's numbers. Extra sets show them too, so ✓ works on every set of an exercise done before.
 

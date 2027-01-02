@@ -244,7 +244,7 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.20.3';
+const APP_VERSION = '4.21.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1667,7 +1667,7 @@ const ARULES = [
   [/^Started (.+)$/, t => `بدأت ${t}`],
   [/^Search (\d+) exercises…$/, n => `ابحث في ${N.ex(n)}…`],
   [/^Create “([\s\S]*)”$/, q => `إنشاء «${q}»`], [/^Add (\d+) exercises?$/, n => `إضافة ${N.ex(n)}`],
-  [/^(\d+) sets? (?:is|are) not checked\. Marking done fills empty boxes with your last workout's numbers\.$/, n => `غير معلّم كمنفذ: ${N.set(n)}. عند التعليم كمنفذة تُملأ الخانات الفارغة بأرقام آخر حصة لك.`],
+  [/^(Filled in but not checked|Empty, with grey numbers from last time|Empty, will be left out): (\d+)$/, (l, n) => `${{Filled: 'مملوءة وغير معلّمة', 'Empty, with grey': 'فارغة، بأرقام رمادية من آخر مرة', 'Empty, will be': 'فارغة وستُستبعد'}[/^(Filled|Empty, with grey|Empty, will be)/.exec(l)[0]]}: ${n}`],
   [/^(\d+) empty sets? will be removed\.$/, n => `ستُحذف ${N.set(n)} فارغة.`],
   [/^Removed (\d+) incomplete sets?$/, n => `حُذفت ${N.set(n)} غير مكتملة`],
   [/^That's workout #(\d+)\. ([\s\S]+) · (.+)$/, (n, w, d) => `هذه الحصة رقم ${n}. ${T(w)} · ${d}`],
@@ -1961,6 +1961,9 @@ Change type|تغيير النوع
 Exercise saved|تم حفظ التمرين
 Exercise created|تم إنشاء التمرين
 Unfinished sets|مجموعات غير مكتملة
+Mark only the filled ones done|علّم المملوءة فقط كمنفذة
+Mark all done, grey numbers too|علّم الكل كمنفذ، مع الأرقام الرمادية
+Mark done with the grey numbers|علّمها كمنفذة بالأرقام الرمادية
 Mark them done|اعتبارها منفذة
 Discard unchecked sets|تجاهل غير المعلّمة
 Keep working|متابعة التدريب
@@ -3833,14 +3836,14 @@ function customExerciseForm(existing, presetName) {
 async function finishWorkout() {
   const w = DB.active;
   if (!w) return;
-  let pending = 0, empty = 0, doneN = 0;
-  for (const we of w.ex) { const t = exOf(we).type; const prev = prevSetsFor(we.exId, w); for (const s of we.sets) { if (s.done) doneN++; else if (setHasAny(t, s) || prev) pending++; else empty++; } }
-  if (pending) {
-    const r = await ask('Unfinished sets', `${pending} set${pending > 1 ? 's are' : ' is'} not checked. Marking done fills empty boxes with your last workout's numbers.`, [
-      {label: 'Mark them done', value: 'mark', cls: 'pri'}, {label: 'Discard unchecked sets', value: 'drop'}, {label: 'Keep working', value: null}]);
+  let pending = 0, grey = 0, empty = 0, doneN = 0; // filled in but not checked, only grey numbers, nothing at all, checked
+  for (const we of w.ex) { const t = exOf(we).type; const prev = prevSetsFor(we.exId, w); for (const s of we.sets) { if (s.done) doneN++; else if (setHasAny(t, s)) pending++; else if (prev) grey++; else empty++; } }
+  if (pending || grey) {
+    const r = await ask('Unfinished sets', [pending && `Filled in but not checked: ${pending}`, grey && `Empty, with grey numbers from last time: ${grey}`, empty && `Empty, will be left out: ${empty}`].filter(Boolean).map(x => T(x)).join('\n'), [
+      pending && {label: grey ? 'Mark only the filled ones done' : 'Mark them done', value: 'mark', cls: grey ? '' : 'pri'}, grey && {label: pending ? 'Mark all done, grey numbers too' : 'Mark done with the grey numbers', value: 'all', cls: 'pri'}, {label: doneN ? 'Discard unchecked sets' : 'Discard workout', value: 'drop', cls: doneN ? '' : 'danger'}, {label: 'Keep working', value: null}].filter(Boolean));
     if (!r) return;
-    if (r === 'mark') {
-      for (const we of w.ex) { const t = exOf(we).type; for (const s of we.sets) if (!s.done) { fillFromPrev(we, s, w); if (setComplete(t, s)) { s.done = true; doneN++; } } }
+    if (r !== 'drop') {
+      for (const we of w.ex) { const t = exOf(we).type; for (const s of we.sets) if (!s.done && (r === 'all' || setHasAny(t, s))) { fillFromPrev(we, s, w); if (setComplete(t, s)) { s.done = true; doneN++; } } }
     }
   } else if (!doneN) {
     const r = await ask('No completed sets', 'Nothing has been checked off yet.', [{label: 'Discard workout', value: 'discard', cls: 'dangerf'}, {label: 'Keep working', value: null}]);
