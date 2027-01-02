@@ -2,6 +2,9 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.20.2
+- **Routine editor text:** now says its values are only used the first time an exercise is done.
+
 ## Done in 4.20.1
 - **Old weights stayed in the boxes:** starting a workout no longer fills in the routine's first saved weights and reps. Sets start empty with the latest ones as the grey hint; the checkmark logs them.
 

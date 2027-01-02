@@ -244,7 +244,7 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.20.1';
+const APP_VERSION = '4.20.2';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1913,7 +1913,7 @@ Finish workout|إنهاء الحصة
 Finish|إنهاء
 Changes save automatically. Sets missing required values are removed when you leave.|تُحفظ التغييرات تلقائيًا. وتُحذف المجموعات الناقصة عند الخروج.
 Delete workout|حذف الحصة
-Values entered here become the starting targets when you start this routine. Changes save automatically.|القيم المدخلة هنا تصبح أهداف البداية عند بدء هذا الروتين. وتُحفظ التغييرات تلقائيًا.
+Values entered here are used the first time you do an exercise. After that, your last workout's numbers show instead. Changes save automatically.|القيم المدخلة هنا تُستخدم في أول مرة تؤدي فيها التمرين. بعد ذلك تظهر أرقام آخر حصة لك بدلًا منها. وتُحفظ التغييرات تلقائيًا.
 Delete routine|حذف الروتين
 Edit workout|تعديل الحصة
 Edit routine|تعديل الروتين
@@ -3611,7 +3611,7 @@ function editorView() {
     h += `<p class="muted tiny mt">Changes save automatically. Sets missing required values are removed when you leave.</p>
       <div class="btns mt"><button class="btn danger" data-a="delWorkout" data-id="${w.id}">Delete workout</button><button class="btn pri" data-a="back">Done</button></div>`;
   } else {
-    h += `<p class="muted tiny mt">Values entered here become the starting targets when you start this routine. Changes save automatically.</p>
+    h += `<p class="muted tiny mt">Values entered here are used the first time you do an exercise. After that, your last workout's numbers show instead. Changes save automatically.</p>
       <div class="btns mt"><button class="btn danger" data-a="delTpl" data-id="${w.id}">Delete routine</button><button class="btn pri" data-a="back">Done</button></div>`;
   }
   const title = mode === 'active' ? 'Workout' : mode === 'history' ? 'Edit workout' : 'Edit routine';
