@@ -244,7 +244,7 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.20.2';
+const APP_VERSION = '4.20.3';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1667,7 +1667,7 @@ const ARULES = [
   [/^Started (.+)$/, t => `بدأت ${t}`],
   [/^Search (\d+) exercises…$/, n => `ابحث في ${N.ex(n)}…`],
   [/^Create “([\s\S]*)”$/, q => `إنشاء «${q}»`], [/^Add (\d+) exercises?$/, n => `إضافة ${N.ex(n)}`],
-  [/^(\d+) sets? ha(?:s|ve) values but (?:is|are) not checked\.$/, n => `${N.set(n)} بها قيم لكنها غير معلّمة كمنفذة.`],
+  [/^(\d+) sets? (?:is|are) not checked\. Marking done fills empty boxes with your last workout's numbers\.$/, n => `غير معلّم كمنفذ: ${N.set(n)}. عند التعليم كمنفذة تُملأ الخانات الفارغة بأرقام آخر حصة لك.`],
   [/^(\d+) empty sets? will be removed\.$/, n => `ستُحذف ${N.set(n)} فارغة.`],
   [/^Removed (\d+) incomplete sets?$/, n => `حُذفت ${N.set(n)} غير مكتملة`],
   [/^That's workout #(\d+)\. ([\s\S]+) · (.+)$/, (n, w, d) => `هذه الحصة رقم ${n}. ${T(w)} · ${d}`],
@@ -2838,6 +2838,8 @@ function prevSetsFor(exId, w) {
   }
   return null;
 }
+/* the last workout's numbers for set j; sets beyond its count use its final set */
+const prevSet = (prev, j) => prev ? prev[j] || prev[prev.length - 1] : null;
 function usageCounts() {
   const m = new Map(), last = new Map();
   for (const w of DB.workouts) for (const we of w.ex) {
@@ -3690,7 +3692,7 @@ function exCard(we, i, w, mode, ssLetters) {
   let num = 0;
   we.sets.forEach((s, j) => {
     const label = s.k === 'n' ? String(++num) : s.k.toUpperCase();
-    const p = prev && prev[j];
+    const p = prevSet(prev, j);
     h += `<div class="srow ${s.done && showChk ? 'done' : ''}" ${grid} data-s="${s.id}">
       <button class="sk k-${s.k}" data-a="setMenu" data-we="${we.id}" data-s="${s.id}" title="${KIND[s.k]} — tap for options">${label}</button>
       <button class="pv" data-a="usePrev" data-we="${we.id}" data-s="${s.id}" title="${p ? 'Copy previous values' : 'No previous data'}">${p ? esc(fmtSetShort(type, p, u)) : '—'}</button>
@@ -3832,13 +3834,13 @@ async function finishWorkout() {
   const w = DB.active;
   if (!w) return;
   let pending = 0, empty = 0, doneN = 0;
-  for (const we of w.ex) { const t = exOf(we).type; for (const s of we.sets) { if (s.done) doneN++; else if (setHasAny(t, s)) pending++; else empty++; } }
+  for (const we of w.ex) { const t = exOf(we).type; const prev = prevSetsFor(we.exId, w); for (const s of we.sets) { if (s.done) doneN++; else if (setHasAny(t, s) || prev) pending++; else empty++; } }
   if (pending) {
-    const r = await ask('Unfinished sets', `${pending} set${pending > 1 ? 's have' : ' has'} values but ${pending > 1 ? 'are' : 'is'} not checked.`, [
+    const r = await ask('Unfinished sets', `${pending} set${pending > 1 ? 's are' : ' is'} not checked. Marking done fills empty boxes with your last workout's numbers.`, [
       {label: 'Mark them done', value: 'mark', cls: 'pri'}, {label: 'Discard unchecked sets', value: 'drop'}, {label: 'Keep working', value: null}]);
     if (!r) return;
     if (r === 'mark') {
-      for (const we of w.ex) { const t = exOf(we).type; for (const s of we.sets) if (!s.done && setHasAny(t, s)) { fillFromPrev(we, s, w); if (setComplete(t, s)) { s.done = true; doneN++; } } }
+      for (const we of w.ex) { const t = exOf(we).type; for (const s of we.sets) if (!s.done) { fillFromPrev(we, s, w); if (setComplete(t, s)) { s.done = true; doneN++; } } }
     }
   } else if (!doneN) {
     const r = await ask('No completed sets', 'Nothing has been checked off yet.', [{label: 'Discard workout', value: 'discard', cls: 'dangerf'}, {label: 'Keep working', value: null}]);
@@ -3866,7 +3868,7 @@ function fillFromPrev(we, s, w) {
   const type = exOf(we).type;
   const prev = prevSetsFor(we.exId, w);
   const j = we.sets.indexOf(s);
-  const p = prev && prev[j];
+  const p = prevSet(prev, j);
   for (const f of TYPES[type].f) if (!isNum(s[f]) && p && isNum(p[f])) s[f] = p[f];
 }
 function showSummary(w) {
@@ -4638,7 +4640,7 @@ const A = {
     const r0 = findSet(el.dataset.we, el.dataset.s); if (!r0) return;
     const {ed, we, s} = r0;
     const prev = prevSetsFor(we.exId, ed.mode === 'template' ? null : ed.w);
-    const p = prev && prev[we.sets.indexOf(s)];
+    const p = prevSet(prev, we.sets.indexOf(s));
     if (!p) return;
     for (const f of TYPES[exOf(we).type].f) s[f] = p[f];
     save(); render();

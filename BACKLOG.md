@@ -2,6 +2,9 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.20.3
+- **Finishing with unchecked sets:** Finish offers "Mark them done" again when the boxes only show the last workout's numbers. Extra sets show them too, so ✓ works on every set of an exercise done before.
+
 ## Done in 4.20.2
 - **Routine editor text:** now says its values are only used the first time an exercise is done.
 

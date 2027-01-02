@@ -1,5 +1,5 @@
 /* IronLog offline cache. Bump CACHE when any listed file changes. */
-const CACHE = 'ironlog-v4.20.2';
+const CACHE = 'ironlog-v4.20.3';
 const FILES = ['./', './index.html', './IronLog.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 /* Exercise pictures have their own cache, kept between releases so they download once. Rename PICCACHE if a picture is replaced. */
 const PICCACHE = 'ironpics-1';
