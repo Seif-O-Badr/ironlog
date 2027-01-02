@@ -244,7 +244,7 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.20.0';
+const APP_VERSION = '4.20.1';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -3554,8 +3554,12 @@ function startView() {
 }
 function newWorkoutFrom(src, name) {
   return {id: uid(), name: name || src.name, start: Date.now(), end: null, notes: '', tplId: src.created ? src.id : src.tplId, fromId: src.created ? undefined : src.id,
-    ex: src.ex.map(we => ({id: uid(), exId: we.exId, n: we.n || exOf(we).name, notes: '', ss: we.ss, rest: we.rest,
-      sets: we.sets.map(s => ({id: uid(), k: s.k, w: s.w, r: s.r, t: s.t, d: s.d, rpe: null, done: false}))}))};
+    ex: src.ex.map(we => {
+      /* Once an exercise has history, sets start empty so the latest values show as the hint. Saved routine values are only for the first time. */
+      const prev = prevSetsFor(we.exId);
+      return {id: uid(), exId: we.exId, n: we.n || exOf(we).name, notes: '', ss: we.ss, rest: we.rest,
+        sets: we.sets.map(s => ({id: uid(), k: s.k, w: prev ? null : s.w, r: prev ? null : s.r, t: prev ? null : s.t, d: prev ? null : s.d, rpe: null, done: false}))};
+    })};
 }
 async function beginWorkout(w) {
   if (DB.active) {

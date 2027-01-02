@@ -2,6 +2,9 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.20.1
+- **Old weights stayed in the boxes:** starting a workout no longer fills in the routine's first saved weights and reps. Sets start empty with the latest ones as the grey hint; the checkmark logs them.
+
 ## Done in 4.20.0
 - **kg / lb per exercise:** a switch above the weights of each exercise, also during a workout. Converts that exercise only, and is remembered for it everywhere it shows.
 
