@@ -212,6 +212,8 @@ table.t th{font-size:11.5px;color:var(--tx3);text-transform:uppercase}
 .fig .fl{stroke:var(--tx3);opacity:.55}.fig .fp{stroke:#4a5468}.fig .fd{stroke:#5a6272}.fig .fe{fill:#5a6272}.fig .fw{fill:#39414f;stroke:#6b7383;stroke-width:2}
 .fig .fc{stroke:var(--tx3)}.fig .fb{stroke:var(--blue)}.fig .fr{stroke:#5a6272;stroke-width:4}.fig .fa{stroke:var(--tx3);stroke-width:2.5}
 .pho .mypic{width:100%;object-fit:contain}.pho .mypic[src$=png]{background:#fff}.pho .alt,.pho.bad .mypic,.pho.bad p{display:none}.pho.bad .alt{display:block}
+.vrow{display:flex;gap:12px;align-items:center;margin-top:12px;padding:8px;border-radius:12px;background:var(--card2);color:inherit;text-decoration:none}.vth{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#222}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth:after{content:"▶";position:absolute;inset:0;margin:auto;width:34px;height:24px;border-radius:7px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;line-height:24px;text-align:center}.vt{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.vid .ytf,.vid.gone .vrow{display:none}.vid.gone .ytf{display:flex}
 .mypic{display:block;max-width:100%;max-height:320px;margin:0 auto;border-radius:10px}
 /* Arabic: right to left, exercise names with the English small underneath */
 .en{display:block;font-size:11px;font-weight:500;color:var(--tx2);direction:ltr;text-align:right;line-height:1.3}
@@ -240,11 +242,11 @@ html[dir=rtl].nogap .chips>*+*{margin-left:0;margin-right:6px}
 <script>
 'use strict';
 /* =====================================================================
-   IronLog — offline workout tracker. Single file, no network, no deps.
+   IronLog — offline workout tracker. Single file, no deps. Only video thumbnails use the network.
    Data lives in localStorage (key ironlog.db). Weights stored in kg,
    distances in metres, durations in seconds, lengths in cm.
    ===================================================================== */
-const APP_VERSION = '4.21.0';
+const APP_VERSION = '4.22.0';
 const STORE_KEY = 'ironlog.db';
 const BACKUP_KEY = 'ironlog.db.autobackup';
 const SCHEMA = 3;
@@ -1563,15 +1565,319 @@ const phoFig = (ex, f, fig) => `<div class="pho"><img class="mypic" src="pics/${
 
 /* a YouTube search for any exercise, custom ones by their own name */
 const ytFind = ex => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(isAr() ? 'شرح تمرين ' + ex.name : ex.name + ' exercise how to');
-function mediaCard(ex, tv) {
-  const own = PICS[ex.id], fig = own ? '' : ex.builtin ? FIG(ex) : '', yt = (DB.exPrefs[ex.id] || {}).yt || '';
-  const vid = yt && (tv.media ? tv.media === 'yt' : !own && !fig);
+/* a how-to video for every built-in exercise: id|video|title. Only the title is saved; the thumbnail loads from YouTube when online. */
+const VID = {};
+`bench-press|YwK4sbSrtso|Simplify The Bench Press
+incline-bench-press|SrqOu55lrYU|How To: Incline Barbell Bench Press | 3 GOLDEN RULES! (MADE BETTER!)
+decline-bench-press|Kgi_PRr9uhM|Decline Bench Press
+paused-bench-press|IChCJIGfmQI|Paused bench press: build strength by pausing on your chest | technique and tips
+floor-press|UZ5q5msWeVk|Floor Barbell Press
+dumbbell-bench-press|Y_7aHqXeCfQ|How To: Dumbbell Bench Press | 3 GOLDEN RULES
+incline-dumbbell-press|hChjZQhX1Ls|How To: Dumbbell Incline Press | 3 GOLDEN RULES (MADE BETTER!)
+decline-dumbbell-press|sbHJHBrrgXI|Dumbbell Decline Press
+dumbbell-fly|MxfVDZrsdZ0|How To: Flat Dumbbell Fly
+incline-dumbbell-fly|idAvu2HvqSQ|HOW TO: Incline Dumbbell Fly || PERFECT FORM (GROWTH & STRENGTH)
+dumbbell-pullover|Q8l6ykgnmPM|How to PROPERLY Dumbbell Pullover for a BIG Chest | Fix Your Dumbbell Pullover Form NOW!
+squeeze-press|1iQt5BwSWYg|How To Do A Dumbbell Squeeze Press
+smith-machine-bench-press|z_r6hDOYtO0|How To: Smith Machine- Bench Press
+smith-machine-incline-press|b8DqTO6ak0k|How To: Smith Machine- Incline Bench Press
+chest-press-machine|zgP-UCKGe24|How to PROPERLY Chest Press Machine Press (LEARN FAST)
+incline-chest-press-machine|ig0NyNlSce4|How To: Incline Chest Press (Hammer Strength)
+decline-chest-press-machine|V0vu5fnvSvY|Iso-Lateral Decline Chest Press | Hammer Strength Plate Loaded
+pec-deck|H4mVGHaK2f4|How to PERFECT The Pec Deck | (CHEST FLY MISTAKES & TIPS)
+cable-crossover|Iwe6AmxVf7o|How To: High Cable Chest Fly
+low-to-high-cable-fly|eQ_NBB6OBH4|HOW TO: Chest "Low-To-High" Cable Fly (BIGGER UPPER CHEST) || PERFECT FORM
+high-to-low-cable-fly|8Um35Es-ROE|How To: Cable Fly (High-To-Low) || 3 GOLDEN RULES
+cable-chest-press|QhxFLOiNN8g|How To Do A STANDING CABLE CHEST PRESS | Exercise Demonstration Video and Guide
+cable-press-around|FXw1HDVOOh8|How To: Standing Cable Press Around
+larsen-press|FwO2j6bBHpw|How to Do the Larsen Press | Bench Press Variation for Strength & Stability
+close-grip-incline-bench-press|Ehk9n-wGoj0|Close Grip Incline Bench Press (How To & Coaching Points)
+landmine-press|7i64SnEJv6A|How To: Landmine Chest Press | TARGET UPPER & MIDDLE CHEST
+svend-press|cIoUZOnypS8|Svend Press | Exercise Guide
+push-up|wxhNoKZlfY8|How To: Push-Up
+weighted-push-up|jDvuRh9nYD4|Weighted Push-ups (Exercise Library)
+incline-push-up|y8I66lWtNB8|Incline Push Up: How To (3 steps to proper form)
+decline-push-up|SKPab2YC8BE|How To: Decline Push-Up
+chest-dip|8UugSoVJLag|How To: Chest OR Triceps Dip! 3 GOLDEN RULES! (MADE BETTER!)
+weighted-chest-dip|2i3o0bFZT_s|How To: Weighted Dip
+assisted-dip|kbmVlw-i0Vs|Exercise Tutorial: Assisted Dips
+deadlift|1ZXobu7JvvE|The Deadlift
+sumo-deadlift|39aRm1tIakE|Sumo Deadlift Breakdown
+deficit-deadlift|m7Q8igdp3lA|How To: Deficit Deadlift- Improve Form & Increase Your MAX
+paused-deadlift|eZsR8m9NEus|PAUSED DEADLIFT: Untamed Special
+rack-pull|P-Ir835AWhQ|How To: Rack Pull || Increase Your Deadlift MAX & Explosive Power!
+trap-bar-deadlift|5BpuTmfQjro|How to PROPERLY Trap Bar Deadlift (Avoid These 3 Common Mistakes)
+barbell-row|9efgcAjQe7E|How To: Barbell Bent-Over Row
+pendlay-row|Weu9HMHdiDA|How To: Pendlay Row || BUILD BIG LATS!
+yates-row|ZdOS_zNafwo|How To: Yates Row
+t-bar-row|j3Igk5nyZE4|How To: T-Bar Row
+seal-row|YjfeCqVSs5Y|Seal Row: Demonstration
+meadows-row|G-jU1aPVhnY|How to Meadows Row "The Right Way"
+dumbbell-row|2AUbzsDCgaQ|DB One Arm Row (Exercise Library)
+chest-supported-dumbbell-row|llFTFDwmGcw|How to PROPERLY Incline Dumbbell Row (CHEST SUPPORTED ROW DONE RIGHT)
+kroc-row|lL6fOrEPvQI|Kroc Rows Technique - Building Upper Back Size and Strength w/ Heavy, High Rep One Arm Dumbbell Rows
+seated-cable-row|7o2oolbmzeI|How To: Seated Cable Low-Row || PERFECT FORM
+wide-grip-seated-cable-row|YKAeU55CkVk|How To: Wide-Grip Low Row (LF Cable)
+single-arm-cable-row|WUVlks7G2GM|Cable Row Seated Single Arm: Demonstration
+lat-pulldown|CAwf7n6Luuc|How To: Lat Pulldown | 3 GOLDEN RULES
+close-grip-lat-pulldown|IjoFCmLX7z0|How To Do A Close Grip Lat Pulldown
+wide-grip-lat-pulldown|j6KuKd_N8uU|How to Do Wide Grip Lat Pulldowns Correctly
+reverse-grip-lat-pulldown|apzFTbsm7HU|How To: Reverse Lat Pulldown
+single-arm-lat-pulldown|HVLl83uA1e4|Unilateral Lat Pulldown
+straight-arm-pulldown|vJwAbr_pVVM|How to PROPERLY Straight-Arm Lat Pulldown for Bigger Lats
+machine-row|A3M3sdXTT9Y|How to PROPERLY Machine Row For Muscle Gain (FIX YOUR FORM NOW)
+chest-supported-t-bar-row-machine|FQyC1XtmRVQ|Chest Supported T-Bar Row Form Breakdown | Ultimate Guide for Back Strength
+machine-lat-pulldown|X5n55mMqSUs|Seated Lat Pulldown (Hammer Strength)
+machine-pullover|fSGG6hWstYs|Pullover | Hammer Strength Plate Loaded
+smith-machine-row|7PhvyukQ4Sw|How To: Smith Machine- Overhand-Grip Bent-Over Row
+pull-up|jgFel4wZl3I|Strict Pull Up - OPEX Exercise Library
+weighted-pull-up|2m58VKBEQuo|Weighted Pull-Up
+assisted-pull-up|smTsQQ1v8YY|How To: Assisted Pull Up Machine
+chin-up|brhRXlOhsAM|How to Perform Chin-Ups | Bodyweight Exercise Tutorial
+weighted-chin-up|bZ6Ysk9jf6E|How To: Weighted Chin-Up
+assisted-chin-up|bs02BThv4Lc|How To Do A MACHINE ASSISTED CHIN UP | Exercise Demonstration Video and Guide
+neutral-grip-pull-up|cd_38C6LuvY|Neutral Grip Pull-Up
+muscle-up|3SduiaXqAT4|Perfect Your Muscle-Up NOW!
+inverted-row|vLjmIznRFZY|Inverted Row: Demonstration
+back-extension|skXsFN8NfqU|Back Extension | Olympic Weightlifting Exercise Library
+weighted-back-extension|tIxtyWW0vF4|Movement Demo- Weighted Back Extensions - Rogue Fitness
+reverse-hyperextension|Vi5hwm0_NfQ|How to Reverse Hyper | The glute exercise you've been missing
+superman|r7u7aofrP3g|Superman Hold | Olympic Weightlifting Exercise Library
+jefferson-curl|lHybIJtacgU|Jefferson Curl | Olympic Weightlifting Exercise Library
+overhead-press|wol7Hko8RhY|"How To" OVERHEAD PRESS
+push-press|iaBVSJm78ko|The Push Press
+seated-barbell-press|oBGeXxnigsQ|How To: Seated Barbell Shoulder Press
+behind-the-neck-press|u8nTO9-fDY0|Behind The Neck Press Breakdown
+z-press|NFY2GxvOE5I|Barbell Z Press (Exercise Library)
+dumbbell-shoulder-press|GFblCmuEE18|HOW TO: Dumbbell Shoulder Press (BIGGER SHOULDERS & BIGGER BENCH PRESS!) || PERFECT FORM
+seated-dumbbell-press|lfb3ffbrd4Q|Seated Dumbbell Press | Shoulders | How-To Exercise Tutorial
+arnold-press|3VZGReJoRAM|How to PROPERLY Arnold Press for Muscle Gain
+smith-machine-shoulder-press|kYZ0aUEzgEQ|Exercise Tutorial: Shoulder Press On Smith Machine
+machine-shoulder-press|3R14MnZbcpw|How to PROPERLY Shoulder Machine Press (LEARN FAST)
+landmine-shoulder-press|PY9HorHANhc|How To PROPERLY Half Kneeling Landmine Press For Muscle Gain
+kettlebell-press|bqDq1RXrTGg|Single Arm Kettlebell Overhead Press: How To (3 steps to proper form)
+lateral-raise|IXeRFh9nUwk|How To PROPERLY Lateral Raise | 3 Common Lateral Raise Mistakes
+seated-lateral-raise|yKAxVcU3nfw|Seated Dumbbell Lateral Raises (Tutorial + Tips) | Team Evolve
+lean-away-lateral-raise|Qc3v4fAdv9c|DB Lean Away Lateral Raise
+cable-lateral-raise|qitQHqNZbeM|How to PROPERLY Cable Lateral Raise (TRY THIS!)
+machine-lateral-raise|NNAs8jx_zJI|How to PROPERLY Lateral Raise Machine (STOP THIS)
+front-raise|qqspuzxd94I|Front Raise | Nuffield Health
+cable-front-raise|RIAfO1-M_F4|Cable Front Raise | Olympic Weightlifting Exercise Library
+plate-front-raise|-TlT6aXNok4|Plate Front Raise | Shoulder | Strength and Conditioning Exercises
+rear-delt-fly|d1QEddtoOq0|How To Dumbbell Reverse Fly PROPERLY | MAXIMIZE REAR DELTS
+reverse-pec-deck|hmtnyIGgR9A|How To: Reverse Pec Deck Rear Delt Fly
+cable-rear-delt-fly|lq9K3lnHWKk|How To PROPERLY Perform a Standing Cable Rear Delt Fly
+cable-y-raise|NBkMIWWkIKQ|How To Cable Y-Raise (Grow Your Medial Delts) | Form Tutorial
+face-pull|rep-qVOkqgk|How To: Face Pull
+upright-row|amCU-ziHITM|How To: Barbell Upright Row
+cable-upright-row|pB7TZUzc1k0|Cable Upright Row (Exercise Library)
+pike-push-up|5wsTCNweCpQ|How to Perform the Pike Push | Bodyweight Shoulders Exercise Tutorial
+handstand-push-up|uZWjFe4fufA|How to HANDSTAND PUSHUP | Beginner Tutorial
+handstand-hold|iraiOM6I2yI|How to Perform Handstand Holds | Bodyweight Exercise Tutorial
+band-pull-apart|smSSXITNpCI|How To Do Band Pull Aparts
+external-rotation|vjUE_9BsPUU|Exercise Tutorial: Cable Machine Shoulder External Rotation
+barbell-shrug|jTVbilkxSAk|HOW TO BUILD BIG TRAPS WITH BARBELL SHRUGS || 3 GOLDEN RULES
+dumbbell-shrug|xDt6qbKgLkY|How To: Dumbbell Shrug
+trap-bar-shrug|dAg1Kaevqj0|Trap Bar Shrug
+smith-machine-shrug|8ppOGwvaFko|Exercise Tutorial: Smith Machine Shrugs
+cable-shrug|0-6N0SVVjvE|Low Cable Shrug
+machine-shrug|8Qla9t5I8rc|Standing Calf-Machine Shrug
+barbell-curl|QZEqB6wUPxQ|How To: Barbell Bicep Curl | 3 GOLDEN RULES
+ez-bar-curl|-gSM-kqNlUw|EZ Bar Curl - OPEX Exercise Library
+dumbbell-curl|cBSD6mQIPQk|Dumbbell Bicep Curl | Nuffield Health
+alternating-dumbbell-curl|XhHNeSjL_gQ|How To: Alternating Standing Supinating Dumbbell Bicep Curl
+hammer-curl|tvRlfjjH5NA|Simplified: Hammer Curl
+cross-body-hammer-curl|7MrzVaPM0Uw|Cross Body Hammer Curl (Exercise Library)
+incline-dumbbell-curl|soxrZlIl35U|How To: Seated Incline Dumbbell Bicep Curl
+concentration-curl|Jvj2wV0vOYU|How To: Dumbbell Concentration Curl
+preacher-curl|e7X6G07KnPI|EZ bar preacher curl: strict curls for your biceps | technique and tips
+dumbbell-preacher-curl|2o7eZf_aF3A|Single-Arm Dumbbell Preacher Curl | Olympic Weightlifting Exercise Library
+machine-preacher-curl|VUxZuml-jNE|Machine Preacher Curl | FULL TUTORIAL | Short head of biceps | Bodybuilding | Atlasthetics
+machine-bicep-curl|QElooWsIgSs|How to PROPERLY Bicep Curl Machine Press (LEARN FAST)
+spider-curl|BsE9zhhTU1A|How To: Spider Curl - Ultimate Bicep Isolator! (PERFECT FORM)
+drag-curl|LMdNTHH6G8I|How To: Barbell Drag Curl (Increase Bicep Peaks!)
+zottman-curl|ZrpRBgswtHs|How To: Zottman Curl
+cable-curl|2MUEL4nL6hA|How to PROPERLY Cable Bicep Curl For Bigger Biceps (EASY FIX)
+rope-hammer-curl|1Quc_tOv97I|How To: Rope Hammer Curl
+bayesian-cable-curl|0W2pk4rhfd8|Bayesian Curl Masterclass: Tips, Tricks, and Setup for Maximum Bicep Gains 💪
+overhead-cable-curl|Okl64XegSu0|How To: High Cable Biceps Curl
+band-curl|CQEbHj-fJNw|Bicep Curl with Resistance Band
+triceps-pushdown|i14hrj7l7CI|How To Properly Do Tricep Pushdowns (TRY THIS!)
+rope-pushdown|n2FSCB4vRSA|How to PROPERLY Do Cable Rope Pushdowns
+reverse-grip-pushdown|nFoOW6zy6Bw|How To: Cable Reverse Grip Tricep Pushdowns
+single-arm-cable-pushdown|oxXEsQgIUrM|Single-Arm Tricep Pushdown | Olympic Weightlifting Exercise Library
+overhead-cable-triceps-extension|GzmlxvSFE7A|How to PROPERLY Overhead Cable Tricep Extension | Fix Your Tricep Extension Form NOW!
+skull-crusher|D47mYdoKllE|EZ Bar Skull Crushers - Triceps Exercise
+dumbbell-skull-crusher|ot0OGphP5KE|Simplified: Dumbbell Skullcrusher Blow Up Your Triceps
+overhead-dumbbell-triceps-extension|2jl4M0Dnq4c|How to PROPERLY Single Arm Overhead Dumbbell Tricep Extension
+dumbbell-kickback|6HU218LHxEw|Tricep Kickback | Nuffield Health
+close-grip-bench-press|UYJsFzqdgK4|HOW TO: Close-Grip Bench Press (TRICEPS BUILDER) || PERFECT FORM
+cross-body-cable-triceps-extension|ABy5Yo1_ONo|How To Do: Cable Triceps Extension - Standing Crossbody | Arm Workout Exercise
+jm-press|hOCW9cE-GJg|The Official JM Press Tutorial
+tate-press|IgSjoXbpy1M|How To: Tate Press | INCREASE YOUR BENCH & BUILD BIGGER TRICEPS!
+machine-triceps-extension|GwOKIDT4h60|How To: Triceps Extension (Hammer Strength)
+machine-dip|Zg0tT27iYuY|How To: Seated Dip Machine
+triceps-dip|sM6XUdt1rm4|How To: Dip- Learn The Differences Between Targeting Your Chest Or Triceps!
+weighted-triceps-dip|UZ_kEpmACZ4|Movement Demo - Weighted Dips
+bench-dip|c3ZGl4pAwZ4|How To: Bench Dip
+diamond-push-up|J0DnG1_S92I|How To: Diamond Push-Up
+reverse-curl|didEQUuieRQ|How To: Reverse Barbell Curl | BICEPS BUILDER
+wrist-curl|lA3QwdAn19Y|Barbell Wrist Curl | Olympic Weightlifting Exercise Library
+reverse-wrist-curl|hCMC4Vh2g_s|How to: Reverse Wrist Curl | COMPLETE GUIDE | Strengthen Wrist and Fix Elbow Pain
+dumbbell-wrist-curl|VGkF2NTtao0|Dumbbell Wrist Curl | Olympic Weightlifting Exercise Library
+wrist-roller|-lOFG0U_rlY|Wrist Roller - Forearm Exercise - Bodybuilding.com
+farmer-s-walk|E94UNm8fD-4|How To Do The Farmers Walk Exercise PROPERLY (Step-By-Step Tutorial)
+farmer-s-hold|RJf3s7r6GPU|Dumbbell Static Holds | Build Your Grip Strength and Forearm Size
+plate-pinch|UAEEyglVogw|Exercise Tutorial: Plate Pinch
+dead-hang|0Bx_Ap7-EwU|Dead Hang
+gripper|4vyQMJqKPYY|How to Use the Captains of Crush Hand Grip Strength Exerciser
+crunch|KI_J8-kAFKE|How to Perform Crunches | Bodyweight Abs Exercise
+cable-crunch|AV5PmZJIrrw|How to PROPERLY Cable Crunch to Shape Your Abs (How to Kneeling Cable Abdominal Crunch)
+machine-crunch|fl9FSpCpvq0|How To Ab Crunch Machine For A Six pack (How To Use The Ab Machine At The Gym)
+sit-up|onaQ0v_J5uU|How To Sit up | Nuffield Health
+decline-sit-up|QhGU5cmNZds|How To: Decline Sit-Up
+weighted-decline-sit-up|qjfHLvhgtI4|Weighted Decline Sit-Up
+hanging-leg-raise|PjlPiVTtWA4|Hanging Leg Raise (HLR) | Olympic Weightlifting Exercise Library
+hanging-knee-raise|F3-vRC8f5IY|Simplified: Hanging Knee Raise
+captain-s-chair-leg-raise|nBsP27-x7LU|How To Do A CAPTAIN'S CHAIR LEG RAISE | Exercise Demonstration Video and Guide
+lying-leg-raise|HPXqFqBK728|Lying Leg Raise: Demonstration
+toes-to-bar|G9WYd3PXxCA|How To: Toe-2-Bar
+ab-wheel-rollout|keNX3PT_od0|Master the Ab Rollout In 4 Minutes: Tips, Mistakes, and Progressions
+russian-twist|N-arXZs-H70|Russian Twist | Olympic Weightlifting Exercise Library
+bicycle-crunch|lv6BT8_5iIs|How to Perform Bicycles | Core Bodyweight Exercise Tutorial
+mountain-climber|J1VmhHODQ_E|How To Mountain Climbers | Nuffield Health
+dead-bug|ZtwcT5g4Tb8|Dead Bug | Olympic Weightlifting Exercise Library
+v-up|wRCgPeligF4|How To: V-Up (Hardcore Abdominal Exercise)
+dragon-flag|pvz7k5gO-DE|Master the DRAGON FLAG | Learn in 5 Minutes
+plank|A2b2EmIg0dA|How To Plank (Proper Form | Cues | Progressions)
+side-plank|44ND4bOB-T0|How to do a Side Plank | Proper Form & Technique | NASM
+weighted-plank|uRnkX3RATpM|Weighted Front Plank
+hollow-body-hold|EsnM8eBtazU|Hollow Body Hold - OPEX Exercise Library
+l-sit|FTKGY4W0ppw|L-Sit Buliding Core Strength with Josh Everett - How To and Scaling Options
+pallof-press|Te5VAYXy0wQ|Quick How To: Pallof Press
+cable-woodchop|Gwcf4TOj1hc|Cable woodchop: train your obliques with a diagonal pull | technique and tips
+suitcase-carry|cF_CrM2eC4U|How To Suitcase Carry
+back-squat|SW_C1A-rejs|How To: Deep Barbell Back Squat
+low-bar-squat|vmNPOjaGrVE|How To Squat: Low Bar
+front-squat|tlfahNdNPPI|How To: Front Squat (Barbell)
+pause-squat|6HjUsvToCXw|Pause Squat: Demonstration
+box-squat|_fMTOsnkVoI|Box Squat: Demonstration
+safety-bar-squat|HPRpKD4oP4c|Safety Bar Squat: Demonstration
+zercher-squat|vpy4ADmlo1E|How To: Zercher Squat
+overhead-squat|pn8mqlG0nkE|The Overhead Squat
+goblet-squat|MeIiIdhvXT4|How To: Goblet Squat
+smith-machine-squat|AHnX-aimA4E|How To: Smith Machine- Squat
+hack-squat|fE5BWPy7uRc|How To PROPERLY Hack Squat With Proper Form
+pendulum-squat|RVbNXFBRe1k|Pendulum-X Squat | Hammer Strength Plate Loaded
+belt-squat|z4EPh7rwzfY|Belt Squat | Hammer Strength Plate Loaded
+v-squat|h4eE6-Hs2hQ|How To Do A MACHINE V-SQUAT (Hammer Strength) | Exercise Demonstration Video and Guide
+leg-press|oujca3_Shgw|How To: Leg Press (Cybex)
+single-leg-leg-press|xT5-HS6e9O4|How To: One-Leg Press (Cybex)
+leg-extension|YyvSfVjQeL0|How To: Leg Extension (Cybex)
+single-leg-extension|I1F58vIjbvc|How To: Seated Single-Leg Extension (Cybex)
+bulgarian-split-squat|2C-uNgKwPLE|How To: Bulgarian Split Squat
+barbell-bulgarian-split-squat|7_kI9wSskjI|Barbell Bulgarian Split Squats (Tutorial + Tips) | Team Evolve
+split-squat|bGCKsrdzV7E|Split Squat - Short Demo
+walking-lunge|HYDtZ6bvd5k|Walking Lunges - Short Demo - Train Heroic
+barbell-lunge|0_9sJd9P8M0|How To: Barbell Stepping Lunge
+reverse-lunge|sjlsISvHyZs|How To: Dumbbell Reverse Lunge
+smith-machine-lunge|EY5jdCxRkbY|Smith Machine Lunge
+step-up|Zp7RG4jFScw|Dumbbell Step Up - OPEX Exercise Library
+sissy-squat|VUiFlZ2FsKA|How To: Sissy Squat
+bodyweight-squat|cO0NnndLzhI|Technogym Fundamentals: The Bodyweight Squat
+pistol-squat|7NvOuty_Fnc|How To: Pistol Squat - Build Leg Strength & Correct Muscle Imbalances!
+jump-squat|DeTBwEL4m7s|How To: Squat Jump
+box-jump|hxldG9FX4j4|How To: Box Jump
+wall-sit|y-wV4Venusw|How To: Wall-Sit
+romanian-deadlift|JCXUYuzwNrM|How To: Romanian Deadlift (Barbell)
+dumbbell-romanian-deadlift|FQKfr1YDhEk|How To: Dumbbell Romanian Deadlift
+stiff-leg-deadlift|1uDiW5--rAE|How To: Barbell Stiff-Leg Deadlift
+single-leg-romanian-deadlift|gz9l8UA_KXs|How to Perform Single Leg Romanian Deadlifts | Bodyweight Exercise Tutorial
+good-morning|5Xj6XUa77qc|How To: Good Mornings
+lying-leg-curl|LxI-ec8cQYo|Lying Leg Curl
+seated-leg-curl|ELOCsoDSmrg|How To: Seated Leg Curl (Cybex)
+standing-leg-curl|Z053-kKjesQ|How To: Standing Leg Curl (BM)
+nordic-curl|yfBOocr2fHA|Nordic Hamstring Curl Breakdown
+glute-ham-raise|Uojxz9W6khI|Glute-Ham Raise: How To
+stability-ball-leg-curl|rqRQJ2ji3qw|How To Do Swiss Ball Hamstring Curls
+kettlebell-swing|MfnD6MUubv4|Kettlebell Swing | Coaching Tips
+hip-thrust|gTngSAey_Gw|Barbell Hip Thrust Breakdown
+machine-hip-thrust|tztHvSLdXLA|How to PROPERLY Machine Hip Thrust (FIX YOUR FORM NOW)
+smith-machine-hip-thrust|qKz4Va7GkUI|Smith Machine Hip Thrust | Set Up | Demonstration
+glute-bridge|ylpfCk3i-0Y|How To: Barbell Glute Bridge
+bodyweight-glute-bridge|8bbE64NuDTU|How To: Glute Bridge
+single-leg-hip-thrust|nOBGqh44dGM|Bodyweight Single Leg Hip Thrust
+cable-kickback|5jJNfIlKTmg|How to PROPERLY Cable Glute Kickback (GROW YOUR GLUTES)
+glute-kickback-machine|24pvhNOoK80|How To Do A STANDING SINGLE LEG GLUTE KICKBACK MACHINE (Life Fitness) | Exercise Demonstration Video
+cable-pull-through|DbSF7ipBh5Y|How to PROPERLY Perform a Glute Pull Through | Fix Your Cable Pull Through Form NOW!
+frog-pump|HyCiZVMMDW4|Frog Pumps: A Highly Effective Bodyweight Glute Activation Drill
+hip-abduction-machine|2b97cvyH9sE|How To: Hip Abduction (Cybex)
+cable-hip-abduction|1rbpTTzEnV4|How To: Hip Abduction (LF Cable)
+banded-lateral-walk|pzQ2M_iY0D8|Banded Lateral Walks
+hip-adduction-machine|GmRSV_n2E_0|How To: Hip Adduction (Cybex)
+cable-hip-adduction|5Mkus4JdXDE|How To: Hip Adduction (LF Cable)
+copenhagen-plank|YRRnnZsRs9U|How to Set Up, Perform, & Program Copenhagen Planks (Progressions | Regressions | Alternatives)
+standing-calf-raise|YMmgqO8Jo-k|How To: Standing Calf (BM)
+seated-calf-raise|6O5hh1rBtx8|How to PROPERLY Calf Raise (SEATED CALF RAISE TIPS)
+leg-press-calf-raise|OMUvfMZOcSA|Exercise Tutorial: Calf Raise On Leg Press Machine
+smith-machine-calf-raise|FNdI5TynYxs|How To Do A STANDING SMITH MACHINE CALF RAISE ON STEP | Exercise Demonstration Video and Guide
+donkey-calf-raise|FtD0qv9P7O0|Donkey Calf Raise
+single-leg-calf-raise|MSTU5TNOqn8|The Single-Leg Calf Raise
+bodyweight-calf-raise|Wh8EXjjr6JU|Bodyweight Calf Raises (Exercise Library)
+tibialis-raise|S-8UOBHYc9w|Tibialis Raises - Quick How-To
+neck-curl|o78kjeBJUBQ|How To: Weight Plate Neck Curl
+neck-extension|hYqVUHC-GhE|How To: Weight Plate Neck Extension
+power-clean|S-7yaBreTN0|How to Power Clean like a Champion - Train Heroic
+hang-clean|wp-32omo-Z8|Hang Clean - Instructional
+clean-and-jerk|jE2jyHGtKyk|Clean and Jerk: Demonstration
+snatch|N6P9ToxWpP4|Snatch: Demonstration
+hang-snatch|d2-rVv8CXfc|Hang Snatch: Demonstration
+push-jerk|VrHNJXoSyXw|The Push Jerk
+thruster|lHdQ6z5Sm7A|Thruster Tips
+clean-and-press|AsqaWBIz2FM|Clean and Press | Nuffield Health
+dumbbell-snatch|QZUXsudVSfo|Technogym Fundamentals: The Dumbbell Snatch
+man-maker|2-6EPLtSLwU|How To Do Man Makers | Exercise Guide
+kettlebell-snatch|BnQ_cGKWCTk|Kettlebell Snatch - Instructional
+kettlebell-clean|rgRp2GdwdyM|KB Clean Breakdown
+turkish-get-up|jDs026XsshA|Turkish Get Up
+burpee|hX9z7uUBJOY|How To: Burpee
+sled-push|rB4LFuZM_i8|Sled Push
+sled-pull|D7PdhZXG4iI|Hand-Over-Hand Sled Pull
+battle-ropes|FSrWqBV1zXM|How to Use Battle Ropes Correctly
+medicine-ball-slam|EsAhU1jHpiQ|Med Ball Slams (Exercise Library)
+wall-ball|jCSoA4amHj4|Movement Demo - The Wall Ball Shot
+tire-flip|8_YGpXYNGF4|STRONGMAN/CROSSFIT - How to Flip a Tire
+stretching|I0-09OdBKTg|15 Min Full Body Stretch & Cool Down - Do This After Your Workout
+foam-rolling|zUu0zs9WeSg|Foam Rolling For Recovery | 6 Minute FOLLOW ALONG Routine
+running|brFHyOtTwH4|What Is Perfect Running Form? | Run Technique Tips For All Runners
+treadmill|b7PhZ5KMVNw|Beginner's Guide: Treadmill
+incline-walk|Ii71nAaRc_8|Incline Walking On The Treadmill (Tutorial + Tips) | Team Evolve
+walking|P9MiooDjeUk|4 Tips to Perfect Walking Posture
+hiking|HYdYCeBAkK8|How to Hike Uphill More Efficiently | Efficient Uphill Hiking Principles
+sprints|7lJcPDfuh1Y|How To: Sprint
+cycling|8sMwG6PLh5o|How to Ride a Road Bike
+stationary-bike|rlOOqDgDU3U|How to Set Up an Exercise Bike for Proper Fit
+assault-bike|RPY7HTGfOiU|How to Use an Assault Bike
+rowing-machine|4zWu1yuJ0_g|Correct Rowing Machine Technique, Improve Your Rowing | Concept2
+ski-erg|w_V3fyOT4ec|The Ski Erg Breakdown
+elliptical|tbChqvQ4LHQ|Elliptical Machine (Tutorial + Tips) | Team Evolve
+swimming|6_vXycbD2TM|Learn To Swim Freestyle | A Simple Step-By-Step Guide
+stair-climber|3em7OSwezhI|How to PROPERLY USE The StairMaster (STOP THIS!)
+jump-rope|Y3wzaWE9QRY|Jump rope tutorial for beginners: the basic bounce
+hiit|KubyEheuXOs|What is HIIT? High Intensity Interval Training explained.`.split('\n').forEach(l => { const [id, v, ...t] = l.split('|'); VID['b_' + id] = [v, t.join('|')]; });
+/* the exercise's video as a thumbnail and title, or a search when there is none (or YouTube no longer has it) */
+function vidRow(ex) {
+  const yt = (DB.exPrefs[ex.id] || {}).yt || '', v = yt ? [yt.replace(/^.*youtu\.be\/([\w-]{11}).*$/, '$1'), ''] : ex.builtin && VID[ex.id];
+  const find = `<a class="btn block mt ytf" href="${esc(ytFind(ex))}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">▶ Find on YouTube</a>`, net = '<p class="muted tiny" style="text-align:center;margin:6px 0 0">Opens YouTube, so it needs internet.</p>';
+  if (!v) return find + net;
+  return `<div class="vid"><a class="vrow" href="${esc(yt || 'https://www.youtube.com/watch?v=' + v[0])}" target="_blank" rel="noopener"><span class="vth"><img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()" onload="if(this.naturalWidth<200)this.closest('.vid').classList.add('gone')"></span><span class="vt">${v[1] ? `<bdi class="nt">${esc(v[1])}</bdi>` : '<span>Your saved video</span>'}</span></a>${find}${net}${yt ? '<div class="btns mt"><button class="btn sm" data-a="exYtDel">Remove saved video</button></div>' : ''}</div>`;
+}
+function mediaCard(ex) {
+  const own = PICS[ex.id], fig = own ? '' : ex.builtin ? FIG(ex) : '';
   const picBtn = `<label class="btn sm">📷 ${own ? 'Change picture' : ex.builtin ? 'Use my own picture' : 'Add picture'}<input type="file" accept="image/*" data-in="expic" data-id="${esc(ex.id)}" style="display:none"></label>`;
-  return `<div class="card">${yt ? `<div class="seg">${[['pic', 'Picture'], ['yt', 'Video']].map(([k, l]) => `<button class="${(k === 'yt') === !!vid ? 'on' : ''}" data-a="exMedia" data-m="${k}">${l}</button>`).join('')}</div>` : ''}
-    ${vid ? `<a class="btn block" href="${esc(yt)}" target="_blank" rel="noopener" style="padding:26px 14px;color:inherit;text-decoration:none">▶ Watch on YouTube</a><p class="muted tiny" style="text-align:center;margin:6px 0 0">Opens YouTube, so it needs internet.</p>`
-      : own ? `<img class="mypic" src="${esc(own)}" alt="${esc(ex.name)}">` : fig && PHO[ex.id] ? phoFig(ex, PHO[ex.id], fig) : fig ? fig + `<p class="muted tiny" style="text-align:center;margin:6px 0 0">Working muscle in orange</p>` : '<div class="empty" style="padding:14px 10px">No picture yet.</div>'}
-    <div class="btns mt">${vid ? '<button class="btn sm" data-a="exYt">Change or remove link</button>' : picBtn + (own ? `<button class="btn sm danger" data-a="exPicDel">${PHO[ex.id] ? 'Use the app\'s picture' : ex.builtin ? 'Use the drawing' : 'Remove picture'}</button>` : '') + (yt ? '' : '<button class="btn sm" data-a="exYt">Add YouTube link</button>')}</div>
-    ${yt ? '' : `<a class="btn block mt" href="${esc(ytFind(ex))}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">▶ Find on YouTube</a><p class="muted tiny" style="text-align:center;margin:6px 0 0">Opens YouTube, so it needs internet.</p>`}</div>`;
+  return `<div class="card">${own ? `<img class="mypic" src="${esc(own)}" alt="${esc(ex.name)}">` : fig && PHO[ex.id] ? phoFig(ex, PHO[ex.id], fig) : fig ? fig + `<p class="muted tiny" style="text-align:center;margin:6px 0 0">Working muscle in orange</p>` : '<div class="empty" style="padding:14px 10px">No picture yet.</div>'}
+    <div class="btns mt">${picBtn + (own ? `<button class="btn sm danger" data-a="exPicDel">${PHO[ex.id] ? 'Use the app\'s picture' : ex.builtin ? 'Use the drawing' : 'Remove picture'}</button>` : '')}</div>
+    ${vidRow(ex)}</div>`;
 }
 
 /* ---------------- Arabic ----------------
@@ -2154,7 +2460,7 @@ Exercises in library|التمارين في المكتبة
 Workouts logged|الحصص المسجلة
 Lifetime volume|الحجم الكلي
 Using since|تستخدمه منذ
-Works fully offline. No accounts, no tracking, no network requests. YouTube opens outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.|يعمل بالكامل بدون إنترنت. لا حسابات ولا تتبع ولا اتصال بالشبكة. يُفتح YouTube خارج التطبيق. أقصى وزن مقدّر (1RM) يظهر فقط في الحاسبة، وهو متوسط معادلات Epley وBrzycki وLombardi. لا تدخل مجموعات الإحماء في الأرقام القياسية أو الحجم.
+Works fully offline. No accounts, no tracking. Only the video thumbnails load from YouTube, and videos open outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.|يعمل بالكامل بدون إنترنت. لا حسابات ولا تتبع. صور الفيديوهات فقط تُحمَّل من YouTube، وتُفتح الفيديوهات خارج التطبيق. أقصى وزن مقدّر (1RM) يظهر فقط في الحاسبة، وهو متوسط معادلات Epley وBrzycki وLombardi. لا تدخل مجموعات الإحماء في الأرقام القياسية أو الحجم.
 That is not valid JSON|هذا ليس ملف JSON صالحًا
 No workouts list found — is this an IronLog backup?|لم يتم العثور على حصص. هل هذه نسخة احتياطية من IronLog؟
 Not a valid IronLog data object|هذه ليست بيانات IronLog صالحة
@@ -2248,22 +2554,16 @@ Public domain|ملكية عامة
 Exercise pictures|صور التمارين
 Pictures were cropped and made smaller.|تم قص الصور وتصغيرها.
 Start and finish pictures|صور البداية والنهاية
-Picture|صورة
-Video|فيديو
-Watch on YouTube|شاهد على YouTube
 Find on YouTube|ابحث على YouTube
 Opens YouTube, so it needs internet.|يفتح YouTube، لذلك يحتاج إلى إنترنت.
 Working muscle in orange|العضلة العاملة باللون البرتقالي
 No picture yet.|لا توجد صورة بعد.
-Change or remove link|تغيير الرابط أو حذفه
-Add YouTube link|إضافة رابط YouTube
-YouTube link|رابط YouTube
-Paste a YouTube link. Leave it empty to remove it.|الصق رابط YouTube. اتركه فارغًا لحذفه.
-That is not a YouTube video link|هذا ليس رابط فيديو على YouTube
+Your saved video|الفيديو الذي حفظته
+Remove saved video|حذف الفيديو المحفوظ
+Remove saved video?|حذف الفيديو المحفوظ؟
+Video removed|تم حذف الفيديو
 Picture saved|تم حفظ الصورة
 Picture removed|تم حذف الصورة
-Link saved|تم حفظ الرابط
-Link removed|تم حذف الرابط
 Working…|جارٍ التجهيز…
 IronLog|IronLog
 RPE|RPE
@@ -4128,7 +4428,7 @@ function exDetailView(tv) {
     ${noteLine('perm', pref.note, {act: `data-a="note" data-k="exp" data-id="${esc(ex.id)}"`})}${lastN ? noteLine('temp', lastN.text, {label: lastLabel(lastN)}) : ''}
     <div class="seg">${[['summary','Summary'],['history','History'],['chart','Chart']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="exTab" data-t="${k}">${l}</button>`).join('')}</div>`;
   if (tab === 'summary') {
-    if (!ex.missing) h += mediaCard(ex, tv);
+    if (!ex.missing) h += mediaCard(ex);
     const rec = recordsFrom(pairs, type);
     const totalSets = pairs.reduce((a, p) => a + p.we.sets.filter(isWorking).length, 0);
     h += `<div class="stat-grid"><div class="stat"><b>${pairs.length}</b><span>Sessions</span></div><div class="stat"><b>${totalSets}</b><span>Working sets</span></div><div class="stat"><b>${pairs.length ? relDays(pairs[0].w.start) : '—'}</b><span>Last done</span></div></div>`;
@@ -4393,7 +4693,7 @@ function aboutView() {
   const h = `<div style="text-align:center;padding:20px 0"><div style="font-size:54px">🏋️</div><h2>IronLog</h2><p class="muted">Version ${APP_VERSION} · data schema ${SCHEMA}</p></div>
     <div class="card"><div class="kv"><span>Exercises in library</span><b>${BUILTIN.length} + ${DB.custom.filter(c => !c.archived).length} custom</b></div><div class="kv"><span>Workouts logged</span><b>${DB.workouts.length}</b></div>
     <div class="kv"><span>Lifetime volume</span><b>${fmtBig(wToDisp(total))} ${S().unit}</b></div><div class="kv"><span>Using since</span><b>${fmtDate(DB.created)}</b></div></div>
-    <p class="muted small">Works fully offline. No accounts, no tracking, no network requests. YouTube opens outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.</p>
+    <p class="muted small">Works fully offline. No accounts, no tracking. Only the video thumbnails load from YouTube, and videos open outside the app. Estimated 1RM appears only in the 1RM calculator, which averages the Epley, Brzycki and Lombardi formulas. Warm-up sets are excluded from records and volume.</p>
     <div class="card"><h3>Exercise pictures</h3><div class="kv"><span>Start and finish pictures</span><span class="small">${phoCredit('')}</span></div>${Object.keys(PHOBY).map(f => { const ids = Object.keys(PHO).filter(k => PHO[k] === f); return `<div class="kv"><span>${ids.map(k => esc(EXMAP.get(k).name)).join(', ')}</span><span class="small" style="text-align:end">${phoCredit(f)}</span></div>`; }).join('')}<p class="muted tiny">Pictures were cropped and made smaller.</p></div>`;
   return {title: 'About', back: true, body: h};
 }
@@ -4716,19 +5016,8 @@ const A = {
   exTab: el => { topView().tab = el.dataset.t; render(); },
   exMetric: el => { topView().metric = el.dataset.m; render(); },
   exRange: el => { topView().range = el.dataset.r; render(); },
-  exMedia: el => { topView().media = el.dataset.m; render(); },
   exPicDel: async () => { if (await setPic(topView().id, null)) toast('Picture removed'); render(); },
-  exYt: async () => {
-    const tv = topView(), old = (DB.exPrefs[tv.id] || {}).yt || '';
-    const v = await askInput('YouTube link', {label: 'Paste a YouTube link. Leave it empty to remove it.', value: old, placeholder: 'https://youtu.be/…', inputmode: 'url'});
-    if (v == null) return;
-    const yt = ytUrl(v);
-    if (v.trim() && !yt) return toast('That is not a YouTube video link', true);
-    DB.exPrefs[tv.id] = Object.assign({rest: null, note: ''}, DB.exPrefs[tv.id], {yt});
-    tv.media = yt ? 'yt' : 'pic';
-    save(); render();
-    if (yt !== old) toast(yt ? 'Link saved' : 'Link removed');
-  },
+  exYtDel: async () => { if (!await ask('Remove saved video?', '', [{label: 'Remove', value: true, cls: 'danger'}, {label: 'Cancel', value: false}])) return; DB.exPrefs[topView().id].yt = ''; save(); render(); toast('Video removed'); },
   newCustom: async () => { const ex = await customExerciseForm(null, state.exQ); if (ex) render(); },
   editCustom: async el => { const ex = DB.custom.find(x => x.id === el.dataset.id); if (ex && await customExerciseForm(ex)) render(); },
   delCustom: async el => {
@@ -4842,8 +5131,8 @@ const INH = {
   exnote: el => { const id = el.dataset.id; DB.exPrefs[id] = Object.assign({rest: null, note: ''}, DB.exPrefs[id], {note: el.value}); save(); },
   expic: async (el, commit) => {
     const f = commit && el.files && el.files[0], id = el.dataset.id; if (!f) return;
-    const p = await readPic(f), tv = topView();
-    if (p && await setPic(id, p)) { if (tv) tv.media = 'pic'; toast('Picture saved'); }
+    const p = await readPic(f);
+    if (p && await setPic(id, p)) toast('Picture saved');
     render();
   },
   exrest: (el, commit) => {

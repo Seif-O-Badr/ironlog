@@ -2,6 +2,9 @@
 
 The app must stay fully usable offline.
 
+## Done in 4.22.0
+- **A video for every built-in exercise:** its thumbnail and title, opening in YouTube. Find on YouTube shows for custom exercises, or if a video is taken down. Adding your own link is gone; links saved before still show and can be removed.
+
 ## Done in 4.21.0
 - **Finish choices:** unchecked sets can be marked done in two ways: only the ones filled in, or all of them, with the grey numbers from last time.
 
